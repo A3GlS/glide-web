@@ -12,15 +12,10 @@ export const FRAMEWORK_SETUPS: FrameworkSetup[] = [
     filename: 'vite.config.ts',
     code: `import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import {
-  glideSourceStamping,
-} from '@srivarsank/glide/vite-plugin';
+import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 
 export default defineConfig({
-  plugins: [
-    react(),
-    glideSourceStamping(),
-  ],
+  plugins: [react(), glideSourceStamping()],
 });`,
   },
   {
@@ -29,15 +24,10 @@ export default defineConfig({
     filename: 'vite.config.ts',
     code: `import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import {
-  glideSourceStamping,
-} from '@srivarsank/glide/vite-plugin';
+import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 
 export default defineConfig({
-  plugins: [
-    vue(),
-    glideSourceStamping(),
-  ],
+  plugins: [vue(), glideSourceStamping()],
 });`,
   },
   {
@@ -45,18 +35,11 @@ export default defineConfig({
     label: 'Svelte',
     filename: 'vite.config.ts',
     code: `import { defineConfig } from 'vite';
-import {
-  svelte,
-} from '@sveltejs/vite-plugin-svelte';
-import {
-  glideSourceStamping,
-} from '@srivarsank/glide/vite-plugin';
+import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 
 export default defineConfig({
-  plugins: [
-    svelte(),
-    glideSourceStamping(),
-  ],
+  plugins: [svelte(), glideSourceStamping()],
 });`,
   },
   {
@@ -64,9 +47,7 @@ export default defineConfig({
     label: 'Astro',
     filename: 'astro.config.mjs',
     code: `import { defineConfig } from 'astro/config';
-import {
-  glideSourceStamping,
-} from '@srivarsank/glide/vite-plugin';
+import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 
 export default defineConfig({
   vite: {
@@ -79,9 +60,7 @@ export default defineConfig({
     label: 'HTML',
     filename: 'vite.config.ts',
     code: `import { defineConfig } from 'vite';
-import {
-  glideSourceStamping,
-} from '@srivarsank/glide/vite-plugin';
+import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 
 export default defineConfig({
   plugins: [glideSourceStamping()],

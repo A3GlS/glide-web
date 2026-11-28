@@ -168,32 +168,28 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
     </section>
 
     <section class="band-well" id="install" aria-labelledby="install-heading">
-      <div class="container">
+      <div class="container" data-switch="frameworks">
         <div class="install-head" data-reveal style="--i: 0">
-          <h2 class="section-heading" id="install-heading">Serve the editor at /__glide/.</h2>
-          <p class="run-note">
-            Run <code>npm run dev</code> and open <code>127.0.0.1:5173/__glide/</code>.
-          </p>
+          <h2 class="section-heading" id="install-heading">Attach Glide to your Vite server.</h2>
+          <div class="tablist" role="tablist" aria-label="Framework configuration">
+            {FRAMEWORK_SETUPS.map((fw, index) => (
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id={`tab-fw-${fw.id}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`panel-fw-${fw.id}`}
+                tabindex={index === 0 ? '0' : '-1'}
+              >
+                {fw.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div class="install-grid" data-switch="frameworks">
+        <div class="install-grid">
           <div>
-            <div class="tablist" role="tablist" aria-label="Framework configuration">
-              {FRAMEWORK_SETUPS.map((fw, index) => (
-                <button
-                  class="tab-btn"
-                  type="button"
-                  role="tab"
-                  id={`tab-fw-${fw.id}`}
-                  aria-selected={index === 0 ? 'true' : 'false'}
-                  aria-controls={`panel-fw-${fw.id}`}
-                  tabindex={index === 0 ? '0' : '-1'}
-                >
-                  {fw.label}
-                </button>
-              ))}
-            </div>
-
             {FRAMEWORK_SETUPS.map((fw, index) => (
               <div
                 class="code-panel"
@@ -209,36 +205,46 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
                   </button>
                 </div>
                 <pre><code>{fw.code}</code></pre>
+                <div class="code-panel__foot">
+                  <span>Run <code>npm run dev</code></span>
+                  <span>Open <code>127.0.0.1:5173/__glide/</code></span>
+                </div>
               </div>
             ))}
           </div>
 
-          <table class="support-table">
-            <thead>
-              <tr>
-                <th scope="col">File type</th>
-                <th scope="col">Styles, text</th>
-                <th scope="col">Structure</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-label="File type">JSX / TSX</td>
-                <td data-label="Styles, text">Yes</td>
-                <td data-label="Structure">Yes</td>
-              </tr>
-              <tr>
-                <td data-label="File type">Vue, Svelte, Astro</td>
-                <td data-label="Styles, text">Yes</td>
-                <td data-label="Structure">Refused</td>
-              </tr>
-              <tr>
-                <td data-label="File type">Plain HTML</td>
-                <td data-label="Styles, text">Yes</td>
-                <td data-label="Structure">Refused</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="install-aside">
+            <table class="support-table">
+              <thead>
+                <tr>
+                  <th scope="col">File type</th>
+                  <th scope="col">Styles, text</th>
+                  <th scope="col">Structure</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="File type">JSX / TSX</td>
+                  <td data-label="Styles, text">Yes</td>
+                  <td data-label="Structure">Yes</td>
+                </tr>
+                <tr>
+                  <td data-label="File type">Vue, Svelte, Astro</td>
+                  <td data-label="Styles, text">Yes</td>
+                  <td data-label="Structure">Refused</td>
+                </tr>
+                <tr>
+                  <td data-label="File type">Plain HTML</td>
+                  <td data-label="Styles, text">Yes</td>
+                  <td data-label="Structure">Refused</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="run-note">
+              Standalone proxy: <code>npx @srivarsank/glide</code>
+            </p>
+          </div>
         </div>
       </div>
     </section>
