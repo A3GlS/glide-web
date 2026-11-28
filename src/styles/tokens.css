@@ -1,0 +1,73 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.5rem, 4vw + 0.5rem, 4rem);
+  --text-display: clamp(3.125rem, 5.1vw + 0.5rem, 5.25rem);
+  --text-section: clamp(2.125rem, 2.8vw + 0.85rem, 3.25rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.5625rem);
+  --text-lead: clamp(1.0625rem, 0.3vw + 0.95rem, 1.25rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Glide brand palette (CONTRIBUTING.md) in OKLCH */
+  --color-paper: oklch(16.6% 0.015 262);
+  --color-paper-2: oklch(22.2% 0.018 262);
+  --color-paper-3: oklch(26.4% 0.020 262);
+  --color-ink: oklch(95.6% 0.008 248);
+  --color-ink-2: oklch(81.5% 0.016 255);
+  --color-muted: oklch(68.0% 0.022 256);
+  --color-rule: oklch(31.8% 0.022 262);
+  --color-accent: oklch(75.5% 0.149 233);
+  --color-accent-ink: oklch(16.6% 0.015 262);
+  --color-focus: oklch(79.0% 0.180 233);
+  --color-error: oklch(65.0% 0.190 25);
+  --color-success: oklch(72.0% 0.140 155);
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Geist Mono Variable", ui-monospace, monospace;
+
+  --container: 1400px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 168px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --radius-card: 6px;
+  --radius-input: 6px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.02em;
+}
