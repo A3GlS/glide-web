@@ -262,3 +262,62 @@ export const MCP_EXAMPLE_CODE = `get_selection()
 update_styles({ color: "#38bdf8" })
 - text-neutral-900
 + text-sky-400`;
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  codeHint?: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'prod-bundle',
+    question: 'Does Glide ship any runtime code or attributes to production?',
+    answer:
+      'No. glideSourceStamping() is a dev-only Vite plugin. Production builds emit zero data-gl-source attributes, zero bridge scripts, and zero editor assets.',
+  },
+  {
+    id: 'frameworks',
+    question: 'Which frameworks and build tools does Glide support?',
+    answer:
+      'Glide works with Vite 6, 7, and 8 projects using React (JSX/TSX), Vue, Svelte, Astro, and plain HTML. JSX/TSX supports full style, text, and structural edits (insert, move, group, extract); Vue, Svelte, Astro, and HTML support class, inline style, and text edits. Webpack and Next.js are not supported.',
+  },
+  {
+    id: 'formatting',
+    question: 'Will Glide reformat my files or strip Tailwind variants like md: and hover:?',
+    answer:
+      'No. Glide splices only the edited token directly into your original source text so indentation, quotes, and comments stay untouched. For Tailwind, it replaces only the utility prefix in the active breakpoint or pseudo-state scope, preserving responsive variants, arbitrary values, and theme tokens.',
+  },
+  {
+    id: 'refusals',
+    question: 'Why does Glide refuse edits with STALE_DIGEST, STALE_NODE, or UNSUPPORTED_OPERATION?',
+    answer:
+      'Refusals are intentional safety gates so Glide never guesses in source code. STALE_DIGEST or STALE_NODE means the file changed externally after selection—re-select the element on the canvas. UNSUPPORTED_OPERATION means the target uses a computed binding (:class, class:list, {...spread}) or unsupported structural edit; edit that binding directly in source.',
+  },
+  {
+    id: 'loopback',
+    question: 'Why does the editor open on 127.0.0.1 instead of localhost?',
+    answer:
+      'For browser origin isolation. The editor serves on 127.0.0.1 while the preview iframe loads your app on localhost, preventing scripts running inside your app from reading the editor page or issuing write transactions.',
+  },
+  {
+    id: 'agents-mcp',
+    question: 'How do Claude Code, Cursor, Antigravity, and Codex work with Glide?',
+    answer:
+      'Install Glide’s three bundled skills and register the stdio MCP server (14 tools including get_selection, get_source, update_styles, and insert_markup). Agents write through the same local transaction server, matching your style format and joining canvas undo history.',
+    codeHint: 'npx -y @srivarsank/glide install-skills --agent all && npx -y @srivarsank/glide mcp install --agent all',
+  },
+  {
+    id: 'pasteboard',
+    question: 'What is {false && <div data-gl-workspace-id="...">} in my JSX?',
+    answer:
+      'That is Glide’s pasteboard. Dragging an element off the canvas stores it as a non-rendering draft in source so you can drag it back later without losing JSX structure or styling. Do not delete it as dead code.',
+  },
+  {
+    id: 'open-source',
+    question: 'Is Glide free and open source? How can I contribute?',
+    answer:
+      'Yes. Glide is 100% open source under the Apache 2.0 license with no accounts, cloud sync, or telemetry. Pull requests for framework adapters, AST edge cases, canvas UX, docs, and tests are welcome on GitHub or via the Contact & Contribute page.',
+  },
+];
