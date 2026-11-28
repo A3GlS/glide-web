@@ -27,6 +27,35 @@ import {
   TROUBLESHOOTING_ROWS,
 } from '../data/docs';
 
+const SITE = 'https://glidesrc.vercel.app';
+
+const DOCS_GRAPH = [
+  {
+    '@type': 'TechArticle',
+    '@id': `${SITE}/docs#article`,
+    headline: 'Glide Documentation — Vite Setup, AST Write Loop, Tailwind & MCP Tools',
+    description:
+      'Complete technical guide to installing @srivarsank/glide, configuring React/Vue/Svelte/Astro adapters, surgical Tailwind rewriting, AI agent skills, and 14 MCP tools.',
+    url: `${SITE}/docs`,
+    inLanguage: 'en-US',
+    proficiencyLevel: 'Beginner to Advanced',
+    dependencies: 'Node.js >= 22.22.0, Vite 6–8',
+    author: {
+      '@type': 'Person',
+      name: 'Srivarsan Kannan',
+      url: 'https://srivarsank.github.io/',
+    },
+    about: { '@id': `${SITE}/#software` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Documentation', item: `${SITE}/docs` },
+    ],
+  },
+];
+
 const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
   -> Session + path + SHA-256 digest gate
   -> AST / exact-position writer in memory
@@ -35,8 +64,10 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
 ---
 
 <Layout
-  title="Glide Docs — Install, AST Write Loop, Agent Skills & MCP"
-  description="Complete documentation for @srivarsank/glide: Vite setup, framework adapters, Tailwind rewriting, AI agent skills, 14 MCP tools, and troubleshooting."
+  title="Glide Docs — Setup, AST Write Loop, Tailwind & MCP Tools"
+  description="Complete documentation for @srivarsank/glide: Vite plugin setup, React/Vue/Svelte/Astro adapters, surgical Tailwind rewriting, agent skills, and 14 MCP tools."
+  ogType="article"
+  jsonLd={DOCS_GRAPH}
 >
   <SiteHeader active="docs" />
 

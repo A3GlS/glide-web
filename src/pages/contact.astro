@@ -4,11 +4,45 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
 import '../styles/contact.css';
+
+const SITE = 'https://glidesrc.vercel.app';
+
+const CONTACT_GRAPH = [
+  {
+    '@type': 'ContactPage',
+    '@id': `${SITE}/contact#page`,
+    url: `${SITE}/contact`,
+    name: 'Contact & Contribute to Glide',
+    description:
+      'Contact maintainer Srivarsan Kannan, submit an open-source contribution request for Glide, or connect via GitHub, LinkedIn, X, and portfolio.',
+    inLanguage: 'en-US',
+    mainEntity: {
+      '@type': 'Person',
+      name: 'Srivarsan Kannan',
+      email: 'mailto:srivarsankannan@gmail.com',
+      url: 'https://srivarsank.github.io/',
+      sameAs: [
+        'https://github.com/SrivarsanK/Glide',
+        'https://www.linkedin.com/in/ksrivarsan/',
+        'https://x.com/KSrivarsan',
+        'https://srivarsank.github.io/',
+      ],
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contact & Contribute', item: `${SITE}/contact` },
+    ],
+  },
+];
 ---
 
 <Layout
-  title="Contact & Contribute — Glide Open Source"
-  description="Contact Srivarsan Kannan about Glide, send a contribution request, or connect via GitHub, LinkedIn, X, and portfolio."
+  title="Contact & Contribute to Glide — Open Source Visual Editor"
+  description="Send a contribution request to Srivarsan Kannan, report an AST edge case, or connect via GitHub, LinkedIn, X, and portfolio for Apache 2.0 open-source Glide."
+  jsonLd={CONTACT_GRAPH}
 >
   <SiteHeader active="contact" />
 

@@ -15,18 +15,89 @@ import {
   FAQ_ITEMS,
 } from '../data/frameworks';
 
-const FAQ_SCHEMA = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: FAQ_ITEMS.map((item) => ({
-    '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
+const SITE = 'https://glidesrc.vercel.app';
+
+const HOME_GRAPH = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE}/#website`,
+    url: `${SITE}/`,
+    name: 'Glide',
+    description:
+      'Open-source local code-native visual editor for Vite, React, Vue, Svelte, Astro, and HTML.',
+    inLanguage: 'en-US',
+    publisher: { '@id': `${SITE}/#author` },
+  },
+  {
+    '@type': 'Person',
+    '@id': `${SITE}/#author`,
+    name: 'Srivarsan Kannan',
+    url: 'https://srivarsank.github.io/',
+    email: 'mailto:srivarsankannan@gmail.com',
+    sameAs: [
+      'https://github.com/SrivarsanK',
+      'https://www.linkedin.com/in/ksrivarsan/',
+      'https://x.com/KSrivarsan',
+      'https://srivarsank.github.io/',
+    ],
+  },
+  {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE}/#software`,
+    name: 'Glide',
+    alternateName: '@srivarsank/glide',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    softwareVersion: '3.0.0',
+    license: 'https://www.apache.org/licenses/LICENSE-2.0',
+    isAccessibleForFree: true,
+    url: `${SITE}/`,
+    downloadUrl: 'https://www.npmjs.com/package/@srivarsank/glide',
+    codeRepository: 'https://github.com/SrivarsanK/Glide',
+    image: `${SITE}/assets/social-preview.png`,
+    screenshot: `${SITE}/assets/editor.png`,
+    description:
+      'Code-native visual editor for React, Vue, Svelte, Astro, and HTML on Vite that writes atomic AST diffs straight back to source code and integrates with AI coding agents via MCP.',
+    author: { '@id': `${SITE}/#author` },
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
     },
-  })),
-});
+  },
+  {
+    '@type': 'VideoObject',
+    name: 'Glide — Mockup to Live Source in 10 Seconds',
+    description:
+      'Watch Glide edit a live Vite page visually and write atomic Tailwind and AST diffs directly into source code.',
+    thumbnailUrl: `${SITE}/media/glide-intro-poster.jpg`,
+    contentUrl: `${SITE}/media/glide-intro.mp4`,
+    uploadDate: '2026-11-28',
+    duration: 'PT10S',
+  },
+  {
+    '@type': 'VideoObject',
+    name: 'Watch the Code Change Live with Glide',
+    description:
+      'Interactive demonstration of Glide rewriting Tailwind color tokens, exact classes, component scopes, and refusing unsafe edits across React, Vue, Svelte, and Astro.',
+    thumbnailUrl: `${SITE}/media/watch-the-code-poster.jpg`,
+    contentUrl: `${SITE}/media/watch-the-code.mp4`,
+    uploadDate: '2026-11-28',
+    duration: 'PT25S',
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE}/#faq`,
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  },
+];
 
 const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <h1 className="
@@ -38,7 +109,12 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
 </section>`;
 ---
 
-<Layout preloadHeroPoster={true}>
+<Layout
+  title="Glide — Open-Source Visual Editor That Writes Real Code"
+  description="Open-source local visual editor for Vite, React, Vue, Svelte, Astro, and HTML. Select elements on your live dev server and write atomic AST diffs to source."
+  preloadHeroPoster={true}
+  jsonLd={HOME_GRAPH}
+>
   <SiteHeader active="home" />
 
   <main id="main">
@@ -121,6 +197,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               <video
                 src="/media/glide-intro.mp4"
                 poster="/media/glide-intro-poster.jpg"
+                aria-label="Glide 10-second intro film showing live visual editing writing straight into source code"
                 width="1280"
                 height="720"
                 autoplay
@@ -147,6 +224,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               <video
                 src="/media/glide-live-edit.mp4"
                 poster="/media/glide-live-poster.jpg"
+                aria-label="Glide live canvas edit session changing component scope directly in source"
                 width="1280"
                 height="720"
                 muted
@@ -168,13 +246,17 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
 
           <div data-hero-panel="canvas" hidden>
             <div class="video-viewport">
-              <img
-                src="/assets/editor.png"
-                width="1920"
-                height="1200"
-                loading="lazy"
-                alt="Glide visual editor selecting the Hero.tsx heading with layers and properties inspector panels"
-              />
+              <picture>
+                <source srcset="/assets/editor.webp" type="image/webp" />
+                <img
+                  src="/assets/editor.png"
+                  width="1920"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Glide visual editor selecting the Hero.tsx heading with layers and properties inspector panels"
+                />
+              </picture>
             </div>
             <div class="stage-toolbar">
               <span class="diff-pane__note">Hero.tsx workspace capture</span>
@@ -238,6 +320,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 id="watch-code-video"
                 src="/media/watch-the-code.mp4"
                 poster="/media/watch-the-code-poster.jpg"
+                aria-label="Watch the code change live in App.tsx and Button.tsx as Glide edits styles, scopes, and refuses unsafe bindings"
                 width="800"
                 height="800"
                 autoplay
@@ -737,7 +820,6 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           ))}
         </div>
       </div>
-      <script type="application/ld+json" set:html={FAQ_SCHEMA} />
     </section>
 
     <section class="band-close" aria-labelledby="close-heading">
