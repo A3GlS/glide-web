@@ -22,7 +22,7 @@ const {
   jsonLd,
 } = Astro.props;
 
-const siteOrigin = (Astro.site?.toString() || 'https://glidesrc.vercel.app').replace(/\/$/, '');
+const siteOrigin = (Astro.site?.toString() || 'https://www.glidesrc.com').replace(/\/$/, '');
 const cleanPath =
   Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
 const canonicalUrl = `${siteOrigin}${cleanPath}`;
@@ -79,7 +79,7 @@ const serializedJsonLd = jsonLd
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:domain" content="glidesrc.vercel.app" />
+    <meta name="twitter:domain" content="glidesrc.com" />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:site" content="@KSrivarsan" />
     <meta name="twitter:creator" content="@KSrivarsan" />

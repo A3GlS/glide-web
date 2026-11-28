@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const SITE = 'https://glidesrc.vercel.app';
+const SITE = 'https://www.glidesrc.com';
 const LASTMOD = new Date().toISOString().split('T')[0];
 
 const URLS = [

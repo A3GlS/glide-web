@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://glidesrc.vercel.app',
+  site: 'https://www.glidesrc.com',
   output: 'static',
   trailingSlash: 'never',
   build: {

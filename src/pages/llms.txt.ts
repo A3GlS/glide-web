@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const SITE = 'https://glidesrc.vercel.app';
+const SITE = 'https://www.glidesrc.com';
 
 export const GET: APIRoute = () => {
   const body = `# Glide (@srivarsank/glide)
