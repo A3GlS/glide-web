@@ -660,9 +660,187 @@ function initDocsNavigation() {
   }
 }
 
+/* --------------------------------------------------------------------------
+ * 7. Live GitHub stars feed, header scroll elevation & /contact mailto builder
+ * -------------------------------------------------------------------------- */
+function initHeaderAndStars() {
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  if (header) {
+    const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
+  const starEls = Array.from(document.querySelectorAll<HTMLElement>('[data-gh-stars]'));
+  if (!starEls.length) return;
+
+  const formatStars = (n: number) =>
+    n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(n);
+
+  const renderStars = (count: number) => {
+    const formatted = formatStars(count);
+    starEls.forEach((el) => {
+      el.textContent = formatted;
+      const anchor = el.closest<HTMLAnchorElement>('.gh-star-btn');
+      if (anchor) {
+        anchor.setAttribute('aria-label', `Star SrivarsanK/Glide on GitHub (${count} stars)`);
+      }
+    });
+  };
+
+  const CACHE_KEY = 'glide_gh_stars_v1';
+  const CACHE_TTL_MS = 5 * 60 * 1000;
+  try {
+    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw) as { count: number; ts: number };
+      if (typeof cached.count === 'number' && Date.now() - cached.ts < CACHE_TTL_MS) {
+        renderStars(cached.count);
+        return;
+      }
+    }
+  } catch {}
+
+  fetch('https://api.github.com/repos/SrivarsanK/Glide', {
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (typeof data?.stargazers_count === 'number') {
+        renderStars(data.stargazers_count);
+        try {
+          sessionStorage.setItem(
+            CACHE_KEY,
+            JSON.stringify({ count: data.stargazers_count, ts: Date.now() })
+          );
+        } catch {}
+      }
+    })
+    .catch(() => {});
+}
+
+function initContactForm() {
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (!form) return;
+
+  const nameEl = document.getElementById('contact-name') as HTMLInputElement | null;
+  const emailEl = document.getElementById('contact-email') as HTMLInputElement | null;
+  const kindEl = document.getElementById('contact-kind') as HTMLSelectElement | null;
+  const areaEl = document.getElementById('contact-area') as HTMLSelectElement | null;
+  const subjectEl = document.getElementById('contact-subject') as HTMLInputElement | null;
+  const bodyEl = document.getElementById('contact-body') as HTMLTextAreaElement | null;
+  const copyBtn = document.getElementById('contact-copy-btn') as HTMLButtonElement | null;
+  const toastEl = document.getElementById('copy-toast');
+
+  const presets: Record<string, { kind: string; area: string; subject: string; placeholder: string }> = {
+    contribution: {
+      kind: 'Contribution request',
+      area: 'AST writer & Tailwind tokens',
+      subject: '[Glide Contribution] ',
+      placeholder:
+        'Describe the PR, issue, or area you want to contribute to, plus your GitHub handle or proposed approach.',
+    },
+    adapter: {
+      kind: 'New framework adapter',
+      area: 'Framework adapters (React/Vue/Svelte/Astro)',
+      subject: '[Glide Adapter] ',
+      placeholder:
+        'Which framework or syntax would you like to support or improve? Share example markup and parser notes.',
+    },
+    bug: {
+      kind: 'Bug report',
+      area: 'AST writer & Tailwind tokens',
+      subject: '[Glide Bug] ',
+      placeholder:
+        'Share steps to reproduce, framework + Vite version, and any refusal code (e.g. STALE_DIGEST, UNSUPPORTED_OPERATION).',
+    },
+    general: {
+      kind: 'General inquiry',
+      area: 'Not applicable',
+      subject: '[Glide] ',
+      placeholder: 'Write your message for Srivarsan Kannan...',
+    },
+  };
+
+  const presetButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-contact-preset]'));
+  presetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.contactPreset || 'contribution';
+      const preset = presets[key];
+      if (!preset) return;
+      presetButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      if (kindEl) kindEl.value = preset.kind;
+      if (areaEl) areaEl.value = preset.area;
+      if (subjectEl) {
+        const cur = subjectEl.value.trim();
+        if (!cur || cur.startsWith('[Glide')) {
+          subjectEl.value = preset.subject;
+        }
+      }
+      if (bodyEl) bodyEl.placeholder = preset.placeholder;
+      hopMascot('#contact-mascot');
+    });
+  });
+
+  const buildPayload = () => {
+    const name = (nameEl?.value || '').trim();
+    const email = (emailEl?.value || '').trim();
+    const kind = (kindEl?.value || 'Contribution request').trim();
+    const area = (areaEl?.value || '').trim();
+    const subject = (subjectEl?.value || `[Glide] ${kind}`).trim();
+    const message = (bodyEl?.value || '').trim();
+
+    const lines = [
+      `Name: ${name || '(not provided)'}`,
+      `Email: ${email || '(not provided)'}`,
+      `Request type: ${kind}`,
+    ];
+    if (area && area !== 'Not applicable') {
+      lines.push(`Contribution area: ${area}`);
+    }
+    lines.push('', message);
+    return { subject, body: lines.join('\n') };
+  };
+
+  const notify = (msg: string) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    window.setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const { subject, body } = buildPayload();
+    const mailto = `mailto:srivarsankannan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    notify('Opening mail app for srivarsankannan@gmail.com');
+    hopMascot('#contact-mascot');
+    window.location.href = mailto;
+  });
+
+  copyBtn?.addEventListener('click', async () => {
+    const { subject, body } = buildPayload();
+    const formatted = `To: srivarsankannan@gmail.com\nSubject: ${subject}\n\n${body}`;
+    const ok = await copyToClipboard(formatted);
+    if (!ok) return;
+    const original = copyBtn.textContent;
+    copyBtn.textContent = 'Copied';
+    copyBtn.classList.add('is-copied');
+    notify('Copied email draft for srivarsankannan@gmail.com');
+    hopMascot('#contact-mascot');
+    window.setTimeout(() => {
+      copyBtn.textContent = original;
+      copyBtn.classList.remove('is-copied');
+    }, 1600);
+  });
+}
+
 // Boot once DOM is ready
 initSmoothScroll();
 initScrollChoreography();
 initVideoPlayers();
 initInteractions();
 initDocsNavigation();
+initHeaderAndStars();
+initContactForm();
