@@ -68,6 +68,50 @@ export default defineConfig({
   },
 ];
 
+export interface VideoChapter {
+  id: string;
+  timeLabel: string;
+  start: number;
+  end: number;
+  title: string;
+  detail: string;
+}
+
+export const WATCH_CODE_CHAPTERS: VideoChapter[] = [
+  {
+    id: 'color',
+    timeLabel: '0:00',
+    start: 0,
+    end: 6.4,
+    title: 'Color token',
+    detail: 'Updates only text-brand-500 in App.tsx.',
+  },
+  {
+    id: 'class',
+    timeLabel: '0:06',
+    start: 6.4,
+    end: 9.8,
+    title: 'Exact class',
+    detail: 'Rewrites md:text-7xl; comments stay intact.',
+  },
+  {
+    id: 'scope',
+    timeLabel: '0:10',
+    start: 9.8,
+    end: 15.0,
+    title: 'Component scope',
+    detail: 'Targets one usage, definition, or variant.',
+  },
+  {
+    id: 'refuse',
+    timeLabel: '0:15',
+    start: 15.0,
+    end: 24.5,
+    title: 'Refusal and frameworks',
+    detail: 'Refuses unsafe edits across four frameworks.',
+  },
+];
+
 export interface PipelineStage {
   step: string;
   title: string;

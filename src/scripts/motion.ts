@@ -1,0 +1,480 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const prefersReduced = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const isCoarsePointer = () =>
+  window.matchMedia('(pointer: coarse)').matches;
+
+/* --------------------------------------------------------------------------
+ * 1. Lenis smooth scroll synced cleanly with GSAP ScrollTrigger
+ * -------------------------------------------------------------------------- */
+function initSmoothScroll(): Lenis | null {
+  if (prefersReduced() || isCoarsePointer()) return null;
+
+  const lenis = new Lenis({
+    duration: 1.05,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 0.95,
+  });
+
+  lenis.on('scroll', ScrollTrigger.update);
+
+  const tick = (time: number) => {
+    lenis.raf(time * 1000);
+  };
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+
+  // Smooth anchor scrolling via Lenis
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+      event.preventDefault();
+      lenis.scrollTo(target, { offset: -72 });
+      const details = anchor.closest('details');
+      if (details) details.removeAttribute('open');
+    });
+  });
+
+  return lenis;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Glide pixel mascot squash-and-stretch reaction (motion-design skill)
+ * -------------------------------------------------------------------------- */
+function hopMascot(selector = '[data-mascot]') {
+  if (prefersReduced()) return;
+  document.querySelectorAll<HTMLElement>(selector).forEach((wrap) => {
+    const sprite = wrap.querySelector<SVGElement>('.mascot-sprite');
+    const g1 = wrap.querySelector<SVGElement>('.mascot-ghost--1');
+    const g2 = wrap.querySelector<SVGElement>('.mascot-ghost--2');
+    if (!sprite) return;
+
+    gsap.killTweensOf([sprite, g1, g2]);
+    const tl = gsap.timeline();
+    tl.to(sprite, { scaleX: 1.14, scaleY: 0.84, y: 2, duration: 0.08, ease: 'power2.out' })
+      .to(sprite, { scaleX: 0.92, scaleY: 1.12, y: -11, duration: 0.16, ease: 'power3.out' })
+      .to(sprite, { scaleX: 1.05, scaleY: 0.95, y: 0, duration: 0.13, ease: 'power2.in' })
+      .to(sprite, { scaleX: 1, scaleY: 1, y: 0, duration: 0.11, ease: 'power2.out' });
+
+    if (g1 && g2) {
+      gsap.fromTo(
+        g1,
+        { opacity: 0.45, x: -6, y: -4 },
+        { opacity: 0, x: -16, y: 0, duration: 0.36, ease: 'power2.out' }
+      );
+      gsap.fromTo(
+        g2,
+        { opacity: 0.25, x: -12, y: -2 },
+        { opacity: 0, x: -28, y: 0, duration: 0.42, ease: 'power2.out' }
+      );
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+ * 3. GSAP Polish-lens entrance & ScrollTrigger choreography
+ * -------------------------------------------------------------------------- */
+function initScrollChoreography() {
+  const mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Reading progress spine along viewport edge
+    const spineFill = document.querySelector<HTMLElement>('.scroll-spine__fill');
+    if (spineFill) {
+      gsap.to(spineFill, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.2,
+        },
+      });
+    }
+
+    // Hero settle choreography (single coordinated entrance, <= 550ms)
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.hero-title', { y: 18, opacity: 0.01, duration: 0.48, clearProps: 'transform,opacity' })
+      .from('.hero-side', { y: 14, opacity: 0.01, duration: 0.42, clearProps: 'transform,opacity' }, '-=0.34')
+      .from('.hero-workbench', { y: 20, opacity: 0.01, duration: 0.52, clearProps: 'transform,opacity' }, '-=0.30');
+
+    // Section scroll reveals (always visible at rest if JS disabled)
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+      gsap.from(el, {
+        y: 18,
+        opacity: 0.01,
+        duration: 0.46,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+
+    // Micro-cascade for guarantee items, chapter rows, and agent items
+    const groups = ['.guarantees .guarantee-item', '.chapter-list .chapter-row', '.agent-list .agent-item'];
+    groups.forEach((selector) => {
+      const items = gsap.utils.toArray<HTMLElement>(selector);
+      if (!items.length) return;
+      gsap.from(items, {
+        y: 14,
+        opacity: 0.01,
+        duration: 0.38,
+        stagger: 0.05,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: items[0].parentElement,
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    });
+
+    // Write-loop pipeline step wave & scroll-driven step accent
+    const pipeSteps = gsap.utils.toArray<HTMLElement>('#panel-pipe-loop .pipeline-step');
+    if (pipeSteps.length) {
+      gsap.from(pipeSteps, {
+        y: 16,
+        opacity: 0.01,
+        duration: 0.42,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '#panel-pipe-loop',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      ScrollTrigger.create({
+        trigger: '#architecture',
+        start: 'top 70%',
+        end: 'bottom 40%',
+        onUpdate: (self) => {
+          const idx = Math.min(pipeSteps.length - 1, Math.floor(self.progress * pipeSteps.length));
+          pipeSteps.forEach((step, i) => {
+            step.classList.toggle('is-active', i === idx);
+          });
+        },
+      });
+    }
+
+    // Subtle diff token highlight pulse on scroll into view
+    document.querySelectorAll<HTMLElement>('.diff-pane').forEach((pane) => {
+      const changed = pane.querySelectorAll<HTMLElement>('.diff-line--del, .diff-line--add');
+      if (!changed.length) return;
+      gsap.from(changed, {
+        x: -8,
+        opacity: 0.25,
+        duration: 0.36,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: pane,
+          start: 'top 85%',
+          once: true,
+        },
+      });
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Video Stage Controls (WCAG 2.2.2 + Gate 18: pause/play, mute, viewport sync)
+ * -------------------------------------------------------------------------- */
+function initVideoPlayers() {
+  const reduced = prefersReduced();
+
+  document.querySelectorAll<HTMLElement>('[data-video-stage]').forEach((stage) => {
+    const video = stage.querySelector<HTMLVideoElement>('video');
+    const toggleBtn = stage.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    const muteBtn = stage.querySelector<HTMLButtonElement>('[data-video-mute]');
+    const progressFill = stage.querySelector<HTMLElement>('[data-video-progress]');
+    if (!video) return;
+
+    let userPaused = reduced;
+    let inView = false;
+
+    const syncButtons = () => {
+      if (toggleBtn) {
+        const playing = !video.paused && !video.ended;
+        toggleBtn.textContent = playing ? 'Pause' : 'Play';
+        toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
+      if (muteBtn) {
+        muteBtn.textContent = video.muted ? 'Sound off' : 'Sound on';
+        muteBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+      }
+    };
+
+    const syncPlayState = () => {
+      if (inView && !userPaused && !stage.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+      syncButtons();
+    };
+
+    if (reduced) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+
+    toggleBtn?.addEventListener('click', () => {
+      userPaused = !video.paused;
+      if (userPaused) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+      syncButtons();
+    });
+
+    muteBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted && video.paused) {
+        userPaused = false;
+        video.play().catch(() => {});
+      }
+      syncButtons();
+    });
+
+    video.addEventListener('play', syncButtons);
+    video.addEventListener('pause', syncButtons);
+
+    if (progressFill) {
+      video.addEventListener('timeupdate', () => {
+        if (!video.duration || !Number.isFinite(video.duration)) return;
+        const pct = Math.min(1, Math.max(0, video.currentTime / video.duration));
+        progressFill.style.transform = `scaleX(${pct})`;
+      });
+    }
+
+    // Off-screen pause for GPU/battery savings (Gate 18)
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayState();
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(stage);
+
+    syncButtons();
+  });
+
+  // Hero stage mode switcher: Intro Film <-> Live Edit <-> Static Editor Capture
+  const heroStageTabs = document.querySelectorAll<HTMLButtonElement>('[data-hero-mode]');
+  const heroPanels = document.querySelectorAll<HTMLElement>('[data-hero-panel]');
+  heroStageTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.heroMode;
+      heroStageTabs.forEach((t) => {
+        const active = t === btn;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      heroPanels.forEach((panel) => {
+        const match = panel.dataset.heroPanel === mode;
+        panel.hidden = !match;
+        const vid = panel.querySelector<HTMLVideoElement>('video');
+        if (vid) {
+          if (match && !prefersReduced()) vid.play().catch(() => {});
+          else vid.pause();
+        }
+        if (match && !prefersReduced()) {
+          gsap.fromTo(panel, { opacity: 0.35 }, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+        }
+      });
+      hopMascot('#hero-mascot');
+    });
+  });
+
+  // Watch-the-code interactive chapter scrubber
+  const chapterVideo = document.querySelector<HTMLVideoElement>('#watch-code-video');
+  const chapterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chapter-start]'));
+  if (chapterVideo && chapterButtons.length) {
+    const chapters = chapterButtons.map((btn) => {
+      const row = btn.closest<HTMLElement>('[data-chapter-row]');
+      return {
+        btn,
+        row,
+        start: Number(btn.dataset.chapterStart || '0'),
+        end: Number(btn.dataset.chapterEnd || '24.5'),
+        bar: (row || btn).querySelector<HTMLElement>('.chapter-btn__bar'),
+      };
+    });
+
+    const setActiveChapter = (activeIndex: number) => {
+      chapters.forEach((ch, idx) => {
+        const val = idx === activeIndex ? 'true' : 'false';
+        ch.btn.setAttribute('aria-current', val);
+        ch.row?.setAttribute('aria-current', val);
+      });
+    };
+
+    chapters.forEach((ch, idx) => {
+      const seek = () => {
+        chapterVideo.currentTime = ch.start + 0.05;
+        chapterVideo.play().catch(() => {});
+        setActiveChapter(idx);
+        hopMascot('#close-mascot');
+      };
+      ch.btn.addEventListener('click', seek);
+      ch.row?.addEventListener('click', (e) => {
+        if (e.target !== ch.btn && !ch.btn.contains(e.target as Node)) seek();
+      });
+    });
+
+    chapterVideo.addEventListener('timeupdate', () => {
+      const t = chapterVideo.currentTime;
+      let activeIdx = 0;
+      chapters.forEach((ch, idx) => {
+        if (t >= ch.start) activeIdx = idx;
+        if (ch.bar) {
+          const span = Math.max(0.1, ch.end - ch.start);
+          const pct = t < ch.start ? 0 : t >= ch.end ? 1 : (t - ch.start) / span;
+          ch.bar.style.transform = `scaleX(${pct})`;
+        }
+      });
+      setActiveChapter(activeIdx);
+    });
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Copy buttons, Hero diff swatches, Tab switchers, Cinema modal
+ * -------------------------------------------------------------------------- */
+function initInteractions() {
+  // Copy command buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy');
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        hopMascot();
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      } catch {}
+    });
+  });
+
+  // Hero Tailwind diff token toggle
+  const diffTokenEl = document.getElementById('hero-diff-token');
+  document.querySelectorAll<HTMLButtonElement>('[data-diff-token]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const token = btn.getAttribute('data-diff-token');
+      if (!token || !diffTokenEl) return;
+      diffTokenEl.textContent = `+   ${token}`;
+      document.querySelectorAll<HTMLButtonElement>('[data-diff-token]').forEach((b) => {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      if (!prefersReduced()) {
+        gsap.fromTo(
+          diffTokenEl,
+          { x: -6, opacity: 0.4 },
+          { x: 0, opacity: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+      hopMascot('#hero-mascot');
+    });
+  });
+
+  // Accessible tab switchers (frameworks + architecture pipeline)
+  document.querySelectorAll<HTMLElement>('[data-switch]').forEach((group) => {
+    const tabs = Array.from(group.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const activate = (nextTab: HTMLButtonElement) => {
+      tabs.forEach((tab) => {
+        const selected = tab === nextTab;
+        tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+        tab.setAttribute('tabindex', selected ? '0' : '-1');
+        const panelId = tab.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.hidden = !selected;
+          if (selected && !prefersReduced()) {
+            gsap.fromTo(
+              panel,
+              { y: 6, opacity: 0.25 },
+              { y: 0, opacity: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let nextIndex = index;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') nextIndex = 0;
+        if (event.key === 'End') nextIndex = tabs.length - 1;
+        tabs[nextIndex].focus();
+        activate(tabs[nextIndex]);
+      });
+    });
+  });
+
+  // Cinema modal for full 2:22 narrated walkthrough
+  const dialog = document.querySelector<HTMLDialogElement>('#demo-dialog');
+  const frameHost = dialog?.querySelector<HTMLElement>('[data-demo-frame]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-open-demo]');
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-close-demo]');
+
+  const closeDialog = () => {
+    if (!dialog) return;
+    dialog.close();
+    if (frameHost) frameHost.innerHTML = '';
+  };
+
+  openBtn?.addEventListener('click', () => {
+    if (!dialog || !frameHost) return;
+    frameHost.innerHTML =
+      '<iframe src="https://www.youtube-nocookie.com/embed/itpLGY9rQKU?autoplay=1&rel=0" title="Glide 2 minute 22 second demo walkthrough" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    dialog.showModal();
+    if (!prefersReduced()) {
+      gsap.fromTo(dialog, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: 'power3.out' });
+    }
+  });
+
+  closeBtn?.addEventListener('click', closeDialog);
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog?.addEventListener('cancel', () => {
+    if (frameHost) frameHost.innerHTML = '';
+  });
+}
+
+// Boot once DOM is ready
+initSmoothScroll();
+initScrollChoreography();
+initVideoPlayers();
+initInteractions();

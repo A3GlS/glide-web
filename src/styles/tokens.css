@@ -43,6 +43,9 @@
   --color-focus: oklch(79.0% 0.180 233);
   --color-error: oklch(65.0% 0.190 25);
   --color-success: oklch(72.0% 0.140 155);
+  --color-mascot: oklch(72.5% 0.185 48);
+  --color-mascot-shade: oklch(61.5% 0.175 46);
+  --color-mascot-eye: oklch(18.0% 0.025 65);
 
   --font-display: "Instrument Serif", Georgia, serif;
   --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
