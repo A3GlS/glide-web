@@ -6,7 +6,20 @@ import {
   WATCH_CODE_CHAPTERS,
   WRITE_LOOP_STAGES,
   REFUSAL_GATES,
+  GLIDE_INSTALL_PROMPT,
+  GLIDE_SKILLS_PROMPT,
+  AGENT_COMMANDS,
+  MCP_EXAMPLE_CODE,
 } from '../data/frameworks';
+
+const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
+  <h1 className="
+    mt-6 text-6xl font-semibold
+    text-sky-400
+  ">
+    Notes your whole team can find.
+  </h1>
+</section>`;
 ---
 
 <Layout>
@@ -20,7 +33,7 @@ import {
         <li><a href="#safe-edits">Watch edits</a></li>
         <li><a href="#install">Install</a></li>
         <li><a href="#architecture">Write loop</a></li>
-        <li><a href="#agents">MCP</a></li>
+        <li><a href="#agents">Prompts</a></li>
       </ul>
       <div class="nav-actions">
         <a
@@ -37,7 +50,7 @@ import {
             <a href="#safe-edits">Watch edits</a>
             <a href="#install">Install</a>
             <a href="#architecture">Write loop</a>
-            <a href="#agents">MCP</a>
+            <a href="#agents">Prompts</a>
           </div>
         </details>
       </div>
@@ -46,18 +59,28 @@ import {
 
   <main id="main">
     <section class="hero container" aria-labelledby="hero-heading">
-      <div class="hero-mast">
-        <h1 class="hero-title" id="hero-heading">Edit live pages straight into source.</h1>
+      <div class="mast-head">
+        <h1 class="mast-title" id="hero-heading">Edit live pages straight into source.</h1>
         <div class="hero-side">
           <p class="hero-lede">
             Select elements on your Vite dev server; Glide writes atomic diffs.
           </p>
           <div class="hero-install-row">
-            <code class="cmd-chip">npm install -D @srivarsank/glide</code>
+            <button
+              class="cmd-chip"
+              type="button"
+              data-copy="npm install -D @srivarsank/glide"
+              data-copy-label="npm install -D @srivarsank/glide"
+              aria-label="Copy npm install -D @srivarsank/glide"
+            >
+              <span class="cmd-chip__text">npm install -D @srivarsank/glide</span>
+              <span class="cmd-chip__tag" data-copy-state>Copy</span>
+            </button>
             <button
               class="btn"
               type="button"
               data-copy="npm install -D @srivarsank/glide"
+              data-copy-label="npm install -D @srivarsank/glide"
             >
               Copy install
             </button>
@@ -180,10 +203,24 @@ import {
               <Mascot id="hero-mascot" size={28} />
               <span class="diff-pane__file">Hero.tsx:10</span>
             </div>
-            <span class="diff-pane__note">One changed token</span>
+            <button
+              class="code-panel__copy"
+              type="button"
+              id="hero-diff-copy"
+              data-copy={HERO_DEFAULT_JSX}
+              data-copy-label="Hero.tsx snippet"
+            >
+              Copy code
+            </button>
           </div>
 
-          <pre class="diff-code"><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-neutral-900</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-sky-400</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
+          <pre
+            class="diff-code"
+            id="hero-diff-code"
+            data-copy-code={HERO_DEFAULT_JSX}
+            data-copy-label="Hero.tsx snippet"
+            title="Click to copy code"
+          ><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-neutral-900</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-sky-400</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
 
           <div class="diff-pane__foot">
             <div class="diff-swatches" role="group" aria-label="Preview Tailwind class write-back">
@@ -264,7 +301,7 @@ import {
               </div>
               <div class="guarantee-item">
                 <dt>Stale-file guard</dt>
-                <dd>SHA-256 digests block stale edits.</dd>
+                <dd>SHA-256 blocks stale edits.</dd>
               </div>
               <div class="guarantee-item">
                 <dt>Class expressions</dt>
@@ -272,7 +309,7 @@ import {
               </div>
               <div class="guarantee-item">
                 <dt>Local loopback</dt>
-                <dd>127.0.0.1 with session token.</dd>
+                <dd>127.0.0.1 + session token.</dd>
               </div>
             </dl>
           </div>
@@ -283,7 +320,7 @@ import {
     <section class="band-well" id="install" aria-labelledby="install-heading">
       <div class="container" data-switch="frameworks">
         <div class="install-head" data-reveal>
-          <h2 class="section-heading" id="install-heading">Attach Glide to your Vite server.</h2>
+          <h2 class="section-heading" id="install-heading">Attach Glide to Vite.</h2>
           <div class="tablist" role="tablist" aria-label="Framework configuration">
             {FRAMEWORK_SETUPS.map((fw, index) => (
               <button
@@ -298,6 +335,17 @@ import {
                 {fw.label}
               </button>
             ))}
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-fw-ai-prompt"
+              aria-selected="false"
+              aria-controls="panel-fw-ai-prompt"
+              tabindex="-1"
+            >
+              AI Prompt
+            </button>
           </div>
         </div>
 
@@ -313,17 +361,72 @@ import {
               >
                 <div class="code-panel__bar">
                   <span class="code-panel__file">{fw.filename}</span>
-                  <button class="code-panel__copy" type="button" data-copy={fw.code}>
-                    Copy snippet
+                  <button
+                    class="code-panel__copy"
+                    type="button"
+                    data-copy={fw.code}
+                    data-copy-label={`${fw.label} ${fw.filename}`}
+                  >
+                    Copy
                   </button>
                 </div>
-                <pre><code>{fw.code}</code></pre>
+                <pre
+                  data-copy-code={fw.code}
+                  data-copy-label={`${fw.label} ${fw.filename}`}
+                  title="Click to copy snippet"
+                ><code>{fw.code}</code></pre>
                 <div class="code-panel__foot">
-                  <span>Run <code>npm run dev</code></span>
-                  <span>Open <code>127.0.0.1:5173/__glide/</code></span>
+                  <button
+                    class="cmd-inline"
+                    type="button"
+                    data-copy="npm run dev"
+                    data-copy-label="npm run dev"
+                  >
+                    <span>Run</span>
+                    <code>npm run dev</code>
+                  </button>
+                  <button
+                    class="cmd-inline"
+                    type="button"
+                    data-copy="http://127.0.0.1:5173/__glide/"
+                    data-copy-label="http://127.0.0.1:5173/__glide/"
+                  >
+                    <span>Open</span>
+                    <code>127.0.0.1:5173/__glide/</code>
+                  </button>
                 </div>
               </div>
             ))}
+
+            <div
+              class="code-panel"
+              role="tabpanel"
+              id="panel-fw-ai-prompt"
+              aria-labelledby="tab-fw-ai-prompt"
+              hidden
+            >
+              <div class="code-panel__bar">
+                <span class="code-panel__file">prompt: install-glide.md</span>
+                <button
+                  class="code-panel__copy"
+                  type="button"
+                  data-copy={GLIDE_INSTALL_PROMPT}
+                  data-copy-label="Glide Install prompt"
+                >
+                  Copy prompt
+                </button>
+              </div>
+              <pre
+                class="prompt-code"
+                data-copy-code={GLIDE_INSTALL_PROMPT}
+                data-copy-label="Glide Install prompt"
+                title="Click to copy prompt"
+              ><code>{GLIDE_INSTALL_PROMPT}</code></pre>
+              <div class="code-panel__foot">
+                <span>Paste into Claude Code, Cursor, Antigravity, or Codex</span>
+                <span>Click block to copy</span>
+              </div>
+            </div>
           </div>
 
           <div class="install-aside">
@@ -354,9 +457,26 @@ import {
               </tbody>
             </table>
 
-            <p class="run-note">
-              Standalone proxy: <code>npx @srivarsank/glide</code>
-            </p>
+            <div class="install-quick-actions">
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy="npx @srivarsank/glide"
+                data-copy-label="npx @srivarsank/glide"
+                aria-label="Copy standalone proxy command npx @srivarsank/glide"
+              >
+                <span class="cmd-copy-row__code">npx @srivarsank/glide</span>
+                <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+              </button>
+              <button
+                class="btn btn--quiet"
+                type="button"
+                data-copy={GLIDE_INSTALL_PROMPT}
+                data-copy-label="Glide Install prompt"
+              >
+                Copy install prompt
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -423,40 +543,174 @@ import {
     <section class="band-hairline" id="agents" aria-labelledby="agents-heading">
       <div class="container split-agents">
         <div data-reveal>
-          <h2 class="section-heading" id="agents-heading">Hand live canvas selections to MCP.</h2>
+          <h2 class="section-heading" id="agents-heading">Hand canvas selections to MCP.</h2>
           <p class="section-intro">
-            Agents read canvas coordinates and write verified diffs.
+            Click any command or prompt to copy.
           </p>
 
-          <dl class="agent-list">
-            <div class="agent-item">
-              <dt>MCP server</dt>
-              <dd><code>npx @srivarsank/glide mcp</code></dd>
-            </div>
-            <div class="agent-item">
-              <dt>Agent skills</dt>
-              <dd><code>npx @srivarsank/glide install-skills</code></dd>
-            </div>
-            <div class="agent-item">
-              <dt>Component registry</dt>
-              <dd><code>glide-components.json</code> updated in 300&nbsp;ms.</dd>
-            </div>
-          </dl>
+          <div class="agent-commands" aria-label="Glide agent CLI commands">
+            {AGENT_COMMANDS.map((item) => (
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy={item.command}
+                data-copy-label={item.command}
+                aria-label={`Copy ${item.label}: ${item.command}`}
+              >
+                <span class="cmd-copy-row__code">{item.command}</span>
+                <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+              </button>
+            ))}
+          </div>
+
+          <div class="prompt-quick-row">
+            <button
+              class="btn btn--quiet"
+              type="button"
+              data-copy={GLIDE_INSTALL_PROMPT}
+              data-copy-label="Glide Install prompt"
+            >
+              Copy install prompt
+            </button>
+            <button
+              class="btn btn--quiet"
+              type="button"
+              data-copy={GLIDE_SKILLS_PROMPT}
+              data-copy-label="Glide Skills + MCP prompt"
+            >
+              Copy skills prompt
+            </button>
+          </div>
         </div>
 
-        <aside class="diff-pane" aria-label="Glide MCP tool call and write-back example" data-reveal>
-          <div class="diff-pane__head">
-            <span class="diff-pane__file">glide mcp</span>
-            <span class="diff-pane__note">Live selection</span>
+        <div class="agent-workbench" data-switch="agent-panels" data-reveal>
+          <div class="tablist" role="tablist" aria-label="Agent integration views">
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-agent-mcp"
+              aria-selected="true"
+              aria-controls="panel-agent-mcp"
+              tabindex="0"
+            >
+              MCP
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-agent-skills"
+              aria-selected="false"
+              aria-controls="panel-agent-skills"
+              tabindex="-1"
+            >
+              Skills prompt
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-agent-install"
+              aria-selected="false"
+              aria-controls="panel-agent-install"
+              tabindex="-1"
+            >
+              Install prompt
+            </button>
           </div>
 
-          <pre class="diff-code"><code><span class="diff-line">get_selection()</span><span class="diff-line">  node: "src/Hero.tsx:10:6"</span><span class="diff-line">  tag:  "h1"</span><span class="diff-line"></span><span class="diff-line">update_styles(&#123; color: "#38bdf8" &#125;)</span><span class="diff-line diff-line--del">- text-neutral-900</span><span class="diff-line diff-line--add">+ text-sky-400</span></code></pre>
+          <aside
+            class="diff-pane"
+            role="tabpanel"
+            id="panel-agent-mcp"
+            aria-labelledby="tab-agent-mcp"
+          >
+            <div class="diff-pane__head">
+              <span class="diff-pane__file">glide mcp</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={MCP_EXAMPLE_CODE}
+                data-copy-label="Glide MCP tool example"
+              >
+                Copy
+              </button>
+            </div>
 
-          <div class="diff-meta">
-            <span>Same transaction server</span>
-            <span>Undoable in canvas</span>
+            <pre
+              class="diff-code"
+              data-copy-code={MCP_EXAMPLE_CODE}
+              data-copy-label="Glide MCP tool example"
+              title="Click to copy code"
+            ><code><span class="diff-line">get_selection()</span><span class="diff-line">  node: "src/Hero.tsx:10:6"</span><span class="diff-line">  tag:  "h1"</span><span class="diff-line"></span><span class="diff-line">update_styles(&#123; color: "#38bdf8" &#125;)</span><span class="diff-line diff-line--del">- text-neutral-900</span><span class="diff-line diff-line--add">+ text-sky-400</span></code></pre>
+
+            <div class="diff-meta">
+              <span>Transaction server</span>
+              <span>Canvas undo</span>
+            </div>
+          </aside>
+
+          <div
+            class="code-panel"
+            role="tabpanel"
+            id="panel-agent-skills"
+            aria-labelledby="tab-agent-skills"
+            hidden
+          >
+            <div class="code-panel__bar">
+              <span class="code-panel__file">prompt: install-glide-skills-mcp.md</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={GLIDE_SKILLS_PROMPT}
+                data-copy-label="Glide Skills + MCP prompt"
+              >
+                Copy prompt
+              </button>
+            </div>
+            <pre
+              class="prompt-code"
+              data-copy-code={GLIDE_SKILLS_PROMPT}
+              data-copy-label="Glide Skills + MCP prompt"
+              title="Click to copy prompt"
+            ><code>{GLIDE_SKILLS_PROMPT}</code></pre>
+            <div class="code-panel__foot">
+              <span>Installs 3 skills + MCP configs + verifier</span>
+              <span>Click block to copy</span>
+            </div>
           </div>
-        </aside>
+
+          <div
+            class="code-panel"
+            role="tabpanel"
+            id="panel-agent-install"
+            aria-labelledby="tab-agent-install"
+            hidden
+          >
+            <div class="code-panel__bar">
+              <span class="code-panel__file">prompt: install-glide.md</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={GLIDE_INSTALL_PROMPT}
+                data-copy-label="Glide Install prompt"
+              >
+                Copy prompt
+              </button>
+            </div>
+            <pre
+              class="prompt-code"
+              data-copy-code={GLIDE_INSTALL_PROMPT}
+              data-copy-label="Glide Install prompt"
+              title="Click to copy prompt"
+            ><code>{GLIDE_INSTALL_PROMPT}</code></pre>
+            <div class="code-panel__foot">
+              <span>Preflight, plugin setup, and HMR verification</span>
+              <span>Click block to copy</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -467,11 +721,21 @@ import {
           <h2 class="section-heading" id="close-heading">Run Glide on your dev server.</h2>
         </div>
         <div class="close-actions">
-          <code class="cmd-chip">npm install -D @srivarsank/glide</code>
+          <button
+            class="cmd-chip"
+            type="button"
+            data-copy="npm install -D @srivarsank/glide"
+            data-copy-label="npm install -D @srivarsank/glide"
+            aria-label="Copy npm install -D @srivarsank/glide"
+          >
+            <span class="cmd-chip__text">npm install -D @srivarsank/glide</span>
+            <span class="cmd-chip__tag" data-copy-state>Copy</span>
+          </button>
           <button
             class="btn btn--quiet"
             type="button"
             data-copy="npm install -D @srivarsank/glide"
+            data-copy-label="npm install -D @srivarsank/glide"
           >
             Copy command
           </button>
@@ -515,4 +779,6 @@ import {
     </div>
     <div class="demo-dialog__frame" data-demo-frame></div>
   </dialog>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </Layout>

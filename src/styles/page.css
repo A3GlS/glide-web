@@ -324,7 +324,7 @@ pre {
   padding-bottom: var(--section-gap-s);
 }
 
-.hero-mast {
+.mast-head {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: var(--gap-columns);
@@ -332,7 +332,7 @@ pre {
   margin-bottom: var(--space-lg);
 }
 
-.hero-title {
+.mast-title {
   font-family: var(--font-display);
   font-size: var(--text-display);
   font-weight: 400;
@@ -376,6 +376,8 @@ pre {
 .cmd-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
   min-height: 44px;
   padding: 0 var(--space-md);
   border: var(--rule-hair) solid var(--color-rule);
@@ -384,9 +386,200 @@ pre {
   color: var(--color-ink);
   font-family: var(--font-outlier);
   font-size: var(--text-sm);
+  line-height: 1;
   white-space: nowrap;
   overflow-x: auto;
   max-width: 100%;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.cmd-chip:hover {
+  border-color: var(--color-accent);
+  background: var(--color-paper-3);
+}
+
+.cmd-chip.is-copied {
+  border-color: var(--color-success);
+}
+
+.cmd-chip__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-chip__tag,
+.cmd-copy-row__tag {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.cmd-chip:hover .cmd-chip__tag,
+.cmd-copy-row:hover .cmd-copy-row__tag {
+  color: var(--color-ink);
+}
+
+.cmd-chip.is-copied .cmd-chip__tag,
+.cmd-copy-row.is-copied .cmd-copy-row__tag,
+.code-panel__copy.is-copied,
+.cmd-inline.is-copied {
+  color: var(--color-success);
+}
+
+.cmd-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  line-height: 1;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.cmd-copy-row:hover {
+  border-color: var(--color-accent);
+  background: var(--color-paper-3);
+}
+
+.cmd-copy-row.is-copied {
+  border-color: var(--color-success);
+}
+
+.cmd-copy-row__code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.cmd-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-xs);
+  border: var(--rule-hair) solid transparent;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+
+.cmd-inline code {
+  color: var(--color-ink);
+}
+
+.cmd-inline:hover {
+  border-color: var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+.cmd-inline.is-copied {
+  border-color: var(--color-success);
+}
+
+.cmd-inline.is-copied code {
+  color: var(--color-success);
+}
+
+[data-copy-code] {
+  cursor: copy;
+}
+
+.code-panel.is-copied,
+.diff-pane.is-copied {
+  border-color: var(--color-success);
+}
+
+.prompt-code {
+  margin: 0;
+  padding: var(--space-lg);
+  max-height: 360px;
+  overflow: auto;
+  font-size: var(--text-xs);
+  line-height: 1.65;
+  color: var(--color-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.install-quick-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.agent-commands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: var(--space-lg) 0 0;
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.prompt-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.agent-workbench {
+  min-width: 0;
+}
+
+.agent-workbench .tablist {
+  margin-bottom: var(--space-sm);
+}
+
+.copy-toast {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: var(--z-toast);
+  max-width: min(90vw, 24rem);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--rule-hair) solid var(--color-success);
+  border-radius: var(--radius-input);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+.copy-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Hero workbench diptych: live film + live AST diff */
@@ -888,19 +1081,6 @@ pre {
   color: var(--color-ink);
 }
 
-.run-note {
-  padding-top: var(--space-md);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--color-ink-2);
-}
-
-.run-note code {
-  color: var(--color-ink);
-  font-size: var(--text-xs);
-}
-
 /* Support table */
 .support-table {
   width: 100%;
@@ -1019,39 +1199,6 @@ pre {
   grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
   gap: var(--gap-columns);
   align-items: start;
-}
-
-.agent-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  margin: var(--space-lg) 0 0;
-  padding-top: var(--space-lg);
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.agent-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
-
-.agent-item dt {
-  font-size: var(--text-md);
-  font-weight: 500;
-  color: var(--color-ink);
-}
-
-.agent-item dd {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.58;
-  color: var(--color-ink-2);
-}
-
-.agent-item code {
-  color: var(--color-ink);
-  font-size: var(--text-xs);
 }
 
 /* Section 6: Closing install band */
@@ -1187,14 +1334,18 @@ pre {
   .pipeline-step,
   .text-link,
   .footer-links a,
-  .code-panel__copy {
+  .code-panel__copy,
+  .cmd-chip,
+  .cmd-copy-row,
+  .cmd-inline,
+  .copy-toast {
     transition: none;
   }
 }
 
 /* Responsive */
 @media (max-width: 68rem) {
-  .hero-mast,
+  .mast-head,
   .hero-workbench,
   .section-head-split,
   .watch-workbench,
@@ -1220,7 +1371,7 @@ pre {
     border-top: var(--rule-hair) solid var(--color-rule);
   }
 
-  .hero-title {
+  .mast-title {
     max-width: none;
   }
 }

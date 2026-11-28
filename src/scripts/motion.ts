@@ -103,12 +103,12 @@ function initScrollChoreography() {
       });
     }
 
-    // Hero settle choreography (single coordinated entrance, <= 550ms)
+    // Hero settle choreography (visible at first paint for LCP, subtle lift)
     const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTl
-      .from('.hero-title', { y: 18, opacity: 0.01, duration: 0.48, clearProps: 'transform,opacity' })
-      .from('.hero-side', { y: 14, opacity: 0.01, duration: 0.42, clearProps: 'transform,opacity' }, '-=0.34')
-      .from('.hero-workbench', { y: 20, opacity: 0.01, duration: 0.52, clearProps: 'transform,opacity' }, '-=0.30');
+      .from('.mast-title', { y: 12, opacity: 0.72, duration: 0.36, clearProps: 'transform,opacity' })
+      .from('.hero-side', { y: 10, opacity: 0.72, duration: 0.32, clearProps: 'transform,opacity' }, '-=0.26')
+      .from('.hero-workbench', { y: 12, opacity: 0.78, duration: 0.38, clearProps: 'transform,opacity' }, '-=0.24');
 
     // Section scroll reveals (always visible at rest if JS disabled)
     document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
@@ -126,8 +126,8 @@ function initScrollChoreography() {
       });
     });
 
-    // Micro-cascade for guarantee items, chapter rows, and agent items
-    const groups = ['.guarantees .guarantee-item', '.chapter-list .chapter-row', '.agent-list .agent-item'];
+    // Micro-cascade for guarantee items, chapter rows, and agent commands
+    const groups = ['.guarantees .guarantee-item', '.chapter-list .chapter-row', '.agent-commands .cmd-copy-row'];
     groups.forEach((selector) => {
       const items = gsap.utils.toArray<HTMLElement>(selector);
       if (!items.length) return;
@@ -362,33 +362,118 @@ function initVideoPlayers() {
 }
 
 /* --------------------------------------------------------------------------
- * 5. Copy buttons, Hero diff swatches, Tab switchers, Cinema modal
+ * 5. Instant-copy engine, Hero diff swatches, Tab switchers, Cinema modal
  * -------------------------------------------------------------------------- */
+async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {}
+
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-9999px';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function initInteractions() {
-  // Copy command buttons
+  const toastEl = document.getElementById('copy-toast');
+  let toastTimer: number | undefined;
+
+  const showCopyToast = (label?: string | null) => {
+    if (!toastEl) return;
+    toastEl.textContent = label ? `Copied ${label}` : 'Copied to clipboard';
+    toastEl.classList.add('is-visible');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.classList.remove('is-visible');
+    }, 1800);
+  };
+
+  const timers = new WeakMap<HTMLElement, number>();
+  const markCopied = (el: HTMLElement) => {
+    const stateEl = el.querySelector<HTMLElement>('[data-copy-state]');
+    const target = stateEl ?? (el.matches('.btn, .code-panel__copy') ? el : null);
+    if (target && !target.dataset.originalLabel) {
+      target.dataset.originalLabel = target.textContent || '';
+    }
+    if (target) target.textContent = 'Copied';
+    el.classList.add('is-copied');
+
+    const prev = timers.get(el);
+    if (prev) window.clearTimeout(prev);
+    const id = window.setTimeout(() => {
+      el.classList.remove('is-copied');
+      if (target && target.dataset.originalLabel !== undefined) {
+        target.textContent = target.dataset.originalLabel;
+      }
+    }, 1600);
+    timers.set(el, id);
+  };
+
+  // Instant-copy buttons, command chips, and inline commands
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
-    const original = btn.textContent;
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy');
       if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = 'Copied';
-        hopMascot();
-        window.setTimeout(() => {
-          btn.textContent = original;
-        }, 1600);
-      } catch {}
+      const ok = await copyToClipboard(text);
+      if (!ok) return;
+      markCopied(btn);
+      const container = btn.closest<HTMLElement>('.code-panel, .diff-pane');
+      if (container) markCopied(container);
+      showCopyToast(btn.getAttribute('data-copy-label'));
+      hopMascot();
     });
   });
 
-  // Hero Tailwind diff token toggle
+  // Click-anywhere instant copy on code and prompt blocks (preserves drag selection)
+  document.querySelectorAll<HTMLElement>('[data-copy-code]').forEach((block) => {
+    block.addEventListener('click', async () => {
+      const selected = window.getSelection()?.toString().trim();
+      if (selected) return;
+      const text = block.getAttribute('data-copy-code') || block.textContent || '';
+      if (!text) return;
+      const ok = await copyToClipboard(text);
+      if (!ok) return;
+      const container = block.closest<HTMLElement>('.code-panel, .diff-pane');
+      if (container) {
+        markCopied(container);
+        const copyBtn = container.querySelector<HTMLButtonElement>('.code-panel__copy');
+        if (copyBtn) markCopied(copyBtn);
+      }
+      showCopyToast(block.getAttribute('data-copy-label'));
+      hopMascot();
+    });
+  });
+
+  // Hero Tailwind diff token toggle (syncs live diff + copyable JSX snippet)
   const diffTokenEl = document.getElementById('hero-diff-token');
+  const heroDiffCode = document.getElementById('hero-diff-code');
+  const heroDiffCopyBtn = document.getElementById('hero-diff-copy');
+  const buildHeroJsx = (token: string) =>
+    `<section className="mx-auto max-w-3xl">\n  <h1 className="\n    mt-6 text-6xl font-semibold\n    ${token}\n  ">\n    Notes your whole team can find.\n  </h1>\n</section>`;
+
   document.querySelectorAll<HTMLButtonElement>('[data-diff-token]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const token = btn.getAttribute('data-diff-token');
       if (!token || !diffTokenEl) return;
       diffTokenEl.textContent = `+   ${token}`;
+      const nextSnippet = buildHeroJsx(token);
+      heroDiffCode?.setAttribute('data-copy-code', nextSnippet);
+      heroDiffCopyBtn?.setAttribute('data-copy', nextSnippet);
       document.querySelectorAll<HTMLButtonElement>('[data-diff-token]').forEach((b) => {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
