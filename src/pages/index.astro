@@ -800,7 +800,11 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             <details class="faq-item" open={idx === 0}>
               <summary class="faq-item__q">
                 <span>{item.question}</span>
-                <span class="faq-item__icon" aria-hidden="true"></span>
+                <span class="faq-item__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
               </summary>
               <div class="faq-item__a">
                 <p>{item.answer}</p>
