@@ -584,9 +584,9 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {ARCHITECTURE_PARTS.map((row) => (
                 <tr>
-                  <td><strong>{row.part}</strong></td>
-                  <td>{row.role}</td>
-                  <td><code>{row.location}</code></td>
+                  <td data-label="Subsystem"><strong>{row.part}</strong></td>
+                  <td data-label="Role">{row.role}</td>
+                  <td data-label="Package"><code>{row.location}</code></td>
                 </tr>
               ))}
             </tbody>
@@ -616,10 +616,10 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {ADAPTER_SPECS.map((row) => (
                 <tr>
-                  <td><strong>{row.framework}</strong></td>
-                  <td><code>{row.engine}</code></td>
-                  <td>{row.supported}</td>
-                  <td>{row.refused}</td>
+                  <td data-label="File type"><strong>{row.framework}</strong></td>
+                  <td data-label="Engine"><code>{row.engine}</code></td>
+                  <td data-label="Supported">{row.supported}</td>
+                  <td data-label="Refused">{row.refused}</td>
                 </tr>
               ))}
             </tbody>
@@ -650,10 +650,10 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {TAILWIND_PREFIXES.map((row) => (
                 <tr>
-                  <td>{row.prop}</td>
-                  <td><code>{row.prefix}</code></td>
-                  <td><code>{row.oldToken}</code></td>
-                  <td><code>{row.nextToken}</code></td>
+                  <td data-label="Property">{row.prop}</td>
+                  <td data-label="Prefix"><code>{row.prefix}</code></td>
+                  <td data-label="Before"><code>{row.oldToken}</code></td>
+                  <td data-label="After"><code>{row.nextToken}</code></td>
                 </tr>
               ))}
             </tbody>
@@ -759,8 +759,8 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {BUNDLED_SKILLS.map((skill) => (
                 <tr>
-                  <td><code>{skill.name}</code></td>
-                  <td>{skill.purpose}</td>
+                  <td data-label="Skill"><code>{skill.name}</code></td>
+                  <td data-label="What it teaches the agent">{skill.purpose}</td>
                 </tr>
               ))}
             </tbody>
@@ -819,8 +819,8 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {MCP_TOOL_CATALOG.map((tool) => (
                 <tr>
-                  <td><code>{tool.name}</code></td>
-                  <td>
+                  <td data-label="Tool"><code>{tool.name}</code></td>
+                  <td data-label="Type">
                     <span
                       class:list={[
                         'docs-badge',
@@ -831,8 +831,8 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
                       {tool.kind}
                     </span>
                   </td>
-                  <td><code>{tool.params}</code></td>
-                  <td>{tool.summary}</td>
+                  <td data-label="Parameters"><code>{tool.params}</code></td>
+                  <td data-label="Behavior">{tool.summary}</td>
                 </tr>
               ))}
             </tbody>
@@ -905,9 +905,9 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
             <tbody>
               {TROUBLESHOOTING_ROWS.map((row) => (
                 <tr>
-                  <td><code>{row.code}</code></td>
-                  <td>{row.cause}</td>
-                  <td>{row.fix}</td>
+                  <td data-label="Code / Symptom"><code>{row.code}</code></td>
+                  <td data-label="Cause">{row.cause}</td>
+                  <td data-label="Fix">{row.fix}</td>
                 </tr>
               ))}
             </tbody>
