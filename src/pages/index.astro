@@ -1,0 +1,470 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/frameworks';
+---
+
+<Layout>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="/" aria-label="Glide home">
+        <img src="/assets/logo.svg" width="24" height="24" alt="" />
+        <span>Glide</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#safe-edits">Safe edits</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#architecture">Write loop</a></li>
+        <li><a href="#agents">MCP</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a
+          class="nav-link-btn"
+          href="https://github.com/SrivarsanK/Glide"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <details class="nav-mobile">
+          <summary aria-label="Open section links">Menu</summary>
+          <div class="nav-mobile-panel">
+            <a href="#safe-edits">Safe edits</a>
+            <a href="#install">Install</a>
+            <a href="#architecture">Write loop</a>
+            <a href="#agents">MCP</a>
+          </div>
+        </details>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-heading">
+      <div class="hero-mast">
+        <h1 class="hero-title" id="hero-heading">Edit live pages straight into source.</h1>
+        <div class="hero-side">
+          <p class="hero-lede">
+            Select elements on your Vite dev server; Glide writes atomic diffs.
+          </p>
+          <div class="hero-install-row">
+            <code class="cmd-chip">npm install -D @srivarsank/glide</code>
+            <button
+              class="btn"
+              type="button"
+              data-copy="npm install -D @srivarsank/glide"
+            >
+              Copy install
+            </button>
+          </div>
+          <div class="hero-secondary">
+            <a
+              class="text-link"
+              href="https://www.youtube.com/watch?v=itpLGY9rQKU"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch 2:22 walkthrough
+            </a>
+            <span>Apache 2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-workbench">
+        <figure
+          class="hero-stage"
+          data-slot="hero"
+          data-kind="product"
+          data-alt="Glide editor selecting a heading inside Hero.tsx with layers and properties panels"
+        >
+          <img
+            src="/assets/editor.png"
+            width="1920"
+            height="1200"
+            alt="Glide visual editor running on Hero.tsx with the heading selected, layers tree on the left, authored props inspector on the right, and canvas toolbar along the bottom"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <aside class="diff-pane" aria-label="Hero.tsx atomic source diff preview">
+          <div class="diff-pane__head">
+            <span class="diff-pane__file">Hero.tsx:10</span>
+            <span class="diff-pane__note">One changed token</span>
+          </div>
+
+          <pre class="diff-code"><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-neutral-900</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-sky-400</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
+
+          <div class="diff-pane__foot">
+            <div class="diff-swatches" role="group" aria-label="Preview Tailwind class write-back">
+              <button class="swatch-btn" type="button" data-diff-token="text-sky-400" aria-pressed="true">sky-400</button>
+              <button class="swatch-btn" type="button" data-diff-token="text-slate-100" aria-pressed="false">slate-100</button>
+              <button class="swatch-btn" type="button" data-diff-token="text-amber-300" aria-pressed="false">amber-300</button>
+            </div>
+            <div class="diff-meta">
+              <span>SHA-256 digest checked</span>
+              <span>Atomic rename</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band-hairline" id="safe-edits" aria-labelledby="safe-edits-heading">
+      <div class="container">
+        <div class="section-head-split" data-reveal style="--i: 0">
+          <h2 class="section-heading" id="safe-edits-heading">One canvas edit, one token diff.</h2>
+          <p class="section-intro">
+            Glide rewrites only the changed utility inside authored class expressions while keeping variants and comments untouched.
+          </p>
+        </div>
+
+        <div class="edits-workbench">
+          <figure class="inspector-crop" data-kind="product" data-reveal style="--i: 1">
+            <img
+              src="/assets/editor-inspector.png"
+              width="342"
+              height="710"
+              loading="lazy"
+              alt="Glide properties inspector showing breakpoint Base, state Default, style format Auto, Authored props className mt-6 text-6xl font-semibold, and layout controls"
+            />
+          </figure>
+
+          <div class="edits-right" data-reveal style="--i: 2">
+            <div class="diff-pane">
+              <div class="diff-pane__head">
+                <span class="diff-pane__file">Button.tsx:14</span>
+                <span class="diff-pane__note">cn() expression</span>
+              </div>
+
+              <pre class="diff-code"><code><span class="diff-line">export function Button(&#123; children &#125;) &#123;</span><span class="diff-line">  return (</span><span class="diff-line">    &lt;button className=&#123;cn(</span><span class="diff-line">      'px-4 py-2 hover:bg-slate-700',</span><span class="diff-line diff-line--del">-     'bg-slate-800',</span><span class="diff-line diff-line--add">+     'bg-sky-400',</span><span class="diff-line">    )&#125;&gt;</span><span class="diff-line diff-line--comment">      &#123;/* comments stay intact */&#125;</span><span class="diff-line">      &#123;children&#125;</span><span class="diff-line">    &lt;/button&gt;</span><span class="diff-line">  );</span><span class="diff-line">&#125;</span></code></pre>
+
+              <div class="diff-meta">
+                <span>Refuses dynamic spreads</span>
+                <span>Preserves quote style</span>
+              </div>
+            </div>
+
+            <dl class="guarantees">
+              <div class="guarantee-item">
+                <dt>Exact targeting</dt>
+                <dd>File, line, column, JSX hash.</dd>
+              </div>
+              <div class="guarantee-item">
+                <dt>Stale-file guard</dt>
+                <dd>SHA-256 digests block stale edits.</dd>
+              </div>
+              <div class="guarantee-item">
+                <dt>Class expressions</dt>
+                <dd>cn, clsx, cva, template strings.</dd>
+              </div>
+              <div class="guarantee-item">
+                <dt>Local loopback</dt>
+                <dd>127.0.0.1 with session token.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-well" id="install" aria-labelledby="install-heading">
+      <div class="container">
+        <div class="install-head" data-reveal style="--i: 0">
+          <h2 class="section-heading" id="install-heading">Serve the editor at /__glide/.</h2>
+          <p class="run-note">
+            Run <code>npm run dev</code> and open <code>127.0.0.1:5173/__glide/</code>.
+          </p>
+        </div>
+
+        <div class="install-grid" data-switch="frameworks">
+          <div>
+            <div class="tablist" role="tablist" aria-label="Framework configuration">
+              {FRAMEWORK_SETUPS.map((fw, index) => (
+                <button
+                  class="tab-btn"
+                  type="button"
+                  role="tab"
+                  id={`tab-fw-${fw.id}`}
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  aria-controls={`panel-fw-${fw.id}`}
+                  tabindex={index === 0 ? '0' : '-1'}
+                >
+                  {fw.label}
+                </button>
+              ))}
+            </div>
+
+            {FRAMEWORK_SETUPS.map((fw, index) => (
+              <div
+                class="code-panel"
+                role="tabpanel"
+                id={`panel-fw-${fw.id}`}
+                aria-labelledby={`tab-fw-${fw.id}`}
+                hidden={index !== 0}
+              >
+                <div class="code-panel__bar">
+                  <span class="code-panel__file">{fw.filename}</span>
+                  <button class="code-panel__copy" type="button" data-copy={fw.code}>
+                    Copy snippet
+                  </button>
+                </div>
+                <pre><code>{fw.code}</code></pre>
+              </div>
+            ))}
+          </div>
+
+          <table class="support-table">
+            <thead>
+              <tr>
+                <th scope="col">File type</th>
+                <th scope="col">Styles, text</th>
+                <th scope="col">Structure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="File type">JSX / TSX</td>
+                <td data-label="Styles, text">Yes</td>
+                <td data-label="Structure">Yes</td>
+              </tr>
+              <tr>
+                <td data-label="File type">Vue, Svelte, Astro</td>
+                <td data-label="Styles, text">Yes</td>
+                <td data-label="Structure">Refused</td>
+              </tr>
+              <tr>
+                <td data-label="File type">Plain HTML</td>
+                <td data-label="Styles, text">Yes</td>
+                <td data-label="Structure">Refused</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-open container" id="architecture" aria-labelledby="arch-heading">
+      <div data-switch="pipeline">
+        <div class="arch-head" data-reveal style="--i: 0">
+          <h2 class="section-heading" id="arch-heading">Trace the HMR-to-AST write loop.</h2>
+          <div class="tablist" role="tablist" aria-label="Glide architecture views">
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-pipe-loop"
+              aria-selected="true"
+              aria-controls="panel-pipe-loop"
+              tabindex="0"
+            >
+              Write loop
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-pipe-gates"
+              aria-selected="false"
+              aria-controls="panel-pipe-gates"
+              tabindex="-1"
+            >
+              Refusal gates
+            </button>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-pipe-loop" aria-labelledby="tab-pipe-loop">
+          <ol class="pipeline-grid">
+            {WRITE_LOOP_STAGES.map((stage) => (
+              <li class="pipeline-step">
+                <span class="pipeline-step__num">{stage.step}</span>
+                <h3 class="pipeline-step__title">{stage.title}</h3>
+                <code class="pipeline-step__spec">{stage.spec}</code>
+                <p class="pipeline-step__detail">{stage.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div role="tabpanel" id="panel-pipe-gates" aria-labelledby="tab-pipe-gates" hidden>
+          <ol class="pipeline-grid">
+            {REFUSAL_GATES.map((stage) => (
+              <li class="pipeline-step">
+                <span class="pipeline-step__num">{stage.step}</span>
+                <h3 class="pipeline-step__title">{stage.title}</h3>
+                <code class="pipeline-step__spec">{stage.spec}</code>
+                <p class="pipeline-step__detail">{stage.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-hairline" id="agents" aria-labelledby="agents-heading">
+      <div class="container split-agents">
+        <div data-reveal style="--i: 0">
+          <h2 class="section-heading" id="agents-heading">Hand live canvas selections to MCP.</h2>
+          <p class="section-intro">
+            Agents read canvas coordinates and write verified diffs.
+          </p>
+
+          <dl class="agent-list">
+            <div class="agent-item">
+              <dt>MCP server</dt>
+              <dd><code>npx @srivarsank/glide mcp</code></dd>
+            </div>
+            <div class="agent-item">
+              <dt>Agent skills</dt>
+              <dd><code>npx @srivarsank/glide install-skills</code></dd>
+            </div>
+            <div class="agent-item">
+              <dt>Component registry</dt>
+              <dd><code>glide-components.json</code> updated in 300&nbsp;ms.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="diff-pane" aria-label="Glide MCP tool call and write-back example" data-reveal style="--i: 1">
+          <div class="diff-pane__head">
+            <span class="diff-pane__file">glide mcp</span>
+            <span class="diff-pane__note">Live selection</span>
+          </div>
+
+          <pre class="diff-code"><code><span class="diff-line">get_selection()</span><span class="diff-line">  node: "src/Hero.tsx:10:6"</span><span class="diff-line">  tag:  "h1"</span><span class="diff-line"></span><span class="diff-line">update_styles(&#123; color: "#38bdf8" &#125;)</span><span class="diff-line diff-line--del">- text-neutral-900</span><span class="diff-line diff-line--add">+ text-sky-400</span></code></pre>
+
+          <div class="diff-meta">
+            <span>Same transaction server</span>
+            <span>Undoable in canvas</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band-close" aria-labelledby="close-heading">
+      <div class="container close-row">
+        <h2 class="section-heading" id="close-heading">Run Glide on your dev server.</h2>
+        <div class="close-actions">
+          <code class="cmd-chip">npm install -D @srivarsank/glide</code>
+          <button
+            class="btn btn--quiet"
+            type="button"
+            data-copy="npm install -D @srivarsank/glide"
+          >
+            Copy command
+          </button>
+          <a
+            class="btn btn--quiet"
+            href="https://www.npmjs.com/package/@srivarsank/glide"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on npm
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-meta">
+        <a class="brand" href="/" aria-label="Glide home">
+          <img src="/assets/logo.svg" width="24" height="24" alt="" />
+          <span>Glide</span>
+        </a>
+        <span>Apache License 2.0</span>
+        <span>Node 22.22 or later</span>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/SrivarsanK/Glide" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/@srivarsank/glide" target="_blank" rel="noopener noreferrer">npm</a></li>
+        <li><a href="https://www.youtube.com/watch?v=itpLGY9rQKU" target="_blank" rel="noopener noreferrer">Demo</a></li>
+        <li><a href="https://github.com/SrivarsanK/Glide/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+        <li><a href="https://github.com/SrivarsanK/Glide/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      const original = btn.textContent;
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy');
+        if (!text) return;
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied';
+          window.setTimeout(() => {
+            btn.textContent = original;
+          }, 1600);
+        } catch {}
+      });
+    });
+
+    const diffTokenEl = document.getElementById('hero-diff-token');
+    document.querySelectorAll('[data-diff-token]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const token = btn.getAttribute('data-diff-token');
+        if (!token || !diffTokenEl) return;
+        diffTokenEl.textContent = `+   ${token}`;
+        document.querySelectorAll('[data-diff-token]').forEach((b) => {
+          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-switch]').forEach((group) => {
+      const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+      const activate = (nextTab) => {
+        tabs.forEach((tab) => {
+          const selected = tab === nextTab;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+          const panelId = tab.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) panel.hidden = !selected;
+        });
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activate(tab));
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
+          event.preventDefault();
+          let nextIndex = index;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = tabs.length - 1;
+          tabs[nextIndex].focus();
+          activate(tabs[nextIndex]);
+        });
+      });
+    });
+
+    document.querySelectorAll('.nav-mobile-panel a').forEach((link) => {
+      link.addEventListener('click', () => {
+        const details = link.closest('details');
+        if (details) details.removeAttribute('open');
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+    }
+  </script>
+</Layout>
