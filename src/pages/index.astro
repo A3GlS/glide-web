@@ -22,7 +22,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
 </section>`;
 ---
 
-<Layout>
+<Layout preloadHeroPoster={true}>
   <header class="site-header">
     <nav class="container nav" aria-label="Primary">
       <a class="brand" href="/" aria-label="Glide home">
@@ -32,8 +32,8 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       <ul class="nav-links">
         <li><a href="#safe-edits">Watch edits</a></li>
         <li><a href="#install">Install</a></li>
-        <li><a href="#architecture">Write loop</a></li>
         <li><a href="#agents">Prompts</a></li>
+        <li><a href="/docs">Docs</a></li>
       </ul>
       <div class="nav-actions">
         <a
@@ -51,6 +51,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             <a href="#install">Install</a>
             <a href="#architecture">Write loop</a>
             <a href="#agents">Prompts</a>
+            <a href="/docs">Docs</a>
           </div>
         </details>
       </div>
@@ -763,6 +764,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
         <span>Node 22.22 or later</span>
       </div>
       <ul class="footer-links">
+        <li><a href="/docs">Docs</a></li>
         <li><a href="https://github.com/SrivarsanK/Glide" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://www.npmjs.com/package/@srivarsank/glide" target="_blank" rel="noopener noreferrer">npm</a></li>
         <li><a href="https://www.youtube.com/watch?v=itpLGY9rQKU" target="_blank" rel="noopener noreferrer">Demo</a></li>
