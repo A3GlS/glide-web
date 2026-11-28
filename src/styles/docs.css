@@ -7,8 +7,8 @@
 
 .docs-shell {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: var(--space-2xl);
+  grid-template-columns: clamp(200px, 19vw, 248px) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
   padding-top: var(--space-xl);
   padding-bottom: var(--section-gap-l);
   align-items: start;
@@ -231,6 +231,7 @@
   padding-bottom: var(--space-2xl);
   border-bottom: var(--rule-hair) solid var(--color-rule);
   scroll-margin-top: 88px;
+  min-width: 0;
 }
 
 .docs-section:last-child {
@@ -412,10 +413,10 @@
   color: var(--color-mascot);
 }
 
-/* Shortcuts 3-column grid */
+/* Shortcuts fluid grid */
 .docs-shortcut-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-md);
 }
 
@@ -523,7 +524,8 @@
   display: block;
 }
 
-@media (max-width: 68rem) {
+/* Tablet (< 64rem / 1024px): keep 2-col cards & 3-col mobile TOC */
+@media (max-width: 63.9375rem) {
   .docs-shell {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-lg);
@@ -537,14 +539,76 @@
     display: block;
   }
 
-  .docs-hero__cmds,
-  .docs-shortcut-grid,
-  .docs-two-col {
-    grid-template-columns: minmax(0, 1fr);
+  .docs-mobile-toc__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 40rem) {
+/* Mobile (< 48rem / 768px): stack tables into readable cards & single-column grids */
+@media (max-width: 47.9375rem) {
+  .docs-mobile-toc__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .docs-two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs-table-wrap {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+  }
+
+  .docs-table,
+  .docs-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    width: 100%;
+  }
+
+  .docs-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .docs-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+  }
+
+  .docs-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    word-break: break-word;
+  }
+
+  .docs-table td::before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .docs-table td .docs-badge,
+  .docs-table td > code {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 30rem) {
   .docs-mobile-toc__list {
     grid-template-columns: minmax(0, 1fr);
   }
