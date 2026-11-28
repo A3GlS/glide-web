@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
 import '../styles/docs.css';
 import {
@@ -36,40 +38,7 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
   title="Glide Docs — Install, AST Write Loop, Agent Skills & MCP"
   description="Complete documentation for @srivarsank/glide: Vite setup, framework adapters, Tailwind rewriting, AI agent skills, 14 MCP tools, and troubleshooting."
 >
-  <header class="site-header">
-    <nav class="container nav" aria-label="Primary">
-      <a class="brand" href="/" aria-label="Glide home">
-        <img src="/assets/logo.svg" width="24" height="24" alt="" />
-        <span>Glide</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="/#safe-edits">Watch edits</a></li>
-        <li><a href="/#install">Install</a></li>
-        <li><a href="/#agents">Prompts</a></li>
-        <li><a href="/docs" class="docs-header-active" aria-current="page">Docs</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a
-          class="nav-link-btn"
-          href="https://github.com/SrivarsanK/Glide"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        <details class="nav-mobile">
-          <summary aria-label="Open section links">Menu</summary>
-          <div class="nav-mobile-panel">
-            <a href="/">Home</a>
-            <a href="/#safe-edits">Watch edits</a>
-            <a href="/#install">Install</a>
-            <a href="/#agents">Prompts</a>
-            <a href="/docs">Docs</a>
-          </div>
-        </details>
-      </div>
-    </nav>
-  </header>
+  <SiteHeader active="docs" />
 
   <main id="main" class="container docs-shell">
     <aside class="docs-sidebar" aria-label="Documentation sections">
@@ -948,26 +917,7 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div class="footer-meta">
-        <a class="brand" href="/" aria-label="Glide home">
-          <img src="/assets/logo.svg" width="24" height="24" alt="" />
-          <span>Glide</span>
-        </a>
-        <span>Apache License 2.0</span>
-        <span>Node 22.22 or later</span>
-      </div>
-      <ul class="footer-links">
-        <li><a href="/">Home</a></li>
-        <li><a href="/docs">Docs</a></li>
-        <li><a href="https://github.com/SrivarsanK/Glide" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://www.npmjs.com/package/@srivarsank/glide" target="_blank" rel="noopener noreferrer">npm</a></li>
-        <li><a href="https://github.com/SrivarsanK/Glide/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
-        <li><a href="https://github.com/SrivarsanK/Glide/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
-      </ul>
-    </div>
-  </footer>
+  <SiteFooter />
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </Layout>
