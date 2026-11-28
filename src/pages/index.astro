@@ -12,7 +12,21 @@ import {
   GLIDE_SKILLS_PROMPT,
   AGENT_COMMANDS,
   MCP_EXAMPLE_CODE,
+  FAQ_ITEMS,
 } from '../data/frameworks';
+
+const FAQ_SCHEMA = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+});
 
 const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <h1 className="
@@ -683,6 +697,47 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="band-hairline" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-aside" data-reveal>
+          <h2 class="section-heading" id="faq-heading">Common questions.</h2>
+          <p class="section-intro">
+            Direct answers on production output, AST safety, MCP agents, and open-source licensing.
+          </p>
+          <div class="faq-actions">
+            <a class="btn btn--quiet" href="/docs">Read full docs</a>
+            <a class="btn btn--quiet" href="/contact">Ask or contribute</a>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          {FAQ_ITEMS.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary class="faq-item__q">
+                <span>{item.question}</span>
+                <span class="faq-item__icon" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-item__a">
+                <p>{item.answer}</p>
+                {item.codeHint && (
+                  <button
+                    class="cmd-copy-row"
+                    type="button"
+                    data-copy={item.codeHint}
+                    data-copy-label="skills + MCP install commands"
+                  >
+                    <span class="cmd-copy-row__code">{item.codeHint}</span>
+                    <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+                  </button>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+      <script type="application/ld+json" set:html={FAQ_SCHEMA} />
     </section>
 
     <section class="band-close" aria-labelledby="close-heading">

@@ -128,8 +128,13 @@ function initScrollChoreography() {
       });
     });
 
-    // Micro-cascade for guarantee items, chapter rows, and agent commands
-    const groups = ['.guarantees .guarantee-item', '.chapter-list .chapter-row', '.agent-commands .cmd-copy-row'];
+    // Micro-cascade for guarantee items, chapter rows, agent commands, and FAQ items
+    const groups = [
+      '.guarantees .guarantee-item',
+      '.chapter-list .chapter-row',
+      '.agent-commands .cmd-copy-row',
+      '.faq-list .faq-item',
+    ];
     groups.forEach((selector) => {
       const items = gsap.utils.toArray<HTMLElement>(selector);
       if (!items.length) return;

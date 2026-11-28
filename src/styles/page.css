@@ -1373,7 +1373,128 @@ pre {
   align-items: start;
 }
 
-/* Section 6: Closing install band */
+/* Section 6: FAQ accordion */
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+  gap: var(--gap-columns);
+  align-items: start;
+}
+
+.faq-aside {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.faq-aside .section-heading {
+  margin-bottom: 0;
+}
+
+.faq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  min-width: 0;
+}
+
+.faq-item {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  min-width: 0;
+}
+
+.faq-item__q {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding: var(--space-md) 0;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.faq-item__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__q:hover {
+  color: var(--color-accent);
+}
+
+.faq-item__icon {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+  transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+.faq-item__icon::before,
+.faq-item__icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--color-ink-2);
+  transform: translate(-50%, -50%);
+  transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+}
+
+.faq-item__icon::before {
+  width: 10px;
+  height: 1.5px;
+}
+
+.faq-item__icon::after {
+  width: 1.5px;
+  height: 10px;
+}
+
+.faq-item[open] .faq-item__icon {
+  border-color: var(--color-accent);
+}
+
+.faq-item[open] .faq-item__icon::after {
+  transform: translate(-50%, -50%) scaleY(0);
+  opacity: 0;
+}
+
+.faq-item__a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-lg) var(--space-lg) 0;
+  min-width: 0;
+}
+
+.faq-item__a p {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--color-ink-2);
+  max-width: 68ch;
+  overflow-wrap: break-word;
+}
+
+/* Section 7: Closing install band */
 .band-close {
   background: var(--color-paper-2);
   color: var(--color-ink);
@@ -1544,7 +1665,11 @@ pre {
   .cmd-chip,
   .cmd-copy-row,
   .cmd-inline,
-  .copy-toast {
+  .copy-toast,
+  .faq-item__q,
+  .faq-item__icon,
+  .faq-item__icon::before,
+  .faq-item__icon::after {
     transition: none;
   }
 }
@@ -1582,8 +1707,13 @@ pre {
   .section-head-split,
   .watch-workbench,
   .install-grid,
-  .split-agents {
+  .split-agents,
+  .faq-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .faq-aside {
+    position: static;
   }
 
   /* Tablet balanced 2-column sub-grids */
@@ -1725,16 +1855,22 @@ pre {
 
   .hero-install-row,
   .close-actions,
-  .prompt-quick-row {
+  .prompt-quick-row,
+  .faq-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
   .hero-install-row > *,
   .close-actions > *,
-  .prompt-quick-row > * {
+  .prompt-quick-row > *,
+  .faq-actions > * {
     width: 100%;
     max-width: 100%;
+  }
+
+  .faq-item__a {
+    padding-right: 0;
   }
 
   .stage-toolbar {
