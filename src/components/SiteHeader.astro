@@ -31,11 +31,16 @@ const homePrefix = active === 'home' ? '' : '/';
 <header class="site-header" data-site-header>
   <nav class="container nav" aria-label="Primary">
     <div class="nav-brand-group">
-      <a class="brand" href="/" aria-label="Glide home">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="/assets/logo.svg" width="22" height="22" alt="" />
-        </span>
-        <span class="brand-name">Glide</span>
+      <a class="brand brand--wordmark" href="/" aria-label="Glide" title="Glide">
+        <img
+          class="brand-wordmark"
+          src="/assets/glide-wordmark.png"
+          width="64"
+          height="38"
+          alt="Glide"
+          decoding="async"
+          fetchpriority="high"
+        />
       </a>
       <a
         class="brand-oss"

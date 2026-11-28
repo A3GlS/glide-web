@@ -120,6 +120,24 @@ pre {
   white-space: nowrap;
 }
 
+.brand--wordmark {
+  min-height: 44px;
+  padding: 2px 0;
+}
+
+.brand-wordmark {
+  display: block;
+  width: auto;
+  height: 36px;
+  object-fit: contain;
+  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+}
+
+.brand--wordmark:hover .brand-wordmark {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
 .brand-mark {
   width: 34px;
   height: 34px;
@@ -1492,6 +1510,7 @@ pre {
 
 @media (prefers-reduced-motion: reduce) {
   .site-header,
+  .brand-wordmark,
   .brand-mark,
   .brand-oss,
   .nav-rail a,
