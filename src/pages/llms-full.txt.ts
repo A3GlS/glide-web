@@ -9,7 +9,7 @@ import { ADAPTER_SPECS, MCP_TOOL_CATALOG, TROUBLESHOOTING_ROWS } from '../data/d
 
 export const GET: APIRoute = () => {
   const sections: string[] = [
-    '# Glide (@srivarsank/glide) — Complete Technical Reference',
+    '# Glide (@srivarsank/glide): Complete Technical Reference',
     '',
     'Glide is an Apache 2.0 open-source, local, code-native visual editor for Vite 6–8 projects (Node.js >= 22.22.0).',
     'Website: https://glidesrc.vercel.app',

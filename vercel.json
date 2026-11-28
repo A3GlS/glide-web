@@ -15,7 +15,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|site\\.webmanifest)",
+      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|oembed\\.json|site\\.webmanifest)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]

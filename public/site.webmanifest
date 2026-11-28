@@ -1,5 +1,5 @@
 {
-  "name": "Glide — Open-Source Code-Native Visual Editor",
+  "name": "Glide: Open-Source Code-Native Visual Editor",
   "short_name": "Glide",
   "description": "Local visual editor for React, Vue, Svelte, Astro, and HTML that writes atomic AST diffs straight back to source code.",
   "start_url": "/",

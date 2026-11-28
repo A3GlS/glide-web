@@ -33,7 +33,7 @@ const DOCS_GRAPH = [
   {
     '@type': 'TechArticle',
     '@id': `${SITE}/docs#article`,
-    headline: 'Glide Documentation — Vite Setup, AST Write Loop, Tailwind & MCP Tools',
+    headline: 'Glide Docs: Vite Setup, AST Write Loop, Tailwind & MCP Tools',
     description:
       'Complete technical guide to installing @srivarsank/glide, configuring React/Vue/Svelte/Astro adapters, surgical Tailwind rewriting, AI agent skills, and 14 MCP tools.',
     url: `${SITE}/docs`,
@@ -64,8 +64,8 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
 ---
 
 <Layout
-  title="Glide Docs — Setup, AST Write Loop, Tailwind & MCP Tools"
-  description="Complete documentation for @srivarsank/glide: Vite plugin setup, React/Vue/Svelte/Astro adapters, surgical Tailwind rewriting, agent skills, and 14 MCP tools."
+  title="Glide Docs | Vite Setup, AST Write Loop, Tailwind & MCP"
+  description="Complete documentation for @srivarsank/glide: Vite plugin setup, React, Vue, Svelte, and Astro adapters, Tailwind rewriting, agent skills, and 14 MCP tools."
   ogType="article"
   jsonLd={DOCS_GRAPH}
 >
@@ -167,7 +167,7 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
         <p class="docs-prose">
           Glide runs locally on your existing Vite dev server (Node.js <code>22.22+</code>, Vite <code>6</code>,
           <code>7</code>, or <code>8</code>). It stamps each rendered element with its file, line, and column in
-          development only—production builds ship zero Glide code or attributes.
+          development only. Production builds ship zero Glide code or attributes.
         </p>
 
         <ol class="docs-steps">
@@ -720,7 +720,7 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
 
         <ul class="docs-list">
           <li><strong>Layout-safe drag & resize:</strong> Previews live with zero disk writes during drag. On release, writes layout styles (Tailwind classes or inline styles) and adds <code>position: relative</code> for normal-flow nodes so flex/grid flow never collapses.</li>
-          <li><strong>Pasteboard drafts:</strong> Moving an element off-canvas wraps it as <code>{'{false && <div data-gl-workspace-id="..." ...>}'}</code>. It never renders—do not delete it as dead code.</li>
+          <li><strong>Pasteboard drafts:</strong> Moving an element off-canvas wraps it as <code>{'{false && <div data-gl-workspace-id="..." ...>}'}</code>. It never renders; do not delete it as dead code.</li>
           <li><strong>No sidecar file:</strong> Glide does not create or require <code>glide-positions.json</code>.</li>
         </ul>
       </section>
