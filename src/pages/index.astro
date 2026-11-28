@@ -207,14 +207,18 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 preload="metadata"
               ></video>
             </div>
-            <div class="video-progress" aria-hidden="true">
-              <div class="video-progress__fill" data-video-progress></div>
-            </div>
             <div class="stage-toolbar">
               <span class="diff-pane__note">Mockup to live source in 10&nbsp;s</span>
               <div class="stage-controls">
-                <button class="stage-btn" type="button" data-video-mute aria-pressed="false">Sound off</button>
-                <button class="stage-btn" type="button" data-video-toggle aria-pressed="true">Pause</button>
+                <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
+                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5a1 1 0 0 1 1.52-.85l11 7.5a1 1 0 0 1 0 1.7l-11 7.5A1 1 0 0 1 7 19.5v-15z" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -233,13 +237,18 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 preload="none"
               ></video>
             </div>
-            <div class="video-progress" aria-hidden="true">
-              <div class="video-progress__fill" data-video-progress></div>
-            </div>
             <div class="stage-toolbar">
               <span class="diff-pane__note">Live canvas edit session</span>
               <div class="stage-controls">
-                <button class="stage-btn" type="button" data-video-toggle aria-pressed="false">Pause</button>
+                <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="false" aria-label="Play video" title="Play">
+                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5a1 1 0 0 1 1.52-.85l11 7.5a1 1 0 0 1 0 1.7l-11 7.5A1 1 0 0 1 7 19.5v-15z" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
@@ -330,14 +339,18 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 preload="metadata"
               ></video>
             </div>
-            <div class="video-progress" aria-hidden="true">
-              <div class="video-progress__fill" data-video-progress></div>
-            </div>
             <div class="stage-toolbar">
               <span class="diff-pane__file">App.tsx / Button.tsx</span>
               <div class="stage-controls">
-                <button class="stage-btn" type="button" data-video-mute aria-pressed="false">Sound off</button>
-                <button class="stage-btn" type="button" data-video-toggle aria-pressed="true">Pause</button>
+                <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
+                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M7 4.5a1 1 0 0 1 1.52-.85l11 7.5a1 1 0 0 1 0 1.7l-11 7.5A1 1 0 0 1 7 19.5v-15z" />
+                  </svg>
+                </button>
               </div>
             </div>
           </div>

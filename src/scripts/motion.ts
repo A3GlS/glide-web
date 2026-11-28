@@ -220,7 +220,7 @@ function initScrollChoreography() {
 }
 
 /* --------------------------------------------------------------------------
- * 4. Video Stage Controls (WCAG 2.2.2 + Gate 18: pause/play, mute, viewport sync)
+ * 4. Video Stage Controls (WCAG 2.2.2 + Gate 18: pause/play icon, viewport sync)
  * -------------------------------------------------------------------------- */
 function initVideoPlayers() {
   const reduced = prefersReduced();
@@ -228,8 +228,6 @@ function initVideoPlayers() {
   document.querySelectorAll<HTMLElement>('[data-video-stage]').forEach((stage) => {
     const video = stage.querySelector<HTMLVideoElement>('video');
     const toggleBtn = stage.querySelector<HTMLButtonElement>('[data-video-toggle]');
-    const muteBtn = stage.querySelector<HTMLButtonElement>('[data-video-mute]');
-    const progressFill = stage.querySelector<HTMLElement>('[data-video-progress]');
     if (!video) return;
 
     let userPaused = reduced;
@@ -238,12 +236,9 @@ function initVideoPlayers() {
     const syncButtons = () => {
       if (toggleBtn) {
         const playing = !video.paused && !video.ended;
-        toggleBtn.textContent = playing ? 'Pause' : 'Play';
         toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      }
-      if (muteBtn) {
-        muteBtn.textContent = video.muted ? 'Sound off' : 'Sound on';
-        muteBtn.setAttribute('aria-pressed', video.muted ? 'false' : 'true');
+        toggleBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+        toggleBtn.setAttribute('title', playing ? 'Pause' : 'Play');
       }
     };
 
@@ -271,25 +266,8 @@ function initVideoPlayers() {
       syncButtons();
     });
 
-    muteBtn?.addEventListener('click', () => {
-      video.muted = !video.muted;
-      if (!video.muted && video.paused) {
-        userPaused = false;
-        video.play().catch(() => {});
-      }
-      syncButtons();
-    });
-
     video.addEventListener('play', syncButtons);
     video.addEventListener('pause', syncButtons);
-
-    if (progressFill) {
-      video.addEventListener('timeupdate', () => {
-        if (!video.duration || !Number.isFinite(video.duration)) return;
-        const pct = Math.min(1, Math.max(0, video.currentTime / video.duration));
-        progressFill.style.transform = `scaleX(${pct})`;
-      });
-    }
 
     // Off-screen pause for GPU/battery savings (Gate 18)
     const io = new IntersectionObserver(
