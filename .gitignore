@@ -1,0 +1,20 @@
+# Build & Astro cache
+dist/
+.astro/
+node_modules/
+
+# Vercel local links
+.vercel/
+
+# Logs & env
+*.log
+.env
+.env.*
+!.env.example
+
+# Hallmark audit captures
+.hallmark/
+
+# OS
+.DS_Store
+Thumbs.db
