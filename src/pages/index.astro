@@ -1,6 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/frameworks';
+import Mascot from '../components/Mascot.astro';
+import {
+  FRAMEWORK_SETUPS,
+  WATCH_CODE_CHAPTERS,
+  WRITE_LOOP_STAGES,
+  REFUSAL_GATES,
+} from '../data/frameworks';
 ---
 
 <Layout>
@@ -11,7 +17,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
         <span>Glide</span>
       </a>
       <ul class="nav-links">
-        <li><a href="#safe-edits">Safe edits</a></li>
+        <li><a href="#safe-edits">Watch edits</a></li>
         <li><a href="#install">Install</a></li>
         <li><a href="#architecture">Write loop</a></li>
         <li><a href="#agents">MCP</a></li>
@@ -28,7 +34,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
         <details class="nav-mobile">
           <summary aria-label="Open section links">Menu</summary>
           <div class="nav-mobile-panel">
-            <a href="#safe-edits">Safe edits</a>
+            <a href="#safe-edits">Watch edits</a>
             <a href="#install">Install</a>
             <a href="#architecture">Write loop</a>
             <a href="#agents">MCP</a>
@@ -57,38 +63,123 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
             </button>
           </div>
           <div class="hero-secondary">
-            <a
-              class="text-link"
-              href="https://www.youtube.com/watch?v=itpLGY9rQKU"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <button class="text-link" type="button" data-open-demo>
               Watch 2:22 walkthrough
-            </a>
+            </button>
             <span>Apache 2.0</span>
           </div>
         </div>
       </div>
 
       <div class="hero-workbench">
-        <figure
-          class="hero-stage"
-          data-slot="hero"
-          data-kind="product"
-          data-alt="Glide editor selecting a heading inside Hero.tsx with layers and properties panels"
-        >
-          <img
-            src="/assets/editor.png"
-            width="1920"
-            height="1200"
-            alt="Glide visual editor running on Hero.tsx with the heading selected, layers tree on the left, authored props inspector on the right, and canvas toolbar along the bottom"
-            fetchpriority="high"
-          />
-        </figure>
+        <div class="stage-shell">
+          <div class="stage-toolbar">
+            <div class="stage-tabs" role="tablist" aria-label="Hero preview mode">
+              <button
+                class="stage-btn"
+                type="button"
+                role="tab"
+                data-hero-mode="intro"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Intro film
+              </button>
+              <button
+                class="stage-btn"
+                type="button"
+                role="tab"
+                data-hero-mode="live"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Live editor
+              </button>
+              <button
+                class="stage-btn"
+                type="button"
+                role="tab"
+                data-hero-mode="canvas"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                Canvas still
+              </button>
+            </div>
+          </div>
+
+          <div data-hero-panel="intro" data-video-stage>
+            <div class="video-viewport">
+              <video
+                src="/media/glide-intro.mp4"
+                poster="/media/glide-intro-poster.jpg"
+                width="1280"
+                height="720"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <div class="video-progress" aria-hidden="true">
+              <div class="video-progress__fill" data-video-progress></div>
+            </div>
+            <div class="stage-toolbar">
+              <span class="diff-pane__note">Mockup to live source in 10&nbsp;s</span>
+              <div class="stage-controls">
+                <button class="stage-btn" type="button" data-video-mute aria-pressed="false">Sound off</button>
+                <button class="stage-btn" type="button" data-video-toggle aria-pressed="true">Pause</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-hero-panel="live" data-video-stage hidden>
+            <div class="video-viewport">
+              <video
+                src="/media/glide-live-edit.mp4"
+                poster="/media/glide-live-poster.jpg"
+                width="1280"
+                height="720"
+                muted
+                loop
+                playsinline
+                preload="none"
+              ></video>
+            </div>
+            <div class="video-progress" aria-hidden="true">
+              <div class="video-progress__fill" data-video-progress></div>
+            </div>
+            <div class="stage-toolbar">
+              <span class="diff-pane__note">Live canvas edit session</span>
+              <div class="stage-controls">
+                <button class="stage-btn" type="button" data-video-toggle aria-pressed="false">Pause</button>
+              </div>
+            </div>
+          </div>
+
+          <div data-hero-panel="canvas" hidden>
+            <div class="video-viewport">
+              <img
+                src="/assets/editor.png"
+                width="1920"
+                height="1200"
+                loading="lazy"
+                alt="Glide visual editor selecting the Hero.tsx heading with layers and properties inspector panels"
+              />
+            </div>
+            <div class="stage-toolbar">
+              <span class="diff-pane__note">Hero.tsx workspace capture</span>
+            </div>
+          </div>
+        </div>
 
         <aside class="diff-pane" aria-label="Hero.tsx atomic source diff preview">
           <div class="diff-pane__head">
-            <span class="diff-pane__file">Hero.tsx:10</span>
+            <div class="diff-pane__title">
+              <Mascot id="hero-mascot" size={28} />
+              <span class="diff-pane__file">Hero.tsx:10</span>
+            </div>
             <span class="diff-pane__note">One changed token</span>
           </div>
 
@@ -111,37 +202,59 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
     <section class="band-hairline" id="safe-edits" aria-labelledby="safe-edits-heading">
       <div class="container">
-        <div class="section-head-split" data-reveal style="--i: 0">
-          <h2 class="section-heading" id="safe-edits-heading">One canvas edit, one token diff.</h2>
+        <div class="section-head-split" data-reveal>
+          <h2 class="section-heading" id="safe-edits-heading">Watch the code change live.</h2>
           <p class="section-intro">
-            Glide rewrites only the changed utility inside authored class expressions while keeping variants and comments untouched.
+            Scrub real clips of token rewrites, component scopes, and refusals.
           </p>
         </div>
 
-        <div class="edits-workbench">
-          <figure class="inspector-crop" data-kind="product" data-reveal style="--i: 1">
-            <img
-              src="/assets/editor-inspector.png"
-              width="342"
-              height="710"
-              loading="lazy"
-              alt="Glide properties inspector showing breakpoint Base, state Default, style format Auto, Authored props className mt-6 text-6xl font-semibold, and layout controls"
-            />
-          </figure>
-
-          <div class="edits-right" data-reveal style="--i: 2">
-            <div class="diff-pane">
-              <div class="diff-pane__head">
-                <span class="diff-pane__file">Button.tsx:14</span>
-                <span class="diff-pane__note">cn() expression</span>
+        <div class="watch-workbench">
+          <div class="stage-shell" data-video-stage data-reveal>
+            <div class="video-viewport video-viewport--square">
+              <video
+                id="watch-code-video"
+                src="/media/watch-the-code.mp4"
+                poster="/media/watch-the-code-poster.jpg"
+                width="800"
+                height="800"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+            <div class="video-progress" aria-hidden="true">
+              <div class="video-progress__fill" data-video-progress></div>
+            </div>
+            <div class="stage-toolbar">
+              <span class="diff-pane__file">App.tsx / Button.tsx</span>
+              <div class="stage-controls">
+                <button class="stage-btn" type="button" data-video-mute aria-pressed="false">Sound off</button>
+                <button class="stage-btn" type="button" data-video-toggle aria-pressed="true">Pause</button>
               </div>
+            </div>
+          </div>
 
-              <pre class="diff-code"><code><span class="diff-line">export function Button(&#123; children &#125;) &#123;</span><span class="diff-line">  return (</span><span class="diff-line">    &lt;button className=&#123;cn(</span><span class="diff-line">      'px-4 py-2 hover:bg-slate-700',</span><span class="diff-line diff-line--del">-     'bg-slate-800',</span><span class="diff-line diff-line--add">+     'bg-sky-400',</span><span class="diff-line">    )&#125;&gt;</span><span class="diff-line diff-line--comment">      &#123;/* comments stay intact */&#125;</span><span class="diff-line">      &#123;children&#125;</span><span class="diff-line">    &lt;/button&gt;</span><span class="diff-line">  );</span><span class="diff-line">&#125;</span></code></pre>
-
-              <div class="diff-meta">
-                <span>Refuses dynamic spreads</span>
-                <span>Preserves quote style</span>
-              </div>
+          <div class="watch-right">
+            <div class="chapter-list" role="group" aria-label="Watch the code chapters">
+              {WATCH_CODE_CHAPTERS.map((chapter, idx) => (
+                <div class="chapter-row" data-chapter-row aria-current={idx === 0 ? 'true' : 'false'}>
+                  <button
+                    class="chapter-btn"
+                    type="button"
+                    data-chapter-start={chapter.start}
+                    data-chapter-end={chapter.end}
+                    aria-current={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="chapter-btn__time">{chapter.timeLabel}</span>
+                    <span class="chapter-btn__title">{chapter.title}</span>
+                  </button>
+                  <p class="chapter-row__detail">{chapter.detail}</p>
+                  <span class="chapter-btn__bar" aria-hidden="true"></span>
+                </div>
+              ))}
             </div>
 
             <dl class="guarantees">
@@ -169,7 +282,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
     <section class="band-well" id="install" aria-labelledby="install-heading">
       <div class="container" data-switch="frameworks">
-        <div class="install-head" data-reveal style="--i: 0">
+        <div class="install-head" data-reveal>
           <h2 class="section-heading" id="install-heading">Attach Glide to your Vite server.</h2>
           <div class="tablist" role="tablist" aria-label="Framework configuration">
             {FRAMEWORK_SETUPS.map((fw, index) => (
@@ -251,7 +364,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
     <section class="band-open container" id="architecture" aria-labelledby="arch-heading">
       <div data-switch="pipeline">
-        <div class="arch-head" data-reveal style="--i: 0">
+        <div class="arch-head" data-reveal>
           <h2 class="section-heading" id="arch-heading">Trace the HMR-to-AST write loop.</h2>
           <div class="tablist" role="tablist" aria-label="Glide architecture views">
             <button
@@ -281,8 +394,8 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
         <div role="tabpanel" id="panel-pipe-loop" aria-labelledby="tab-pipe-loop">
           <ol class="pipeline-grid">
-            {WRITE_LOOP_STAGES.map((stage) => (
-              <li class="pipeline-step">
+            {WRITE_LOOP_STAGES.map((stage, idx) => (
+              <li class:list={['pipeline-step', { 'is-active': idx === 0 }]}>
                 <span class="pipeline-step__num">{stage.step}</span>
                 <h3 class="pipeline-step__title">{stage.title}</h3>
                 <code class="pipeline-step__spec">{stage.spec}</code>
@@ -309,7 +422,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
     <section class="band-hairline" id="agents" aria-labelledby="agents-heading">
       <div class="container split-agents">
-        <div data-reveal style="--i: 0">
+        <div data-reveal>
           <h2 class="section-heading" id="agents-heading">Hand live canvas selections to MCP.</h2>
           <p class="section-intro">
             Agents read canvas coordinates and write verified diffs.
@@ -331,7 +444,7 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
           </dl>
         </div>
 
-        <aside class="diff-pane" aria-label="Glide MCP tool call and write-back example" data-reveal style="--i: 1">
+        <aside class="diff-pane" aria-label="Glide MCP tool call and write-back example" data-reveal>
           <div class="diff-pane__head">
             <span class="diff-pane__file">glide mcp</span>
             <span class="diff-pane__note">Live selection</span>
@@ -349,7 +462,10 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
 
     <section class="band-close" aria-labelledby="close-heading">
       <div class="container close-row">
-        <h2 class="section-heading" id="close-heading">Run Glide on your dev server.</h2>
+        <div class="close-brand">
+          <Mascot id="close-mascot" size={40} />
+          <h2 class="section-heading" id="close-heading">Run Glide on your dev server.</h2>
+        </div>
         <div class="close-actions">
           <code class="cmd-chip">npm install -D @srivarsank/glide</code>
           <button
@@ -392,85 +508,11 @@ import { FRAMEWORK_SETUPS, WRITE_LOOP_STAGES, REFUSAL_GATES } from '../data/fram
     </div>
   </footer>
 
-  <script is:inline>
-    document.querySelectorAll('[data-copy]').forEach((btn) => {
-      const original = btn.textContent;
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
-        if (!text) return;
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied';
-          window.setTimeout(() => {
-            btn.textContent = original;
-          }, 1600);
-        } catch {}
-      });
-    });
-
-    const diffTokenEl = document.getElementById('hero-diff-token');
-    document.querySelectorAll('[data-diff-token]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const token = btn.getAttribute('data-diff-token');
-        if (!token || !diffTokenEl) return;
-        diffTokenEl.textContent = `+   ${token}`;
-        document.querySelectorAll('[data-diff-token]').forEach((b) => {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
-      });
-    });
-
-    document.querySelectorAll('[data-switch]').forEach((group) => {
-      const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
-      const activate = (nextTab) => {
-        tabs.forEach((tab) => {
-          const selected = tab === nextTab;
-          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
-          tab.setAttribute('tabindex', selected ? '0' : '-1');
-          const panelId = tab.getAttribute('aria-controls');
-          const panel = panelId ? document.getElementById(panelId) : null;
-          if (panel) panel.hidden = !selected;
-        });
-      };
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activate(tab));
-        tab.addEventListener('keydown', (event) => {
-          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
-          event.preventDefault();
-          let nextIndex = index;
-          if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
-          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
-          if (event.key === 'Home') nextIndex = 0;
-          if (event.key === 'End') nextIndex = tabs.length - 1;
-          tabs[nextIndex].focus();
-          activate(tabs[nextIndex]);
-        });
-      });
-    });
-
-    document.querySelectorAll('.nav-mobile-panel a').forEach((link) => {
-      link.addEventListener('click', () => {
-        const details = link.closest('details');
-        if (details) details.removeAttribute('open');
-      });
-    });
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              io.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -8% 0px' }
-      );
-      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-    } else {
-      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
-    }
-  </script>
+  <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+    <div class="demo-dialog__bar">
+      <span id="demo-dialog-title">Glide walkthrough (2:22)</span>
+      <button class="stage-btn" type="button" data-close-demo>Close</button>
+    </div>
+    <div class="demo-dialog__frame" data-demo-frame></div>
+  </dialog>
 </Layout>

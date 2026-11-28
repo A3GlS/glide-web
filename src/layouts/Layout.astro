@@ -10,7 +10,7 @@ interface Props {
 }
 
 const {
-  title = 'Glide: Design visually, ship real source code',
+  title = 'Glide: Edit live pages straight into source',
   description = 'A local visual editor for React, Vue, Svelte, Astro, and HTML that writes every edit straight back to your source files.',
 } = Astro.props;
 ---
@@ -24,6 +24,7 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0e14" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="preload" as="image" href="/media/glide-intro-poster.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,7 +37,11 @@ const {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="scroll-spine" aria-hidden="true">
+      <div class="scroll-spine__fill"></div>
+    </div>
     <slot />
+    <script src="../scripts/motion.ts"></script>
     <script is:inline>
       window.hallmarkSlots = (m) => {
         for (const [k, v] of Object.entries(m)) {
