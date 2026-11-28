@@ -104,11 +104,13 @@ function initScrollChoreography() {
     }
 
     // Hero settle choreography (visible at first paint for LCP, subtle lift)
-    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.mast-title', { y: 12, opacity: 0.72, duration: 0.36, clearProps: 'transform,opacity' })
-      .from('.hero-side', { y: 10, opacity: 0.72, duration: 0.32, clearProps: 'transform,opacity' }, '-=0.26')
-      .from('.hero-workbench', { y: 12, opacity: 0.78, duration: 0.38, clearProps: 'transform,opacity' }, '-=0.24');
+    if (document.querySelector('.mast-title')) {
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .from('.mast-title', { y: 12, opacity: 0.72, duration: 0.36, clearProps: 'transform,opacity' })
+        .from('.hero-side', { y: 10, opacity: 0.72, duration: 0.32, clearProps: 'transform,opacity' }, '-=0.26')
+        .from('.hero-workbench', { y: 12, opacity: 0.78, duration: 0.38, clearProps: 'transform,opacity' }, '-=0.24');
+    }
 
     // Section scroll reveals (always visible at rest if JS disabled)
     document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
@@ -558,8 +560,109 @@ function initInteractions() {
   });
 }
 
+/* --------------------------------------------------------------------------
+ * 6. Docs sidebar scrollspy & instant section filter (/ shortcut)
+ * -------------------------------------------------------------------------- */
+function initDocsNavigation() {
+  const nav = document.getElementById('docs-nav');
+  if (!nav) return;
+
+  const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-doc-link]'));
+  const sections = links
+    .map((link) => {
+      const id = link.dataset.docLink || '';
+      const el = document.getElementById(id);
+      return el ? { id, link, el } : null;
+    })
+    .filter((item): item is { id: string; link: HTMLAnchorElement; el: HTMLElement } => Boolean(item));
+
+  const setActive = (activeId: string) => {
+    links.forEach((link) => {
+      if (link.dataset.docLink === activeId) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if (sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActive(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-84px 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach(({ el }) => io.observe(el));
+  }
+
+  const filterInput = document.getElementById('docs-filter') as HTMLInputElement | null;
+  const noResults = document.getElementById('docs-no-results');
+  const groups = Array.from(nav.querySelectorAll<HTMLElement>('[data-nav-group]'));
+
+  if (filterInput) {
+    const applyFilter = () => {
+      const query = filterInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      groups.forEach((group) => {
+        let groupHasMatch = false;
+        group.querySelectorAll<HTMLElement>('li').forEach((li) => {
+          const link = li.querySelector<HTMLAnchorElement>('[data-doc-link]');
+          const id = link?.dataset.docLink || '';
+          const sectionText = document.getElementById(id)?.textContent?.toLowerCase() || '';
+          const label = (link?.textContent || '').toLowerCase();
+          const match = !query || label.includes(query) || sectionText.includes(query);
+          li.hidden = !match;
+          if (match) {
+            groupHasMatch = true;
+            visibleCount++;
+          }
+        });
+        group.hidden = !groupHasMatch;
+      });
+
+      noResults?.classList.toggle('is-visible', visibleCount === 0);
+    };
+
+    filterInput.addEventListener('input', applyFilter);
+
+    // Press `/` anywhere outside inputs to focus docs filter; Enter jumps to first match
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key === '/' &&
+        document.activeElement?.tagName !== 'INPUT' &&
+        document.activeElement?.tagName !== 'TEXTAREA'
+      ) {
+        event.preventDefault();
+        filterInput.focus();
+      }
+    });
+
+    filterInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        const firstVisible = links.find((l) => !l.closest('li')?.hidden);
+        if (firstVisible) {
+          firstVisible.click();
+          filterInput.blur();
+        }
+      } else if (event.key === 'Escape') {
+        filterInput.value = '';
+        applyFilter();
+        filterInput.blur();
+      }
+    });
+  }
+}
+
 // Boot once DOM is ready
 initSmoothScroll();
 initScrollChoreography();
 initVideoPlayers();
 initInteractions();
+initDocsNavigation();

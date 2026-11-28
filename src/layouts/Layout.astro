@@ -7,11 +7,13 @@ import '../styles/page.css';
 interface Props {
   title?: string;
   description?: string;
+  preloadHeroPoster?: boolean;
 }
 
 const {
   title = 'Glide: Edit live pages straight into source',
   description = 'A local visual editor for React, Vue, Svelte, Astro, and HTML that writes every edit straight back to your source files.',
+  preloadHeroPoster = false,
 } = Astro.props;
 ---
 
@@ -24,7 +26,7 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0e14" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
-    <link rel="preload" as="image" href="/media/glide-intro-poster.jpg" />
+    {preloadHeroPoster && <link rel="preload" as="image" href="/media/glide-intro-poster.jpg" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
