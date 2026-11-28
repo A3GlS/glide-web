@@ -56,11 +56,40 @@ const DOCS_GRAPH = [
   },
 ];
 
-const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
-  -> Session + path + SHA-256 digest gate
-  -> AST / exact-position writer in memory
-  -> Temp file -> re-check digest -> atomic rename -> history entry
-  -> status (selectionRemaps) + Vite HMR live update`;
+const WRITE_FLOW_STEPS = [
+  {
+    num: '01',
+    title: 'Canvas edit',
+    spec: 'batch-edit (file:line:col + expectedDigest)',
+    detail: 'Editor sends one serialized transaction carrying the file SHA-256 digest.',
+  },
+  {
+    num: '02',
+    title: 'Trust & digest gate',
+    spec: 'Session + path + SHA-256 check',
+    detail: 'Verifies 127.0.0.1 session token, workspace boundary, and file/node identity.',
+    refusal: 'Mismatch → STALE_DIGEST / STALE_NODE (disk untouched)',
+  },
+  {
+    num: '03',
+    title: 'Exact source writer',
+    spec: 'AST splice / tag-position patch',
+    detail: 'Mutates only the target token in memory; comments and formatting stay intact.',
+    refusal: 'Dynamic binding → UNSUPPORTED_OPERATION',
+  },
+  {
+    num: '04',
+    title: 'Atomic write & history',
+    spec: 'Temp file → re-check → rename',
+    detail: 'Writes temp file, re-verifies digest, renames atomically, and logs undo history.',
+  },
+  {
+    num: '05',
+    title: 'Live HMR sync',
+    spec: 'status (selectionRemaps) + Vite HMR',
+    detail: 'Returns remapped element coordinates and updates the canvas without reloading.',
+  },
+];
 ---
 
 <Layout
@@ -590,12 +619,24 @@ const WRITE_FLOW = `Canvas edit -> batch-edit (file:line:col + expectedDigest)
           renamed. IDE or agent saves sync back to the canvas via file watcher without reloading the iframe.
         </p>
 
-        <pre
-          class="docs-flow"
-          data-copy-code={WRITE_FLOW}
-          data-copy-label="Glide write loop diagram"
-          title="Click to copy diagram"
-        ><code>{WRITE_FLOW}</code></pre>
+        <ol class="docs-flow-diagram" aria-label="Glide edit-to-disk write loop">
+          {WRITE_FLOW_STEPS.map((step, idx) => (
+            <li class="docs-flow-step">
+              <div class="docs-flow-step__rail" aria-hidden="true">
+                <span class="docs-flow-step__num">{step.num}</span>
+                {idx < WRITE_FLOW_STEPS.length - 1 && <span class="docs-flow-step__line"></span>}
+              </div>
+              <div class="docs-flow-step__body">
+                <div class="docs-flow-step__head">
+                  <h3 class="docs-flow-step__title">{step.title}</h3>
+                  <code class="docs-flow-step__spec">{step.spec}</code>
+                </div>
+                <p class="docs-flow-step__detail">{step.detail}</p>
+                {step.refusal && <span class="docs-flow-step__refusal">{step.refusal}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
 
         <ul class="docs-list">
           <li><strong>Serialized & idempotent:</strong> Transactions run one at a time. Replaying a <code>batchId</code> returns the cached result; different content with the same ID returns <code>TRANSACTION_CONFLICT</code>.</li>
