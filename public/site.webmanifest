@@ -1,0 +1,22 @@
+{
+  "name": "Glide — Open-Source Code-Native Visual Editor",
+  "short_name": "Glide",
+  "description": "Local visual editor for React, Vue, Svelte, Astro, and HTML that writes atomic AST diffs straight back to source code.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
