@@ -7,20 +7,35 @@ gsap.registerPlugin(ScrollTrigger);
 const prefersReduced = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const isCoarsePointer = () =>
-  window.matchMedia('(pointer: coarse)').matches;
+const isTouchViewport = () =>
+  window.matchMedia('(pointer: coarse)').matches ||
+  (navigator.maxTouchPoints > 0 && window.innerWidth < 1024);
 
 /* --------------------------------------------------------------------------
  * 1. Lenis smooth scroll synced cleanly with GSAP ScrollTrigger
  * -------------------------------------------------------------------------- */
 function initSmoothScroll(): Lenis | null {
-  if (prefersReduced() || isCoarsePointer()) return null;
+  if (prefersReduced() || isTouchViewport()) return null;
 
   const lenis = new Lenis({
     duration: 1.05,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
+    syncTouch: false,
+    allowNestedScroll: true,
+    overscroll: true,
     wheelMultiplier: 0.95,
+    prevent: (node) => {
+      if (!(node instanceof Element)) return false;
+      const scrollable = node.closest<HTMLElement>(
+        '.prompt-code, .docs-sidebar, .code-panel pre, .diff-code, .docs-flow, .docs-table-wrap, textarea, [data-lenis-prevent]'
+      );
+      if (!scrollable) return false;
+      return (
+        scrollable.scrollHeight > scrollable.clientHeight + 1 ||
+        scrollable.scrollWidth > scrollable.clientWidth + 1
+      );
+    },
   });
 
   lenis.on('scroll', ScrollTrigger.update);
@@ -446,9 +461,37 @@ function initInteractions() {
     });
   });
 
-  // Click-anywhere instant copy on code and prompt blocks (preserves drag selection)
+  // Click-anywhere instant copy on code and prompt blocks (preserves drag-scroll & text selection)
   document.querySelectorAll<HTMLElement>('[data-copy-code]').forEach((block) => {
+    let startX = 0;
+    let startY = 0;
+    let dragged = false;
+
+    block.addEventListener(
+      'pointerdown',
+      (event) => {
+        startX = event.clientX;
+        startY = event.clientY;
+        dragged = false;
+      },
+      { passive: true }
+    );
+
+    block.addEventListener(
+      'pointermove',
+      (event) => {
+        if (Math.abs(event.clientX - startX) > 8 || Math.abs(event.clientY - startY) > 8) {
+          dragged = true;
+        }
+      },
+      { passive: true }
+    );
+
     block.addEventListener('click', async () => {
+      if (dragged) {
+        dragged = false;
+        return;
+      }
       const selected = window.getSelection()?.toString().trim();
       if (selected) return;
       const text = block.getAttribute('data-copy-code') || block.textContent || '';

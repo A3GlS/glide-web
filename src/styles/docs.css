@@ -20,6 +20,9 @@
   top: 84px;
   max-height: calc(100vh - 104px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
   padding-right: var(--space-sm);
   display: flex;
   flex-direction: column;
