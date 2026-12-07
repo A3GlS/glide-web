@@ -1,39 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <!-- Trailing ghost cursor 2 (10%+ outer margin preserved inside 128x128 frame) -->
-  <path
-    d="M66 20 L66 86 L81.5 72.5 L92.5 97 L102 92.8 L91 68.5 L111 66.5 Z"
-    fill="#38BDF8"
-    fill-opacity="0.22"
-    stroke="#38BDF8"
-    stroke-opacity="0.55"
-    stroke-width="4"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-  />
-  <!-- Trailing ghost cursor 1 -->
-  <path
-    d="M44 20 L44 88 L59.5 74.5 L70.5 99 L80 94.8 L69 70.5 L89 68.5 Z"
-    fill="#94A3B8"
-    fill-opacity="0.28"
-    stroke="#64748B"
-    stroke-opacity="0.82"
-    stroke-width="4.5"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-  />
-  <!-- Primary foreground cursor (high-contrast white fill + dark slate outline for both light & dark themes) -->
-  <path
-    d="M21 20 L21 92 L37.5 77.5 L49.5 104 L60 99.3 L48 73 L69 70.8 Z"
-    fill="#FFFFFF"
-    stroke="#0F172A"
-    stroke-width="5.5"
-    stroke-linejoin="round"
-    stroke-linecap="round"
-  />
-  <!-- Subtle inner sky-blue accent stroke so the cursor stays crisp on pure white & pure dark surfaces -->
-  <path
-    d="M26.5 31.5 L26.5 80 L38.2 69.8 L46.2 70.6 L58.5 66.5 Z"
-    fill="#38BDF8"
-    fill-opacity="0.18"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#19146F"/>
+  <rect x="0" y="0" width="16" height="1" fill="#B19BFF"/>
+  <rect x="0" y="15" width="16" height="1" fill="#B19BFF"/>
+  <rect x="0" y="0" width="1" height="16" fill="#B19BFF"/>
+  <rect x="15" y="0" width="1" height="16" fill="#B19BFF"/>
+  <!-- Pixel 'g' glyph in two-tone Blossom Pink / Periwinkle + Aero Cyan dither -->
+  <rect x="4" y="3" width="6" height="2" fill="#FBB8FA"/>
+  <rect x="3" y="5" width="2" height="2" fill="#FBB8FA"/>
+  <rect x="9" y="5" width="2" height="2" fill="#FBB8FA"/>
+  <rect x="3" y="7" width="2" height="2" fill="#B19BFF"/>
+  <rect x="9" y="7" width="2" height="4" fill="#B19BFF"/>
+  <rect x="4" y="9" width="5" height="2" fill="#B19BFF"/>
+  <rect x="4" y="12" width="6" height="2" fill="#B19BFF"/>
+  <rect x="3" y="11" width="1" height="1" fill="#B8F1FC"/>
+  <rect x="9" y="11" width="2" height="1" fill="#B19BFF"/>
+  <!-- Star Spark Gold 4-pt glint -->
+  <rect x="12" y="2" width="1" height="3" fill="#FFE066"/>
+  <rect x="11" y="3" width="3" height="1" fill="#FFE066"/>
 </svg>

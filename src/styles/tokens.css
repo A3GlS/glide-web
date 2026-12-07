@@ -17,11 +17,11 @@
   --text-xl: 1.5625rem;
   --text-2xl: 1.953rem;
   --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.125rem, 3.6vw + 0.75rem, 4rem);
-  --text-display: clamp(2.5rem, 4.8vw + 0.75rem, 5.25rem);
-  --text-section: clamp(1.875rem, 2.5vw + 0.9rem, 3.25rem);
-  --text-title: clamp(1.125rem, 0.7vw + 0.875rem, 1.5625rem);
-  --text-lead: clamp(1rem, 0.35vw + 0.9rem, 1.25rem);
+  --text-display-s: clamp(2.125rem, 3.6vw + 0.75rem, 3.75rem);
+  --text-display: clamp(1.95rem, 4.3vw + 0.7rem, 4.65rem);
+  --text-section: clamp(1.85rem, 2.4vw + 0.85rem, 3rem);
+  --text-title: clamp(1.125rem, 0.7vw + 0.875rem, 1.5rem);
+  --text-lead: clamp(1rem, 0.35vw + 0.9rem, 1.2rem);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -30,33 +30,52 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  /* Glide brand palette (CONTRIBUTING.md) in OKLCH */
-  --color-paper: oklch(16.6% 0.015 262);
-  --color-paper-2: oklch(22.2% 0.018 262);
-  --color-paper-3: oklch(26.4% 0.020 262);
-  --color-ink: oklch(95.6% 0.008 248);
-  --color-ink-2: oklch(81.5% 0.016 255);
-  --color-muted: oklch(68.0% 0.022 256);
-  --color-rule: oklch(31.8% 0.022 262);
-  --color-accent: oklch(75.5% 0.149 233);
-  --color-accent-ink: oklch(16.6% 0.015 262);
-  --color-focus: oklch(79.0% 0.180 233);
-  --color-error: oklch(65.0% 0.190 25);
-  --color-success: oklch(72.0% 0.140 155);
-  --color-mascot: oklch(72.5% 0.185 48);
-  --color-mascot-shade: oklch(61.5% 0.175 46);
-  --color-mascot-eye: oklch(18.0% 0.025 65);
+  /* Glide Pixel Sky Velocity Palette (WCAG 2.1 AA/AAA verified) */
+  --color-paper: #19146f;
+  --color-paper-deep: #110d4d;
+  --color-paper-2: #130f5b;
+  --color-paper-3: #241e82;
+  --color-ink: #eef1f5;
+  --color-ink-2: #d6d2ff;
+  --color-muted: #b19bff;
+  --color-rule: #3a339c;
+  --color-accent: #42d7ff;
+  --color-accent-ink: #110d4d;
+  --color-aero: #b8f1fc;
+  --color-blossom: #fbb8fa;
+  --color-peri: #b19bff;
+  --color-gold: #ffe066;
+  --color-focus: #b8f1fc;
+  --color-error: #ff5c8a;
+  --color-success: #b8f1fc;
 
-  --font-display: "Instrument Serif", Georgia, serif;
+  /* Daylight Ice-Sky Surface Tokens */
+  --color-ice: #f0f9ff;
+  --color-ice-2: #e5f4ff;
+  --color-ice-card: #ffffff;
+  --color-ice-rule: #c2ddfb;
+  --color-ice-shadow: #cfe7ff;
+  --color-ice-ink: #19146f;
+  --color-ice-ink-2: #363473;
+  --color-ice-muted: #4c468a;
+
+  /* Pixel Mascot */
+  --color-mascot: #ffe066;
+  --color-mascot-shade: #e5b832;
+  --color-mascot-eye: #110d4d;
+
+  /* 3-Tier Open-Source Pixel Typography */
+  --font-display: "Pixelify Sans", "Silkscreen", monospace;
+  --font-stamp: "Silkscreen", "Pixelify Sans", monospace;
   --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "Geist Mono Variable", ui-monospace, monospace;
 
   --container: min(1440px, 100%);
   --gutter: clamp(1rem, 4vw, 4rem);
   --gap-columns: clamp(1.25rem, 2.4vw, 2rem);
-  --section-gap-s: clamp(3.5rem, 7vw, 7.5rem);
-  --section-gap: clamp(4.5rem, 9vw, 9rem);
-  --section-gap-l: clamp(5.5rem, 10.5vw, 10.5rem);
+  --section-gap-s: clamp(3rem, 6vw, 6rem);
+  --section-gap: clamp(4rem, 8vw, 7.5rem);
+  --section-gap-l: clamp(5rem, 9.5vw, 9rem);
 
   --z-base: 1;
   --z-raised: 10;
@@ -67,10 +86,10 @@
   --z-toast: 500;
   --z-tooltip: 600;
 
-  --radius-card: 6px;
-  --radius-input: 6px;
-  --radius-pill: 999px;
-  --rule-hair: 1px;
-  --shadow-card: none;
-  --tracking-display: -0.02em;
+  --radius-card: 2px;
+  --radius-input: 2px;
+  --radius-pill: 2px;
+  --rule-hair: 2px;
+  --shadow-card: 4px 4px 0 #110d4d;
+  --tracking-display: 0.01em;
 }

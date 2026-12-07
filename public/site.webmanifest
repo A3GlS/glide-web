@@ -4,8 +4,8 @@
   "description": "Local visual editor for React, Vue, Svelte, Astro, and HTML that writes atomic AST diffs straight back to source code.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0e14",
-  "theme_color": "#0b0e14",
+  "background_color": "#19146F",
+  "theme_color": "#19146F",
   "icons": [
     {
       "src": "/assets/apple-touch-icon.png",

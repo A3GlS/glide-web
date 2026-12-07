@@ -128,7 +128,7 @@ pre {
 .brand-wordmark {
   display: block;
   width: auto;
-  height: 36px;
+  height: 42px;
   object-fit: contain;
   transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
 }
@@ -328,7 +328,7 @@ pre {
   margin: var(--space-2xs) var(--space-xs);
 }
 
-/* Buttons (F4: single filled primary button on the page) */
+/* Buttons — notched Aero Cyan pixel button matching RAW PIXEL ribbon */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -336,26 +336,31 @@ pre {
   gap: var(--space-xs);
   min-height: 44px;
   padding: 0 var(--space-lg);
-  border: var(--rule-hair) solid var(--color-accent);
+  border: 2px solid var(--color-peri);
   border-radius: var(--radius-input);
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  background: var(--color-aero);
+  color: var(--color-paper-deep);
+  box-shadow: 0 4px 0 var(--color-paper-deep), inset 0 2px 0 #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
 }
 
 .btn:hover {
-  opacity: 0.9;
+  background: #ffffff;
+  transform: translateY(-1px);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--color-paper-deep);
 }
 
 .btn:focus-visible {
@@ -376,14 +381,22 @@ pre {
 
 .btn--quiet {
   border-color: var(--color-rule);
-  background: transparent;
+  background: var(--color-paper-2);
   color: var(--color-ink);
-  transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  box-shadow: 3px 3px 0 var(--color-paper-deep);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 
 .btn--quiet:hover {
   opacity: 1;
-  background: var(--color-paper-2);
+  border-color: var(--color-accent);
+  background: var(--color-paper-3);
+  transform: translateY(-1px);
 }
 
 .text-link {
@@ -412,7 +425,7 @@ pre {
 .section-heading {
   font-family: var(--font-display);
   font-size: var(--text-section);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: var(--tracking-display);
   color: var(--color-ink);
@@ -427,10 +440,59 @@ pre {
   max-width: 56ch;
 }
 
-/* Hero stage */
+/* Hero stage — Twilight Indigo starlight sky + pixel grid */
+.hero-sky-band {
+  position: relative;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgba(177, 155, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(177, 155, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+}
+
 .hero {
   padding-top: var(--space-xl);
-  padding-bottom: var(--section-gap-s);
+  padding-bottom: var(--space-2xl);
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.pixel-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: var(--color-aero);
+  color: var(--color-paper-deep);
+  border: 2px solid var(--color-peri);
+  box-shadow: 0 3px 0 var(--color-paper-deep), inset 0 2px 0 #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pixel-spark-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 2px solid var(--color-gold);
+  background: var(--color-paper-deep);
+  color: var(--color-gold);
+  font-family: var(--font-stamp);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
 }
 
 .mast-head {
@@ -444,11 +506,165 @@ pre {
 .mast-title {
   font-family: var(--font-display);
   font-size: var(--text-display);
-  font-weight: 400;
-  line-height: 0.96;
-  letter-spacing: var(--tracking-display);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: 0.02em;
   color: var(--color-ink);
   max-width: 17ch;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mast-title__line {
+  display: inline-block;
+  width: fit-content;
+  background: linear-gradient(180deg, var(--color-blossom) 0% 50%, var(--color-peri) 50% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 var(--color-paper-deep));
+}
+
+/* Stepped pixel cloud horizon transitions */
+.cloud-horizon {
+  display: block;
+  width: 100%;
+  height: 44px;
+  line-height: 0;
+  background: var(--color-paper);
+  overflow: hidden;
+}
+
+.cloud-horizon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cloud-horizon--flip {
+  transform: scaleY(-1);
+}
+
+/* Airy Ice-Sky daylight band inspired by RAW PIXEL lower sheet */
+.band-ice {
+  --color-paper: var(--color-ice);
+  --color-paper-2: var(--color-ice-card);
+  --color-paper-3: var(--color-ice-2);
+  --color-paper-deep: var(--color-ice-shadow);
+  --color-ink: var(--color-ice-ink);
+  --color-ink-2: var(--color-ice-ink-2);
+  --color-muted: var(--color-ice-muted);
+  --color-rule: var(--color-ice-rule);
+  --color-accent: #0284c7;
+  --color-accent-ink: #ffffff;
+  --color-success: #0369a1;
+  background-color: var(--color-ice);
+  background-image:
+    linear-gradient(to right, rgba(25, 20, 111, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(25, 20, 111, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--color-ice-ink);
+  padding-top: var(--section-gap-s);
+  padding-bottom: var(--section-gap);
+}
+
+.band-ice .stage-shell,
+.band-ice .chapter-row,
+.band-ice .code-panel,
+.band-ice .diff-pane {
+  box-shadow: 4px 4px 0 var(--color-ice-shadow);
+}
+
+.band-ice .stage-toolbar {
+  background: var(--color-ice-2);
+}
+
+/* Interactive live pixel-snap widget inside Hero diff pane */
+.hero-snap-stage {
+  position: relative;
+  padding: 20px 16px 18px;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgba(184, 241, 252, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 241, 252, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.hero-snap-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-outlier);
+  font-size: 11px;
+  color: var(--color-aero);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-snap-hud__lock {
+  color: var(--color-gold);
+}
+
+.hero-snap-target {
+  position: relative;
+  padding: 8px 16px;
+  border: 2px solid var(--color-accent);
+  background: rgba(17, 13, 77, 0.72);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--color-aero);
+  transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+}
+
+.hero-snap-handle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--color-paper-deep);
+  border: 2px solid var(--color-blossom);
+}
+
+.hero-snap-handle--tl { top: -4px; left: -4px; }
+.hero-snap-handle--tr { top: -4px; right: -4px; }
+.hero-snap-handle--bl { bottom: -4px; left: -4px; }
+.hero-snap-handle--br { bottom: -4px; right: -4px; }
+
+.hero-snap-cursor {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  pointer-events: none;
+}
+
+.hero-snap-redline {
+  position: absolute;
+  left: -44px;
+  top: 50%;
+  width: 40px;
+  height: 2px;
+  background: var(--color-error);
+  transform: translateY(-50%);
+}
+
+.hero-snap-redline span {
+  position: absolute;
+  top: -17px;
+  left: 2px;
+  padding: 0 4px;
+  background: var(--color-error);
+  color: #ffffff;
+  font-family: var(--font-outlier);
+  font-size: 10px;
+  font-weight: 700;
 }
 
 .hero-side {
@@ -710,6 +926,7 @@ pre {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   background: var(--color-paper-2);
+  box-shadow: var(--shadow-card);
   color: var(--color-ink);
   overflow: hidden;
   min-width: 0;
@@ -820,6 +1037,7 @@ pre {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   background: var(--color-paper-2);
+  box-shadow: var(--shadow-card);
   color: var(--color-ink);
   min-width: 0;
 }
@@ -1156,6 +1374,7 @@ pre {
   border: var(--rule-hair) solid var(--color-rule);
   border-radius: var(--radius-card);
   background: var(--color-paper);
+  box-shadow: var(--shadow-card);
   color: var(--color-ink);
   overflow: hidden;
   min-width: 0;

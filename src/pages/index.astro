@@ -103,7 +103,7 @@ const HOME_GRAPH = [
 const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <h1 className="
     mt-6 text-6xl font-semibold
-    text-sky-400
+    text-sky-300
   ">
     Notes your whole team can find.
   </h1>
@@ -119,12 +119,21 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <SiteHeader active="home" />
 
   <main id="main">
+    <div class="hero-sky-band">
     <section class="hero container" aria-labelledby="hero-heading">
+      <div class="hero-eyebrow-row">
+        <span class="pixel-ribbon">✦ V3.1 · 1PX VISUAL CONTROL · 0MS EXPORT</span>
+        <span class="pixel-spark-tag">✦ FROZEN ARTBOARDS + LIVE PREVIEW</span>
+      </div>
+
       <div class="mast-head">
-        <h1 class="mast-title" id="hero-heading">Edit live pages straight into source.</h1>
+        <h1 class="mast-title" id="hero-heading">
+          <span class="mast-title__line">EDIT LIVE PAGES.</span>
+          <span class="mast-title__line">SHIP REAL SOURCE.</span>
+        </h1>
         <div class="hero-side">
           <p class="hero-lede">
-            Frozen artboards, Live Preview, and atomic AST diffs straight into your codebase.
+            Stop making mockups. Snap visually on your running Vite or Next.js app and land one atomic AST diff straight in code.
           </p>
           <div class="hero-install-row">
             <button
@@ -292,19 +301,52 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             </button>
           </div>
 
+          <div class="hero-snap-stage" aria-hidden="true">
+            <div class="hero-snap-hud">
+              <span>&lt;h1&gt; · X:0142 Y:0088</span>
+              <span class="hero-snap-hud__lock" id="hero-snap-ms">✦ SNAP:4PX · 11ms</span>
+            </div>
+            <div class="hero-snap-target" id="hero-live-preview-text">
+              <span class="hero-snap-handle hero-snap-handle--tl"></span>
+              <span class="hero-snap-handle hero-snap-handle--tr"></span>
+              <span class="hero-snap-handle hero-snap-handle--bl"></span>
+              <span class="hero-snap-handle hero-snap-handle--br"></span>
+              <span class="hero-snap-redline"><span>24px</span></span>
+              Notes your whole team can find.
+              <svg class="hero-snap-cursor" width="26" height="26" viewBox="0 0 18 18" shape-rendering="crispEdges">
+                <rect x="1" y="1" width="2" height="1" fill="#110D4D" />
+                <rect x="1" y="2" width="1" height="13" fill="#110D4D" />
+                <rect x="3" y="2" width="2" height="1" fill="#110D4D" />
+                <rect x="5" y="3" width="2" height="1" fill="#110D4D" />
+                <rect x="7" y="4" width="2" height="1" fill="#110D4D" />
+                <rect x="9" y="5" width="2" height="1" fill="#110D4D" />
+                <rect x="11" y="6" width="2" height="1" fill="#110D4D" />
+                <rect x="13" y="7" width="2" height="1" fill="#110D4D" />
+                <rect x="10" y="9" width="5" height="1" fill="#110D4D" />
+                <rect x="2" y="2" width="1" height="12" fill="#FFFFFF" />
+                <rect x="3" y="3" width="2" height="10" fill="#FFFFFF" />
+                <rect x="5" y="4" width="2" height="7" fill="#FFFFFF" />
+                <rect x="7" y="5" width="2" height="6" fill="#E6EEFA" />
+                <rect x="9" y="6" width="2" height="3" fill="#E6EEFA" />
+                <rect x="8" y="10" width="2" height="2" fill="#E6EEFA" />
+                <rect x="10" y="12" width="2" height="2" fill="#CBD8EE" />
+              </svg>
+            </div>
+          </div>
+
           <pre
             class="diff-code"
             id="hero-diff-code"
             data-copy-code={HERO_DEFAULT_JSX}
             data-copy-label="Hero.tsx snippet"
             title="Click to copy code"
-          ><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-neutral-900</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-sky-400</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
+          ><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-indigo-950</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-sky-300</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
 
           <div class="diff-pane__foot">
             <div class="diff-swatches" role="group" aria-label="Preview Tailwind class write-back">
-              <button class="swatch-btn" type="button" data-diff-token="text-sky-400" aria-pressed="true">sky-400</button>
-              <button class="swatch-btn" type="button" data-diff-token="text-slate-100" aria-pressed="false">slate-100</button>
-              <button class="swatch-btn" type="button" data-diff-token="text-amber-300" aria-pressed="false">amber-300</button>
+              <button class="swatch-btn" type="button" data-diff-token="text-sky-300" data-preview-color="#B8F1FC" aria-pressed="true">sky-300</button>
+              <button class="swatch-btn" type="button" data-diff-token="text-fuchsia-200" data-preview-color="#FBB8FA" aria-pressed="false">fuchsia-200</button>
+              <button class="swatch-btn" type="button" data-diff-token="text-amber-200" data-preview-color="#FFE066" aria-pressed="false">amber-200</button>
             </div>
             <div class="diff-meta">
               <span>SHA-256 digest checked</span>
@@ -315,7 +357,15 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       </div>
     </section>
 
-    <section class="band-hairline" id="safe-edits" aria-labelledby="safe-edits-heading">
+    <div class="cloud-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path fill="#C7EBFF" d="M0,22 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
+        <path fill="#F0F9FF" d="M0,32 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
+      </svg>
+    </div>
+    </div>
+
+    <section class="band-ice" id="safe-edits" aria-labelledby="safe-edits-heading">
       <div class="container">
         <div class="section-head-split" data-reveal>
           <h2 class="section-heading" id="safe-edits-heading">Watch the code change live.</h2>
@@ -399,6 +449,13 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
         </div>
       </div>
     </section>
+
+    <div class="cloud-horizon cloud-horizon--flip" aria-hidden="true">
+      <svg viewBox="0 0 1440 44" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path fill="#C7EBFF" d="M0,22 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
+        <path fill="#F0F9FF" d="M0,32 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
+      </svg>
+    </div>
 
     <section class="band-hairline" id="workspace" aria-labelledby="workspace-heading">
       <div class="container" data-switch="workspace-captures">

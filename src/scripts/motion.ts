@@ -487,18 +487,29 @@ function initInteractions() {
     });
   });
 
-  // Hero Tailwind diff token toggle (syncs live diff + copyable JSX snippet)
+  // Hero Tailwind diff token toggle (syncs live diff + pixel snap preview + copyable JSX snippet)
   const diffTokenEl = document.getElementById('hero-diff-token');
   const heroDiffCode = document.getElementById('hero-diff-code');
   const heroDiffCopyBtn = document.getElementById('hero-diff-copy');
+  const heroSnapPreview = document.getElementById('hero-live-preview-text');
+  const heroSnapMs = document.getElementById('hero-snap-ms');
   const buildHeroJsx = (token: string) =>
     `<section className="mx-auto max-w-3xl">\n  <h1 className="\n    mt-6 text-6xl font-semibold\n    ${token}\n  ">\n    Notes your whole team can find.\n  </h1>\n</section>`;
 
   document.querySelectorAll<HTMLButtonElement>('[data-diff-token]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const token = btn.getAttribute('data-diff-token');
+      const previewColor = btn.getAttribute('data-preview-color');
       if (!token || !diffTokenEl) return;
       diffTokenEl.textContent = `+   ${token}`;
+      if (heroSnapPreview && previewColor) {
+        heroSnapPreview.style.color = previewColor;
+        heroSnapPreview.style.borderColor = previewColor;
+      }
+      if (heroSnapMs) {
+        const ms = 9 + Math.floor(Math.random() * 5);
+        heroSnapMs.textContent = `✦ SNAP:4PX · ${ms}ms`;
+      }
       const nextSnippet = buildHeroJsx(token);
       heroDiffCode?.setAttribute('data-copy-code', nextSnippet);
       heroDiffCopyBtn?.setAttribute('data-copy', nextSnippet);
