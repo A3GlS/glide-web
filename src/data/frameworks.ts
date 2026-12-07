@@ -3,6 +3,11 @@ export interface FrameworkSetup {
   label: string;
   filename: string;
   code: string;
+  runLabel?: string;
+  runCmd?: string;
+  openLabel?: string;
+  openCmd?: string;
+  openDisplay?: string;
 }
 
 export const FRAMEWORK_SETUPS: FrameworkSetup[] = [
@@ -17,6 +22,24 @@ import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 export default defineConfig({
   plugins: [react(), glideSourceStamping()],
 });`,
+  },
+  {
+    id: 'nextjs',
+    label: 'Next.js',
+    filename: 'terminal (no Vite plugin needed)',
+    code: `# Terminal 1: start your Next.js dev server
+npm run dev
+
+# Terminal 2: attach Glide to port 3000
+npx @srivarsank/glide 3000
+
+# Development uses React owner stacks + dev source maps.
+# Component call sites stay read-only; edit inside the component file.`,
+    runLabel: 'Start',
+    runCmd: 'npx @srivarsank/glide 3000',
+    openLabel: 'Open',
+    openCmd: 'http://localhost:7777',
+    openDisplay: 'localhost:7777',
   },
   {
     id: 'vue',
@@ -65,6 +88,60 @@ import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';
 export default defineConfig({
   plugins: [glideSourceStamping()],
 });`,
+  },
+];
+
+export interface WorkspaceCapture {
+  id: string;
+  label: string;
+  webp: string;
+  png: string;
+  width: number;
+  height: number;
+  caption: string;
+  alt: string;
+}
+
+export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
+  {
+    id: 'live-preview',
+    label: 'Live Preview',
+    webp: '/assets/editor-live-preview.webp',
+    png: '/assets/editor-live-preview.png',
+    width: 1920,
+    height: 1200,
+    caption: 'Frozen artboard on the left; interactive Live Preview panel with Reload and Pop out on the right.',
+    alt: 'Glide v3.1 editor showing a frozen Hero.tsx desktop artboard beside the interactive Live Preview side panel',
+  },
+  {
+    id: 'breakpoints',
+    label: 'Breakpoints',
+    webp: '/assets/editor-breakpoints.webp',
+    png: '/assets/editor-breakpoints.png',
+    width: 1920,
+    height: 1200,
+    caption: 'Edit Desktop, base, sm, and md artboards side by side with synchronized selection outlines.',
+    alt: 'Glide v3.1 editor showing four responsive breakpoint artboards side by side with artboard-grouped layers',
+  },
+  {
+    id: 'code-assets',
+    label: 'Code & Assets',
+    webp: '/assets/editor-code-assets.webp',
+    png: '/assets/editor-code-assets.png',
+    width: 1920,
+    height: 1200,
+    caption: 'Browse and drop project assets on the left (Ctrl Alt A) and inspect highlighted source on the right (Ctrl Alt C).',
+    alt: 'Glide v3.1 editor with the Assets Board showing Used-In badges on the left and the read-only Code panel scrolled to Hero.tsx on the right',
+  },
+  {
+    id: 'editor-map',
+    label: 'Editor map',
+    webp: '/assets/editor-guide.webp',
+    png: '/assets/editor-guide.png',
+    width: 1960,
+    height: 1540,
+    caption: 'Annotated reference of every bar, panel, and tool in Glide v3.1.',
+    alt: 'Annotated map of the Glide v3.1 editor showing top bar controls, artboard-grouped layers, Design and Code tabs, theme tokens, and the 13-tool bar',
   },
 ];
 
@@ -129,14 +206,14 @@ export const WRITE_LOOP_STAGES: PipelineStage[] = [
   {
     step: '02',
     title: 'Vite stamping',
-    spec: 'glideSourceStamping()',
+    spec: 'glideSourceStamping() / owner stack',
     detail: 'Stamps file, line, column.',
   },
   {
     step: '03',
-    title: 'Browser canvas',
+    title: 'Frozen canvas',
     spec: '127.0.0.1:5173/__glide/',
-    detail: 'Sends loopback edit transaction.',
+    detail: 'Static artboards + Live Preview.',
   },
   {
     step: '04',
@@ -162,8 +239,8 @@ export const REFUSAL_GATES: PipelineStage[] = [
   {
     step: '03',
     title: 'Node identity',
-    spec: 'STALE_NODE',
-    detail: 'Verifies JSX hash before edits.',
+    spec: 'STALE_NODE / UNMAPPED_SOURCE',
+    detail: 'Verifies JSX hash or owner-stack tag.',
   },
   {
     step: '04',
@@ -186,10 +263,13 @@ export const GLIDE_INSTALL_PROMPT = `Install and configure Glide (@srivarsank/gl
 Follow these steps strictly in order:
 1. Preflight checks:
    - Run \`node -v\` and confirm Node.js >= 22.22.0.
-   - Inspect \`package.json\` to confirm this is a Vite-based project (Vite 6/7/8 with React, Vue, Svelte/SvelteKit, Astro, or plain Vite HTML). If it uses Webpack or Next.js, stop and report that Glide requires Vite.
+   - Inspect \`package.json\` to detect the stack:
+     * Vite 6/7/8 (React, Vue, Svelte/SvelteKit, Astro, or plain Vite HTML): proceed with \`glideSourceStamping()\` below.
+     * Next.js dev server: skip the Vite plugin; install \`@srivarsank/glide\` as a devDependency, start \`npm run dev\`, and attach with \`npx @srivarsank/glide 3000\` (React owner stacks resolve elements without a plugin).
+     * Plain Webpack without React dev owner stacks: stop and report that it is unsupported.
    - Detect the package manager from lockfiles (\`pnpm-lock.yaml\` -> pnpm, \`yarn.lock\` -> yarn, \`bun.lock\`/\`bun.lockb\` -> bun, otherwise npm).
 2. Install \`@srivarsank/glide\` as a devDependency using the detected package manager (e.g. \`npm install -D @srivarsank/glide\`).
-3. Register the Vite plugin without disturbing any existing configuration:
+3. For Vite/Astro projects, register the plugin without disturbing existing configuration:
    - Exact import: \`import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';\` (never import \`{ glide }\`).
    - In \`vite.config.{ts,js,mjs,mts}\`: append \`glideSourceStamping()\` to the existing \`plugins\` array while keeping all existing plugins (\`react()\`, \`vue()\`, \`svelte()\`, Tailwind, etc.) intact.
    - In \`astro.config.{mjs,ts,js}\`: add \`glideSourceStamping()\` inside \`vite: { plugins: [...] }\`, preserving existing Vite plugins.
@@ -197,14 +277,14 @@ Follow these steps strictly in order:
 4. Update \`.gitignore\`: append \`glide-components.json\` if it is not already ignored.
 5. Verify before reporting done:
    - Confirm the config typechecks/parses cleanly and no existing options or plugins were removed.
-   - Start (or restart) the dev server and confirm terminal output includes \`[Glide] Editor: http://127.0.0.1:<port>/__glide/\`.
+   - Start (or restart) the dev server and confirm terminal output includes \`[Glide] Editor: http://127.0.0.1:<port>/__glide/\` (or verify \`npx @srivarsank/glide 3000\` connects for Next.js).
    - Confirm \`glide-components.json\` is generated in the project root.
 6. Report back with:
    - Modified files (\`package.json\`, Vite/Astro config, \`.gitignore\`).
-   - Exact \`http://127.0.0.1:<port>/__glide/\` editor URL (remind me to use \`127.0.0.1\`, not \`localhost\`, for origin isolation).
-   - Quick verification step: select an element on the canvas, tweak one style, and confirm the source diff lands via HMR. If \`/__glide/\` cannot be served directly, provide the fallback \`npx @srivarsank/glide <port>\`.`;
+   - Exact \`http://127.0.0.1:<port>/__glide/\` editor URL (remind me to use \`127.0.0.1\`, not \`localhost\`, for origin isolation) or \`http://localhost:7777\` for standalone/Next.js mode.
+   - Quick verification step: select an element on the canvas, tweak one style, and confirm the source diff lands via HMR.`;
 
-export const GLIDE_SKILLS_PROMPT = `Install Glide's official AI agent skills and MCP server configuration in this project, then verify the setup so you can inspect live canvas selections and write Glide-safe source edits.
+export const GLIDE_SKILLS_PROMPT = `Install Glide's official AI agent skills and 18-tool MCP server configuration in this project, then verify the setup so you can inspect live canvas selections, capture resting-state screenshots, and write Glide-safe source edits.
 
 Follow these steps strictly in order:
 1. Install all three official Glide skills (\`glide\`, \`glide-component-segregator\`, \`glide-setup\`):
@@ -218,7 +298,7 @@ Follow these steps strictly in order:
    - Run \`node .agents/skills/glide/scripts/verify-setup.mjs\` and confirm \`@srivarsank/glide\`, \`glideSourceStamping\`, and installed skills pass.
    - Confirm \`.agents/skills/glide/SKILL.md\`, \`.agents/skills/glide-component-segregator/SKILL.md\`, and \`.agents/skills/glide-setup/SKILL.md\` exist and MCP JSON configs parse cleanly.
 5. Follow these operating rules on every UI task in this repo (read the installed \`SKILL.md\` files first):
-   - When Glide MCP tools are connected, call \`get_guide\` once, inspect canvas focus with \`get_selection\`, and apply changes through Glide MCP tools (\`update_styles\`, \`set_text\`, \`insert_markup\`, etc.) so edits follow project style conventions and join canvas undo history.
+   - When Glide MCP tools are connected, call \`get_guide\` once, inspect canvas focus with \`get_selection\` and \`inspect_element\`, work through element-pinned user notes with \`get_requests\` / \`resolve_request\`, apply changes through Glide MCP tools (\`update_styles\`, \`set_text\`, \`insert_markup\`, etc.), and verify the resting layout with \`capture_screenshot\`.
    - Look up targets in \`glide-components.json\` or via \`node .agents/skills/glide/scripts/query-components.mjs --name <Component>\` instead of scanning the file tree.
    - Edit only the requested property: keep responsive/state variants (\`md:\`, \`hover:\`), keep static classes and links literal so the canvas stays editable, never delete \`{false && <... data-gl-workspace-id="...">}\` pasteboard blocks, and instruct me to re-select on the canvas if \`STALE_DIGEST\` occurs.
 6. Report installed skill paths, updated MCP config files, verifier output, and remind me to reload/restart the agent session so the Glide MCP tools connect.`;
@@ -256,12 +336,15 @@ export const AGENT_COMMANDS = [
 ];
 
 export const MCP_EXAMPLE_CODE = `get_selection()
-  node: "src/Hero.tsx:10:6"
+  node: "src/Hero.tsx:32:9"
   tag:  "h1"
 
 update_styles({ color: "#38bdf8" })
-- text-neutral-900
-+ text-sky-400`;
+- text-slate-900
++ text-sky-400
+
+capture_screenshot({ source: "src/Hero.tsx:32:9" })
+  -> resting-state PNG verified`;
 
 export interface FaqItem {
   id: string;
@@ -281,7 +364,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'frameworks',
     question: 'Which frameworks and build tools does Glide support?',
     answer:
-      'Glide works with Vite 6, 7, and 8 projects using React (JSX/TSX), Vue, Svelte, Astro, and plain HTML. JSX/TSX supports full style, text, and structural edits (insert, move, group, extract); Vue, Svelte, Astro, and HTML support class, inline style, and text edits. Webpack and Next.js are not supported.',
+      'Glide works with Vite 6, 7, and 8 projects using React (JSX/TSX), Vue, Svelte, Astro, and plain HTML, plus Next.js dev servers via standalone mode (npx @srivarsank/glide 3000) using React owner-stack source maps with no Vite plugin. JSX/TSX supports full style, text, attribute, retag, animation, effect, clipboard, and structural edits; Vue, Svelte, Astro, and HTML support class, inline style, text, attributes, retag, and insert, delete, and move.',
+  },
+  {
+    id: 'frozen-live-preview',
+    question: 'Why are animations paused on canvas artboards? How do I preview motion and scroll?',
+    answer:
+      'In Design mode, settled artboards freeze so entrance animations rest at opacity: 1 and loops, media, and repeating timers pause. That keeps selection, resizing, and agent screenshots deterministic. Open the separate Live Preview panel or pop-out window (or click Play in the Animation section) to run animations, scroll parallax, and click interactions live while artboards stay still.',
   },
   {
     id: 'formatting',
@@ -291,21 +380,21 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'refusals',
-    question: 'Why does Glide refuse edits with STALE_DIGEST, STALE_NODE, or UNSUPPORTED_OPERATION?',
+    question: 'Why does Glide refuse edits with STALE_DIGEST, STALE_NODE, UNMAPPED_SOURCE, or UNSUPPORTED_OPERATION?',
     answer:
-      'Refusals are intentional safety gates so Glide never guesses in source code. STALE_DIGEST or STALE_NODE means the file changed externally after selection—re-select the element on the canvas. UNSUPPORTED_OPERATION means the target uses a computed binding (:class, class:list, {...spread}) or unsupported structural edit; edit that binding directly in source.',
+      'Refusals are intentional safety gates so Glide never guesses in source code. STALE_DIGEST or STALE_NODE means the file changed externally after selection—re-select the element on the canvas. UNMAPPED_SOURCE means a React owner-stack position points to a component call site or stale source map. UNSUPPORTED_OPERATION means the target uses a computed binding (:class, class:list, {...spread}) or an unsupported template edit; edit that binding directly in source.',
   },
   {
     id: 'loopback',
     question: 'Why does the editor open on 127.0.0.1 instead of localhost?',
     answer:
-      'For browser origin isolation. The editor serves on 127.0.0.1 while the preview iframe loads your app on localhost, preventing scripts running inside your app from reading the editor page or issuing write transactions.',
+      'For browser origin isolation. The editor serves on 127.0.0.1 while artboards load your app on localhost, preventing scripts running inside your app from reading the editor page or issuing write transactions. The Live Preview iframe and pop-out are also excluded from editor trust.',
   },
   {
     id: 'agents-mcp',
     question: 'How do Claude Code, Cursor, Antigravity, and Codex work with Glide?',
     answer:
-      'Install Glide’s three bundled skills and register the stdio MCP server (14 tools including get_selection, get_source, update_styles, and insert_markup). Agents write through the same local transaction server, matching your style format and joining canvas undo history.',
+      'Install Glide’s three bundled skills and register the stdio MCP server (18 tools including get_selection, capture_screenshot, inspect_element, get_requests, resolve_request, update_styles, and insert_markup). Agents write through the same local transaction server, matching your style format and joining canvas undo history.',
     codeHint: 'npx -y @srivarsank/glide install-skills --agent all && npx -y @srivarsank/glide mcp install --agent all',
   },
   {

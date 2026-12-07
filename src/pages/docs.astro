@@ -33,13 +33,13 @@ const DOCS_GRAPH = [
   {
     '@type': 'TechArticle',
     '@id': `${SITE}/docs#article`,
-    headline: 'Glide Docs: Vite Setup, AST Write Loop, Tailwind & MCP Tools',
+    headline: 'Glide Docs: Vite & Next.js Setup, Frozen Artboards, AST Write Loop & 18 MCP Tools',
     description:
-      'Complete technical guide to installing @srivarsank/glide, configuring React/Vue/Svelte/Astro adapters, surgical Tailwind rewriting, AI agent skills, and 14 MCP tools.',
+      'Complete technical guide to installing @srivarsank/glide v3.1.0, frozen artboards, Live Preview, CSS animations, Assets board, Code panel, React/Vue/Svelte/Astro/Next.js adapters, Tailwind rewriting, AI skills, and 18 MCP tools.',
     url: `${SITE}/docs`,
     inLanguage: 'en-US',
     proficiencyLevel: 'Beginner to Advanced',
-    dependencies: 'Node.js >= 22.22.0, Vite 6–8',
+    dependencies: 'Node.js >= 22.22.0, Vite 6–8 or Next.js dev server',
     author: {
       '@type': 'Person',
       name: 'Srivarsan Kannan',
@@ -93,8 +93,8 @@ const WRITE_FLOW_STEPS = [
 ---
 
 <Layout
-  title="Glide Docs | Vite Setup, AST Write Loop, Tailwind & MCP"
-  description="Complete documentation for @srivarsank/glide: Vite plugin setup, React, Vue, Svelte, and Astro adapters, Tailwind rewriting, agent skills, and 14 MCP tools."
+  title="Glide Docs | Vite & Next.js Setup, Frozen Artboards, AST Loop & 18 MCP Tools"
+  description="Complete documentation for @srivarsank/glide v3.1.0: Vite and Next.js setup, frozen artboards, Live Preview, CSS animations, Assets board, Code panel, Tailwind rewriting, agent skills, and 18 MCP tools."
   ogType="article"
   jsonLd={DOCS_GRAPH}
 >
@@ -151,13 +151,13 @@ const WRITE_FLOW_STEPS = [
       <header class="docs-hero">
         <div class="docs-hero__meta">
           <Mascot id="docs-mascot" size={28} />
-          <span>@srivarsank/glide v3.0.0 · Node ≥ 22.22 · Vite 6–8 · Apache 2.0</span>
+          <span>@srivarsank/glide v3.1.0 · Node ≥ 22.22 · Vite 6–8 &amp; Next.js · Apache 2.0</span>
         </div>
         <h1 class="docs-hero__title">Documentation</h1>
         <p class="docs-hero__lede">
-          Everything needed to attach Glide to a Vite or Astro server, verify atomic AST write-backs,
-          and equip AI coding agents with Glide skills and MCP tools. Click any command or code block
-          to copy instantly.
+          Everything needed to attach Glide to a Vite, Astro, or Next.js dev server, work across
+          frozen artboards and Live Preview, verify atomic AST write-backs, and equip AI coding
+          agents with Glide skills and 18 MCP tools. Click any command or code block to copy instantly.
         </p>
         <div class="docs-hero__cmds">
           <button
@@ -306,10 +306,12 @@ const WRITE_FLOW_STEPS = [
 
       <!-- 2. Framework Setup -->
       <section class="docs-section" id="frameworks" aria-labelledby="h-frameworks">
-        <h2 class="docs-section__title" id="h-frameworks">Framework setup</h2>
+        <h2 class="docs-section__title" id="h-frameworks">Framework &amp; Next.js setup</h2>
         <p class="docs-prose">
-          Pick your stack and click anywhere in the code block to copy the exact Vite or Astro config.
-          Glide does not support Webpack or Next.js.
+          Pick your stack and click anywhere in the code block to copy the exact Vite, Astro, or
+          Next.js standalone setup. Next.js dev servers work without a Vite plugin using React owner
+          stacks and dev source maps; Vue, Svelte, Astro, and production builds require
+          <code>glideSourceStamping()</code>.
         </p>
 
         <div data-switch="docs-frameworks">
@@ -357,20 +359,20 @@ const WRITE_FLOW_STEPS = [
                 <button
                   class="cmd-inline"
                   type="button"
-                  data-copy="npm run dev"
-                  data-copy-label="npm run dev"
+                  data-copy={fw.runCmd || 'npm run dev'}
+                  data-copy-label={fw.runCmd || 'npm run dev'}
                 >
-                  <span>Run</span>
-                  <code>npm run dev</code>
+                  <span>{fw.runLabel || 'Run'}</span>
+                  <code>{fw.runCmd || 'npm run dev'}</code>
                 </button>
                 <button
                   class="cmd-inline"
                   type="button"
-                  data-copy="http://127.0.0.1:5173/__glide/"
-                  data-copy-label="http://127.0.0.1:5173/__glide/"
+                  data-copy={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
+                  data-copy-label={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
                 >
-                  <span>Open</span>
-                  <code>127.0.0.1:5173/__glide/</code>
+                  <span>{fw.openLabel || 'Open'}</span>
+                  <code>{fw.openDisplay || '127.0.0.1:5173/__glide/'}</code>
                 </button>
               </div>
             </div>
@@ -607,6 +609,86 @@ const WRITE_FLOW_STEPS = [
             <span class="cmd-copy-row__code">npm login --registry=https://npm.pkg.github.com</span>
             <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
           </button>
+        </div>
+      </section>
+
+      <!-- 4b. Visual Workspace: Artboards, Live Preview & Layers -->
+      <section class="docs-section" id="canvas-artboards" aria-labelledby="h-canvas-artboards">
+        <h2 class="docs-section__title" id="h-canvas-artboards">Artboards, Live Preview &amp; Layers</h2>
+        <p class="docs-prose">
+          Glide v3.1 separates calm visual editing from live app execution. Every canvas artboard
+          freezes once settled so selection handles, drag snapping, and agent screenshots stay steady,
+          while a dedicated Live Preview panel runs the real interactive app beside it.
+        </p>
+
+        <div class="stage-shell">
+          <div class="video-viewport" style="aspect-ratio: 1960 / 1540;">
+            <picture>
+              <source srcset="/assets/editor-guide.webp" type="image/webp" />
+              <img
+                src="/assets/editor-guide.png"
+                width="1960"
+                height="1540"
+                loading="lazy"
+                decoding="async"
+                alt="Annotated map of every bar, panel, and tool in Glide v3.1"
+                style="object-fit: contain; background: #0b0e14;"
+              />
+            </picture>
+          </div>
+          <div class="stage-toolbar">
+            <span class="diff-pane__note">Glide v3.1 editor map — right-click or open image for full 1960×1540 detail</span>
+          </div>
+        </div>
+
+        <ul class="docs-list">
+          <li><strong>Static frozen artboards:</strong> Entrance animations finish at their resting state (<code>opacity: 1</code>) while looping keyframes, media playback, scroll-driven animations, and repeating timers pause. Vite HMR and the Glide bridge stay live.</li>
+          <li><strong>Multi-artboard routes &amp; breakpoints:</strong> Add route artboards from Pages or toggle <strong>Breakpoints</strong> to edit Desktop, tablet, and mobile side by side with per-artboard size and isolated light/dark color scheme. Drag artboards by title with both-axis snapping; layout persists per project in editor <code>localStorage</code>.</li>
+          <li><strong>Live Preview panel &amp; pop-out:</strong> Click <strong>Live Preview</strong> to open an always-interactive side panel or <code>noopener,noreferrer</code> pop-out window where CSS/JS animations, scroll parallax, links, and popovers run freely. Reloads automatically after source writes and never participates in editor message trust.</li>
+          <li><strong>Artboard-grouped Layers:</strong> Layers group under each canvas artboard with workspace-only <strong>Lock</strong> (click-through) and canvas-only <strong>Hide</strong> (never writes to source, stays visible in Live Preview). Use <code>Ctrl+click</code> (<code>⌘+click</code>) to cycle through stacked elements behind the top layer.</li>
+        </ul>
+      </section>
+
+      <!-- 4c. Animations, Effects, Assets, Code Panel, Theme & Branch Publish -->
+      <section class="docs-section" id="canvas-tools" aria-labelledby="h-canvas-tools">
+        <h2 class="docs-section__title" id="h-canvas-tools">Animations, Effects, Assets &amp; Code</h2>
+
+        <div class="docs-two-col">
+          <div class="docs-card">
+            <h3>CSS Animation Layer</h3>
+            <p>
+              Author <code>enter</code>, <code>in-view</code> (<code>@supports (animation-timeline: view())</code>
+              with visible fallback), and <code>loop</code> presets (fade, slide, scale, blur) into Tailwind v4
+              <code>@theme</code>, Tailwind v3 <code>tailwind.config</code>, or plain CSS with mandatory
+              <code>prefers-reduced-motion</code> and atomic multi-file undo. JS-driven elements (Framer Motion,
+              GSAP, AOS, Svelte transitions, Vue <code>v-motion</code>) are detected and left read-only.
+            </p>
+          </div>
+          <div class="docs-card">
+            <h3>Effects, SVG Shapes &amp; Clipboard</h3>
+            <p>
+              Edit drop shadow, inner shadow, layer blur, backdrop blur, rotation, and inside (<code>border</code>)
+              or outside (<code>outline</code>) strokes. Draw inline <code>&lt;svg&gt;</code> lines (<code>L</code>),
+              arrows (<code>Shift+L</code>), polygons, stars, and straight Pen (<code>P</code>) paths, or copy/paste
+              JSX, images, SVG, sanitized HTML, and plain text via the system clipboard (JSX-only).
+            </p>
+          </div>
+          <div class="docs-card">
+            <h3>Assets Board (Ctrl Alt A)</h3>
+            <p>
+              Browse <code>public/</code>, <code>static/</code>, and <code>src/assets/</code> with image dimensions,
+              Used-In counts, sandboxed previews, multi-file upload, click-to-insert/replace <code>&lt;img&gt;</code>,
+              and drag-and-drop onto any artboard.
+            </p>
+          </div>
+          <div class="docs-card">
+            <h3>Code Panel (Ctrl Alt C), Theme &amp; PRs</h3>
+            <p>
+              Switch the right sidebar between <strong>Design</strong> and read-only <strong>Code</strong> scrolled
+              to the exact selected source span with Copy and Open in editor. Edit Tailwind v3/v4 &amp; shadcn CSS
+              variables in <strong>Theme</strong>, or commit, push, and open a pull request directly from Branch mode.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -849,10 +931,11 @@ const WRITE_FLOW_STEPS = [
 
       <!-- 11. MCP Server & Tools -->
       <section class="docs-section" id="mcp-server" aria-labelledby="h-mcp-server">
-        <h2 class="docs-section__title" id="h-mcp-server">MCP server & 14 tools</h2>
+        <h2 class="docs-section__title" id="h-mcp-server">MCP server &amp; 18 tools</h2>
         <p class="docs-prose">
-          Run Glide's stdio MCP server so coding agents read your live canvas selection and apply edits
-          through the exact same transaction server (preserving style format and canvas undo history).
+          Run Glide's stdio MCP server so coding agents read your live canvas selection, capture
+          resting-state screenshots, resolve element-pinned requests, and apply edits through the
+          exact same transaction server (preserving style format and canvas undo history).
         </p>
 
         <div class="docs-cmd-stack">

@@ -14,8 +14,8 @@ interface Props {
 }
 
 const {
-  title = 'Glide: Visual Editor for React, Vue, Svelte & Astro',
-  description = 'Open-source local visual editor for Vite, React, Vue, Svelte, Astro, and HTML. Click live elements on your dev server and write atomic AST diffs to source.',
+  title = 'Glide: Visual Editor for React, Vue, Svelte, Astro & Next.js',
+  description = 'Open-source local visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML). Frozen artboards, Live Preview, atomic AST diffs, and 18 MCP tools.',
   preloadHeroPoster = false,
   ogType = 'website',
   noindex = false,
@@ -28,7 +28,7 @@ const cleanPath =
 const canonicalUrl = `${siteOrigin}${cleanPath}`;
 const ogImageUrl = `${siteOrigin}/assets/social-preview.png`;
 const ogImageAlt =
-  'Glide open-source code-native visual editor editing live Vite apps straight back to React, Vue, Svelte, Astro, and HTML source code';
+  'Glide v3.1 open-source code-native visual editor editing live Vite and Next.js apps straight back to React, Vue, Svelte, Astro, and HTML source code';
 const robotsContent = noindex
   ? 'noindex, follow'
   : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -49,7 +49,7 @@ const serializedJsonLd = jsonLd
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Glide, visual editor, code-native visual editor, Vite visual editor, React visual editor, Vue visual editor, Svelte, Astro, Tailwind CSS, AST, MCP server, open source" />
+    <meta name="keywords" content="Glide, visual editor, code-native visual editor, Vite visual editor, Next.js visual editor, React visual editor, Vue visual editor, Svelte, Astro, Tailwind CSS, AST, MCP server, open source" />
     <meta name="author" content="Srivarsan Kannan" />
     <meta name="robots" content={robotsContent} />
     <meta name="theme-color" content="#38bdf8" />

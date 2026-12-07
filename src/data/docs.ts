@@ -8,9 +8,17 @@ export const DOCS_NAV: DocsNavGroup[] = [
     group: 'Getting started',
     items: [
       { id: 'quick-start', label: 'Quick start' },
-      { id: 'frameworks', label: 'Framework setup' },
+      { id: 'frameworks', label: 'Framework & Next.js setup' },
       { id: 'ai-prompts', label: 'AI setup prompts' },
       { id: 'configuration', label: 'Configuration' },
+    ],
+  },
+  {
+    group: 'Visual workspace',
+    items: [
+      { id: 'canvas-artboards', label: 'Artboards, Live Preview & Layers' },
+      { id: 'canvas-tools', label: 'Animations, Effects, Assets & Code' },
+      { id: 'shortcuts', label: 'Keyboard shortcuts' },
     ],
   },
   {
@@ -20,14 +28,13 @@ export const DOCS_NAV: DocsNavGroup[] = [
       { id: 'adapters', label: 'Framework adapters' },
       { id: 'tailwind', label: 'Tailwind rewriting' },
       { id: 'staged-edits', label: 'Staged edits & drag' },
-      { id: 'shortcuts', label: 'Keyboard shortcuts' },
     ],
   },
   {
     group: 'AI agents & MCP',
     items: [
       { id: 'skills', label: 'Agent skills' },
-      { id: 'mcp-server', label: 'MCP server & tools' },
+      { id: 'mcp-server', label: 'MCP server & 18 tools' },
       { id: 'registry', label: 'Component registry' },
     ],
   },
@@ -97,59 +104,59 @@ export const ARCHITECTURE_PARTS = [
   },
   {
     part: 'Bridge',
-    role: 'Runs inside the app iframe to report selection, geometry, and computed styles',
+    role: 'Freezes settled artboards in Design mode, reports selection/styles, and resolves React owner stacks when unstamped',
     location: 'packages/core',
   },
   {
     part: 'Editor',
-    role: 'Canvas UI served as a single local HTML bundle on 127.0.0.1',
+    role: 'Canvas UI (artboards, Live Preview panel, Layers, Assets board, Design/Code tabs) served on 127.0.0.1',
     location: 'packages/overlay',
   },
   {
     part: 'Server',
-    role: 'Authenticated WebSocket hub, chokidar watcher, transactions, history, and MCP bridge',
+    role: 'Authenticated WebSocket hub, file watcher, atomic transactions, multi-file undo, asset preview/upload, and 18-tool MCP server',
     location: 'packages/server',
   },
   {
     part: 'Writers',
-    role: 'AST and exact-position source writers for JSX, Vue, Svelte, Astro, and HTML',
+    role: 'AST and exact-position source writers for JSX, Vue, Svelte, Astro, HTML, theme tokens, and CSS animations',
     location: 'packages/ast-writer, packages/adapters/*',
   },
 ];
 
 export const ADAPTER_SPECS = [
   {
-    framework: 'React / JSX / TSX',
+    framework: 'React / JSX / TSX (Vite & Next.js)',
     engine: 'recast + @babel/parser',
     supported:
-      'Static className, cn/clsx/cva/template literals, inline style, literal text, literal props, plus insert, delete, duplicate, move, group, ungroup, arrange, extract.',
+      'Static className, cn/clsx/cva/template literals, inline style, literal text, literal attributes, retag, CSS animations, effects, SVG shapes/pen, clipboard paste, plus insert, delete, duplicate, move, group, ungroup, arrange, extract, pasteboard.',
     refused:
-      'className from {...spread}, conditional or shared cva classes that override the edit, moves across lexical scopes.',
+      'className from {...spread}, conditional or shared cva classes that override the edit, moves across lexical scopes, Next.js component call sites (UNMAPPED_SOURCE).',
   },
   {
     framework: 'Vue SFC (.vue)',
     engine: '@vue/compiler-sfc',
     supported:
-      'Static class, static style, single literal text segment. Leaves <script> and <style> untouched.',
-    refused: ':class, :style, v-bind, v-text/v-html, template preprocessors (Pug), structural edits.',
+      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move. Leaves <script> and <style> untouched.',
+    refused: ':class, :style, v-bind, v-text/v-html, template preprocessors (Pug), moves across v-for/v-slot, group, duplicate, paste, pasteboard.',
   },
   {
     framework: 'Svelte (.svelte)',
     engine: 'svelte/compiler (re-parsed after every edit)',
-    supported: 'Static class, static style, single literal text segment.',
-    refused: 'Dynamic class="a {b}", {...spread}, component tags (<Card>), structural edits.',
+    supported: 'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move.',
+    refused: 'Dynamic class="a {b}", {...spread}, styling component tags (<Card>), moves across {#each}/{#await}, group, duplicate, paste, pasteboard.',
   },
   {
     framework: 'Astro (.astro)',
     engine: 'Exact-position opening tag scanner',
-    supported: 'Static class, static style, pure literal text. Frontmatter, <script>, and <style> stay intact.',
-    refused: 'class:list, class={...}, style={{...}}, set:html, {...spread}, expressions, components, structural edits.',
+    supported: 'Static class, static style, pure literal text, static attributes, retag, plus insert, delete, and move. Frontmatter, <script>, and <style> stay intact.',
+    refused: 'class:list, class={...}, style={{...}}, set:html, {...spread}, Astro expressions, styling components, group, duplicate, paste, pasteboard.',
   },
   {
     framework: 'Plain HTML (.html)',
     engine: 'Exact-position opening tag scanner',
-    supported: 'Static class, static style, pure literal text inside <body> (only in framework-free projects).',
-    refused: '<html>/<head>/<body> tags, void elements (<img>), text with child elements, structural edits.',
+    supported: 'Static class, static style, pure literal text, static attributes, retag, plus insert, delete, and move inside <body> (framework-free projects only).',
+    refused: '<html>/<head>/<body> tags, children inside void elements (<img>) or <textarea>/<title>, group, duplicate, paste, pasteboard.',
   },
 ];
 
@@ -160,8 +167,9 @@ export const TAILWIND_PREFIXES = [
   { prop: 'Padding', prefix: 'p-, px-, py-', oldToken: 'p-4', nextToken: 'p-6' },
   { prop: 'Margin', prefix: 'm-, mx-, my-', oldToken: 'mb-2', nextToken: 'mb-4' },
   { prop: 'Radius', prefix: 'rounded-', oldToken: 'rounded-md', nextToken: 'rounded-xl' },
-  { prop: 'Border', prefix: 'border-', oldToken: 'border-gray-200', nextToken: 'border-sky-400' },
-  { prop: 'Shadow & Opacity', prefix: 'shadow-, opacity-', oldToken: 'shadow-sm', nextToken: 'shadow-2xl' },
+  { prop: 'Inside / Outside Stroke', prefix: 'border-, outline-', oldToken: 'border-gray-200', nextToken: 'outline-2 outline-sky-400' },
+  { prop: 'Shadow, Blur & Rotate', prefix: 'shadow-, blur-, backdrop-blur-, rotate-', oldToken: 'shadow-sm', nextToken: 'shadow-2xl backdrop-blur-md' },
+  { prop: 'CSS Animation', prefix: 'motion-safe:animate-', oldToken: '—', nextToken: 'motion-safe:animate-glide-fade' },
 ];
 
 export const SHORTCUT_GROUPS = [
@@ -174,8 +182,10 @@ export const SHORTCUT_GROUPS = [
       ['R', 'Rectangle'],
       ['O', 'Ellipse'],
       ['T', 'Text'],
-      ['C', 'Comment'],
-      ['E', 'Reactions (1-8)'],
+      ['L / Shift L', 'Line / Arrow'],
+      ['P', 'Pen (straight path)'],
+      ['C', 'Comment / Agent request'],
+      ['E', 'Reactions (1–8)'],
     ],
   },
   {
@@ -183,22 +193,28 @@ export const SHORTCUT_GROUPS = [
     rows: [
       ['Ctrl Z', 'Undo'],
       ['Ctrl Shift Z / Ctrl Y', 'Redo'],
-      ['Ctrl C / Ctrl V', 'Copy / paste'],
+      ['Ctrl C / Ctrl V', 'Copy / paste (JSX, SVG, images)'],
       ['Ctrl D', 'Duplicate'],
       ['Delete / Backspace', 'Delete'],
       ['Ctrl G / Ctrl Shift G', 'Group / ungroup'],
       ['] / [', 'Front / back (selected)'],
+      ['Ctrl ] / Ctrl [', 'Forward / backward'],
       ['Arrows (+ Shift)', 'Nudge 1 px (10 px)'],
+      ['Ctrl + click', 'Select behind stacked layers'],
     ],
   },
   {
-    title: 'View',
+    title: 'View & panels',
     rows: [
       ['Ctrl 0', 'Fit to screen'],
       ['Ctrl 1', 'Zoom to 100%'],
       ['[ / ]', 'Toggle left / right panel'],
       ['\\', 'Toggle both panels'],
+      ['Shift G', 'Toggle grid overlay'],
+      ['Ctrl ;', 'Toggle rulers & guides'],
       ['Ctrl Alt H', 'History panel'],
+      ['Ctrl Alt A', 'Asset board'],
+      ['Ctrl Alt C', 'Read-only Code panel'],
       ['Ctrl E', 'Export PNG / JPG'],
       ['Esc', 'Cancel or deselect'],
     ],
@@ -208,7 +224,7 @@ export const SHORTCUT_GROUPS = [
 export const BUNDLED_SKILLS = [
   {
     name: 'glide',
-    purpose: 'Find stamped elements, edit source without breaking canvas editability, preserve pasteboard drafts, and explain refused edits.',
+    purpose: 'Find stamped elements, edit source without breaking canvas editability, preserve pasteboard drafts and CSS animations, and explain refused edits.',
   },
   {
     name: 'glide-component-segregator',
@@ -216,7 +232,7 @@ export const BUNDLED_SKILLS = [
   },
   {
     name: 'glide-setup',
-    purpose: 'Install @srivarsank/glide, configure glideSourceStamping(), verify setup with verify-setup.mjs, and troubleshoot disconnects.',
+    purpose: 'Install @srivarsank/glide for Vite, Astro, or Next.js, verify setup with verify-setup.mjs, and troubleshoot disconnects.',
   },
 ];
 
@@ -229,17 +245,21 @@ export interface McpToolDoc {
 
 export const MCP_TOOL_CATALOG: McpToolDoc[] = [
   { name: 'get_guide', kind: 'Read', params: '—', summary: 'Returns Glide authoring conventions to keep markup canvas-editable. Call once per session.' },
-  { name: 'get_project_info', kind: 'Read', params: '—', summary: 'Framework, Tailwind version, entry file, and routes of the active project.' },
+  { name: 'get_project_info', kind: 'Read', params: '—', summary: 'Framework, meta-framework, Tailwind version, entry file, and routes of the active project.' },
   { name: 'get_selection', kind: 'Read', params: '—', summary: 'Currently selected canvas elements with source refs (file:line:col) and computed styles.' },
+  { name: 'capture_screenshot', kind: 'Read', params: 'source?, scale?', summary: 'Captures a resting-state PNG (max 1568 px) of one element or the visible page from Design mode.' },
+  { name: 'inspect_element', kind: 'Read', params: 'source', summary: 'Returns live tag, classes, bounding box in page pixels, computed styles, and child count.' },
+  { name: 'get_requests', kind: 'Read', params: '—', summary: 'Lists open user requests pinned to elements on the canvas (including detached status if removed).' },
+  { name: 'resolve_request', kind: 'Edit', params: 'id, note?', summary: 'Marks a pinned canvas request complete and displays your one-line note on its pin.' },
   { name: 'get_tree', kind: 'Read', params: 'file', summary: 'Element tree of one relative source file with each element reference.' },
-  { name: 'get_source', kind: 'Read', params: 'source', summary: 'Exact element source and SHA-256 file digest (expectedDigest) for safe writes.' },
+  { name: 'get_source', kind: 'Read', params: 'source', summary: 'Exact element source (or 20-line template excerpt) and SHA-256 expectedDigest for safe writes.' },
   { name: 'update_styles', kind: 'Edit', params: 'source, styles, breakpoint?, state?, expectedDigest?', summary: 'Write camelCase CSS properties as Tailwind tokens or inline styles while preserving variants.' },
   { name: 'set_text', kind: 'Edit', params: 'source, text, expectedDigest?', summary: 'Replace literal text of one element.' },
   { name: 'set_attribute', kind: 'Edit', params: 'source, name, value, expectedDigest?', summary: 'Set or remove literal HTML attributes (href, target, rel, id, popover, aria-*, etc.).' },
   { name: 'retag', kind: 'Edit', params: 'source, tag, attributes?, expectedDigest?', summary: 'Change HTML tag (e.g. div -> a with href or button with popoverTarget) with HTML validation.' },
   { name: 'insert_markup', kind: 'Structure', params: 'source, markup, sibling?, position?, expectedDigest?', summary: 'Insert a static JSX element tree inside source (before/after sibling or last).' },
   { name: 'duplicate_element', kind: 'Structure', params: 'source, expectedDigest?', summary: 'Duplicate one JSX element right after itself.' },
-  { name: 'move_element', kind: 'Structure', params: 'source, parent, sibling?, position?, expectedDigest?', summary: 'Move one JSX element into a parent in the same file.' },
+  { name: 'move_element', kind: 'Structure', params: 'source, parent, sibling?, position?, expectedDigest?', summary: 'Move one element into a parent in the same file.' },
   { name: 'extract_component', kind: 'Structure', params: 'source, name, expectedDigest?', summary: 'Extract a self-contained JSX subtree into a PascalCase component above the caller.' },
   { name: 'delete_element', kind: 'Structure', params: 'source, expectedDigest?', summary: 'Delete one element and its children from source (undoable on canvas).' },
 ];
@@ -256,9 +276,19 @@ export const TROUBLESHOOTING_ROWS = [
     fix: 'Let HMR settle and re-select the target element.',
   },
   {
+    code: 'UNMAPPED_SOURCE',
+    cause: 'In Next.js owner-stack mode, the target is a component call site (like <Card>) or the dev source map is stale.',
+    fix: 'Edit inside the component’s own source file, or re-select after HMR finishes.',
+  },
+  {
     code: 'UNSUPPORTED_OPERATION',
-    cause: 'Target uses computed classes (:class, class:list, {...spread}), expressions, or a non-JSX structural edit.',
-    fix: 'Edit that binding directly in source; keep static classes literal where canvas editing is desired.',
+    cause: 'Target uses computed classes (:class, class:list, {...spread}), expressions, a JS animation library (Framer Motion, GSAP), or a JSX-only edit in a template file.',
+    fix: 'Edit that binding directly in source; keep static classes and CSS animations literal where canvas editing is desired.',
+  },
+  {
+    code: 'Animations look paused on canvas',
+    cause: 'Design mode intentionally freezes settled artboards (entrances finish at opacity: 1; loops and timers pause) for crisp selection and screenshots.',
+    fix: 'Click Live Preview in the top bar (or Pop out, or Play in the Animation section) to watch live motion, scroll parallax, and interactions.',
   },
   {
     code: 'No [Glide] Editor: line',
@@ -267,8 +297,8 @@ export const TROUBLESHOOTING_ROWS = [
   },
   {
     code: 'Select works, properties disabled',
-    cause: 'Dev server was not restarted after adding the plugin, so DOM lacks data-gl-source stamps.',
-    fix: 'Restart npm run dev and reload http://127.0.0.1:5173/__glide/.',
+    cause: 'Dev server was not restarted after adding the plugin, or a Next.js page is running a production build without owner stacks.',
+    fix: 'Restart npm run dev and reload http://127.0.0.1:5173/__glide/ (or attach npx @srivarsank/glide 3000 to Next.js dev).',
   },
   {
     code: 'Editor says Disconnected',

@@ -3,20 +3,21 @@ import type { APIRoute } from 'astro';
 const SITE = 'https://www.glidesrc.com';
 
 export const GET: APIRoute = () => {
-  const body = `# Glide (@srivarsank/glide)
+  const body = `# Glide (@srivarsank/glide v3.1.0)
 
-> Open-source (Apache 2.0) code-native visual editor for Vite projects (React JSX/TSX, Vue, Svelte, Astro, and plain HTML). Select elements on your live dev server and write atomic AST diffs directly back to source files.
+> Open-source (Apache 2.0) code-native visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte, Astro, plain HTML) and Next.js dev servers (Node.js >= 22.22.0). Frozen artboards, separate Live Preview panel, CSS animations, Assets board, Code panel, Theme tokens, atomic AST diffs, and 18 MCP tools.
 
 ## Quick Install
 - Install devDependency: \`npm install -D @srivarsank/glide\`
 - Vite plugin export: \`import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';\`
-- Editor URL: \`http://127.0.0.1:5173/__glide/\` (loopback origin isolation)
+- Editor URL (Vite): \`http://127.0.0.1:5173/__glide/\` (loopback origin isolation)
+- Next.js dev server (no Vite plugin needed): \`npx @srivarsank/glide 3000\`
 - Agent skills: \`npx -y @srivarsank/glide install-skills --agent all\`
 - MCP server install: \`npx -y @srivarsank/glide mcp install --agent all\`
 
 ## Key Pages
-- [Home](${SITE}/): Live video demos, interactive Tailwind AST diff preview, quick install, AI prompts, and FAQ
-- [Documentation](${SITE}/docs): Full setup for React/Vue/Svelte/Astro/HTML, architecture, adapter matrix, Tailwind rewriting, 14 MCP tools, component registry, and error codes
+- [Home](${SITE}/): Live video demos, v3.1 workspace captures (Live Preview, Breakpoints, Code & Assets, Editor Map), interactive Tailwind AST diff preview, Vite & Next.js install, AI prompts, and FAQ
+- [Documentation](${SITE}/docs): Full setup for React/Next.js/Vue/Svelte/Astro/HTML, frozen artboards & Live Preview, animations/effects/assets/code panel, architecture, adapter matrix, Tailwind rewriting, 18 MCP tools, component registry, and error codes
 - [Contact & Contribute](${SITE}/contact): Open-source contribution guide, mailto composer, and maintainer links
 - [Full LLM Documentation](${SITE}/llms-full.txt): Complete single-file technical reference and AI installation prompts
 
