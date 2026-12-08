@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CopyIcon from '../components/CopyIcon.astro';
 import '../styles/contact.css';
 
 const SITE = 'https://www.glidesrc.com';
@@ -48,6 +50,7 @@ const CONTACT_GRAPH = [
 
   <main id="main" class="container contact-page">
     <header class="contact-hero">
+      <PixelSkyDecor variant="night" />
       <div class="contact-hero__meta">
         <Mascot id="contact-mascot" size={28} />
         <span>Open Source · Apache 2.0 · Contributions welcome</span>
@@ -104,7 +107,11 @@ const CONTACT_GRAPH = [
           </button>
         </div>
 
-        <form class="contact-form" id="contact-form" action="mailto:srivarsankannan@gmail.com" method="GET">
+        <form class="contact-form" id="contact-form" action="/api/contact" method="POST">
+          <div class="contact-honeypot" aria-hidden="true">
+            <label for="contact-website">Website</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="form-row-two">
             <div class="field">
               <label for="contact-name">Name</label>
@@ -169,7 +176,7 @@ const CONTACT_GRAPH = [
             />
           </div>
 
-          <div class="field">
+          <div class="field field--grow">
             <label for="contact-body">Body</label>
             <textarea
               id="contact-body"
@@ -180,18 +187,12 @@ const CONTACT_GRAPH = [
           </div>
 
           <div class="contact-form__actions">
-            <button class="btn" type="submit">
-              Open in mail app
-            </button>
-            <button class="btn btn--quiet" type="button" id="contact-copy-btn">
-              Copy formatted email
+            <button class="btn" type="submit" id="contact-submit-btn">
+              Send message
             </button>
           </div>
 
-          <p class="contact-form__hint">
-            Launches <code>mailto:srivarsankannan@gmail.com</code> with your formatted fields. Use{' '}
-            <strong>Copy formatted email</strong> if you prefer webmail.
-          </p>
+          <div class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></div>
         </form>
       </section>
 
@@ -211,7 +212,7 @@ const CONTACT_GRAPH = [
             aria-label="Copy email srivarsankannan@gmail.com"
           >
             <span class="cmd-copy-row__code">srivarsankannan@gmail.com</span>
-            <span class="cmd-copy-row__tag" data-copy-state>Copy email</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
           </button>
 
           <div class="social-links">
@@ -314,7 +315,7 @@ const CONTACT_GRAPH = [
               data-copy-label="git clone Glide"
             >
               <span class="cmd-copy-row__code">git clone https://github.com/SrivarsanK/Glide.git</span>
-              <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+              <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
             </button>
             <button
               class="cmd-copy-row"
@@ -323,7 +324,7 @@ const CONTACT_GRAPH = [
               data-copy-label="contributor verify commands"
             >
               <span class="cmd-copy-row__code">npm ci &amp;&amp; npm run build &amp;&amp; npm test</span>
-              <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+              <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
             </button>
           </div>
 
