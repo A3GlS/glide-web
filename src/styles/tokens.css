@@ -30,39 +30,39 @@
   --dur-short: 220ms;
   --dur-long: 420ms;
 
-  /* Glide Pixel Sky Velocity Palette (WCAG 2.1 AA/AAA verified) */
-  --color-paper: #19146f;
-  --color-paper-deep: #110d4d;
-  --color-paper-2: #130f5b;
-  --color-paper-3: #241e82;
-  --color-ink: #eef1f5;
-  --color-ink-2: #d6d2ff;
-  --color-muted: #b19bff;
-  --color-rule: #3a339c;
-  --color-accent: #42d7ff;
-  --color-accent-ink: #110d4d;
-  --color-aero: #b8f1fc;
-  --color-blossom: #fbb8fa;
-  --color-peri: #b19bff;
-  --color-gold: #ffe066;
-  --color-focus: #b8f1fc;
-  --color-error: #ff5c8a;
-  --color-success: #b8f1fc;
+  /* Glide Monochrome Carbon-to-Ash Pixel Blend Palette (WCAG 2.1 AA/AAA) */
+  --color-paper: #0e0f12;
+  --color-paper-deep: #050507;
+  --color-paper-2: #16171c;
+  --color-paper-3: #22242b;
+  --color-ink: #f5f6f8;
+  --color-ink-2: #c8cbd3;
+  --color-muted: #8c909c;
+  --color-rule: #2f323b;
+  --color-accent: #e4e6ec;
+  --color-accent-ink: #09090b;
+  --color-aero: #f0f1f4;
+  --color-blossom: #ffffff;
+  --color-peri: #9ea2ae;
+  --color-gold: #d4d7df;
+  --color-focus: #ffffff;
+  --color-error: #a3a7b3;
+  --color-success: #f0f1f4;
 
-  /* Daylight Ice-Sky Surface Tokens */
-  --color-ice: #f0f9ff;
-  --color-ice-2: #e5f4ff;
+  /* Daylight Ash-Cloud Surface Tokens */
+  --color-ice: #f4f5f7;
+  --color-ice-2: #e9ebef;
   --color-ice-card: #ffffff;
-  --color-ice-rule: #c2ddfb;
-  --color-ice-shadow: #cfe7ff;
-  --color-ice-ink: #19146f;
-  --color-ice-ink-2: #363473;
-  --color-ice-muted: #4c468a;
+  --color-ice-rule: #d0d3db;
+  --color-ice-shadow: #d8dbe3;
+  --color-ice-ink: #0e0f12;
+  --color-ice-ink-2: #3a3d46;
+  --color-ice-muted: #5c606c;
 
-  /* Pixel Mascot */
-  --color-mascot: #ffe066;
-  --color-mascot-shade: #e5b832;
-  --color-mascot-eye: #110d4d;
+  /* Pixel Mascot (Brushed Silver Monochrome) */
+  --color-mascot: #e4e6ec;
+  --color-mascot-shade: #9ea2ae;
+  --color-mascot-eye: #09090b;
 
   /* 3-Tier Open-Source Pixel Typography */
   --font-display: "Pixelify Sans", "Silkscreen", monospace;
@@ -90,6 +90,6 @@
   --radius-input: 2px;
   --radius-pill: 2px;
   --rule-hair: 2px;
-  --shadow-card: 4px 4px 0 #110d4d;
+  --shadow-card: 4px 4px 0 #050507;
   --tracking-display: 0.01em;
 }

@@ -145,7 +145,7 @@
   color: var(--color-ink);
   font-size: var(--text-sm);
   font-weight: 500;
-  cursor: pointer;
+  cursor: url('/assets/glide-cursor-pointer.png') 0 0, pointer;
 }
 
 .docs-mobile-toc summary::-webkit-details-marker {

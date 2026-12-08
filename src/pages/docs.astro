@@ -3,6 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CopyIcon from '../components/CopyIcon.astro';
 import '../styles/docs.css';
 import {
   FRAMEWORK_SETUPS,
@@ -149,6 +151,7 @@ const WRITE_FLOW_STEPS = [
       </details>
 
       <header class="docs-hero">
+        <PixelSkyDecor variant="night" />
         <div class="docs-hero__meta">
           <Mascot id="docs-mascot" size={28} />
           <span>@srivarsank/glide v3.1.0 · Node ≥ 22.22 · Vite 6–8 &amp; Next.js · Apache 2.0</span>
@@ -235,7 +238,7 @@ const WRITE_FLOW_STEPS = [
                     data-copy-label={pm.cmd}
                   >
                     <span class="cmd-copy-row__code">{pm.cmd}</span>
-                    <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+                    <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
                   </button>
                 </div>
               ))}
@@ -283,7 +286,7 @@ const WRITE_FLOW_STEPS = [
                 data-copy-label="npm run dev"
               >
                 <span class="cmd-copy-row__code">npm run dev</span>
-                <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+                <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
               </button>
               <button
                 class="cmd-copy-row"
@@ -346,8 +349,10 @@ const WRITE_FLOW_STEPS = [
                   type="button"
                   data-copy={fw.code}
                   data-copy-label={`${fw.label} ${fw.filename}`}
+                  aria-label={`Copy ${fw.label} ${fw.filename}`}
+                  title="Copy code"
                 >
-                  Copy
+                  <CopyIcon />
                 </button>
               </div>
               <pre
@@ -512,8 +517,10 @@ const WRITE_FLOW_STEPS = [
                 type="button"
                 data-copy={GLIDE_CONFIG_EXAMPLE}
                 data-copy-label="glide.config.json"
+                aria-label="Copy glide.config.json"
+                title="Copy code"
               >
-                Copy
+                <CopyIcon />
               </button>
             </div>
             <pre
@@ -531,8 +538,10 @@ const WRITE_FLOW_STEPS = [
                 type="button"
                 data-copy={REMOTE_ACCESS_EXAMPLE}
                 data-copy-label="remoteAccess config"
+                aria-label="Copy remoteAccess config"
+                title="Copy code"
               >
-                Copy
+                <CopyIcon />
               </button>
             </div>
             <pre
@@ -578,8 +587,10 @@ const WRITE_FLOW_STEPS = [
               type="button"
               data-copy={PLUGIN_OPTIONS_EXAMPLE}
               data-copy-label="stamping-only plugin config"
+              aria-label="Copy stamping-only plugin config"
+              title="Copy code"
             >
-              Copy
+              <CopyIcon />
             </button>
           </div>
           <pre
@@ -607,7 +618,7 @@ const WRITE_FLOW_STEPS = [
             data-copy-label="GitHub Packages npm login"
           >
             <span class="cmd-copy-row__code">npm login --registry=https://npm.pkg.github.com</span>
-            <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
           </button>
         </div>
       </section>
@@ -947,7 +958,7 @@ const WRITE_FLOW_STEPS = [
               data-copy-label={item.command}
             >
               <span class="cmd-copy-row__code">{item.command}</span>
-              <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+              <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
             </button>
           ))}
           <button
@@ -1012,7 +1023,7 @@ const WRITE_FLOW_STEPS = [
             data-copy-label="query-components --list"
           >
             <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --list</span>
-            <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
           </button>
           <button
             class="cmd-copy-row"
@@ -1021,7 +1032,7 @@ const WRITE_FLOW_STEPS = [
             data-copy-label="query-components --name Card"
           >
             <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --name Card</span>
-            <span class="cmd-copy-row__tag" data-copy-state>Copy</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
           </button>
         </div>
 
@@ -1033,8 +1044,10 @@ const WRITE_FLOW_STEPS = [
               type="button"
               data-copy={REGISTRY_EXAMPLE}
               data-copy-label="glide-components.json example"
+              aria-label="Copy glide-components.json example"
+              title="Copy code"
             >
-              Copy
+              <CopyIcon />
             </button>
           </div>
           <pre

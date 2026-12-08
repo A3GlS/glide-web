@@ -34,8 +34,8 @@ const homePrefix = active === 'home' ? '' : '/';
       <a class="brand brand--wordmark" href="/" aria-label="Glide" title="Glide">
         <img
           class="brand-wordmark"
-          src="/assets/glide-wordmark.png"
-          width="64"
+          src="/assets/glide-wordmark.svg"
+          width="88"
           height="38"
           alt="Glide"
           decoding="async"
@@ -46,8 +46,8 @@ const homePrefix = active === 'home' ? '' : '/';
 
     <ul class="nav-rail">
       <li><a href={`${homePrefix}#safe-edits`}>Watch edits</a></li>
+      <li><a href={`${homePrefix}#agents`}>AI &amp; MCP</a></li>
       <li><a href={`${homePrefix}#install`}>Install</a></li>
-      <li><a href={`${homePrefix}#agents`}>Prompts</a></li>
       <li>
         <a href="/docs" aria-current={active === 'docs' ? 'page' : undefined}>
           Docs
@@ -114,8 +114,8 @@ const homePrefix = active === 'home' ? '' : '/';
         <div class="nav-mobile-panel">
           <a href="/">Home</a>
           <a href={`${homePrefix}#safe-edits`}>Watch edits</a>
+          <a href={`${homePrefix}#agents`}>AI &amp; MCP</a>
           <a href={`${homePrefix}#install`}>Install</a>
-          <a href={`${homePrefix}#agents`}>Prompts</a>
           <a href="/docs">Docs</a>
           <a href="/contact">Contact & Contribute</a>
           <div class="nav-mobile-divider" aria-hidden="true"></div>
