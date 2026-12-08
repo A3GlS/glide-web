@@ -1,20 +1,32 @@
 export interface DocsNavGroup {
   group: string;
+  /** Page that holds every item in this group; items link to `${href}#${id}`. */
+  href: string;
+  blurb: string;
+  /** PixelTileName, cast where rendered (mirrors FRAMEWORK_SETUPS ids). */
+  tile: string;
   items: { id: string; label: string }[];
 }
 
 export const DOCS_NAV: DocsNavGroup[] = [
   {
-    group: 'Getting started',
+    group: 'Install',
+    href: '/install',
+    blurb: 'Every install command, framework snippet, agent skill and MCP setup on one page.',
+    tile: 'glide',
     items: [
       { id: 'quick-start', label: 'Quick start' },
       { id: 'frameworks', label: 'Framework & Next.js setup' },
+      { id: 'agent-setup', label: 'Agent skills & MCP setup' },
       { id: 'ai-prompts', label: 'AI setup prompts' },
-      { id: 'configuration', label: 'Configuration' },
+      { id: 'other-methods', label: 'Standalone & GitHub Packages' },
     ],
   },
   {
     group: 'Visual workspace',
+    href: '/docs/workspace',
+    blurb: 'Frozen artboards, Live Preview, layers, animations, assets, the code panel and shortcuts.',
+    tile: 'target',
     items: [
       { id: 'canvas-artboards', label: 'Artboards, Live Preview & Layers' },
       { id: 'canvas-tools', label: 'Animations, Effects, Assets & Code' },
@@ -23,6 +35,9 @@ export const DOCS_NAV: DocsNavGroup[] = [
   },
   {
     group: 'Editing & safety',
+    href: '/docs/editing',
+    blurb: 'How a canvas edit becomes an atomic source write, and when Glide refuses one.',
+    tile: 'shield',
     items: [
       { id: 'write-loop', label: 'Architecture & write loop' },
       { id: 'adapters', label: 'Framework adapters' },
@@ -32,6 +47,9 @@ export const DOCS_NAV: DocsNavGroup[] = [
   },
   {
     group: 'AI agents & MCP',
+    href: '/docs/agents',
+    blurb: 'Bundled agent skills, the 18 MCP tools and the component registry.',
+    tile: 'mcp',
     items: [
       { id: 'skills', label: 'Agent skills' },
       { id: 'mcp-server', label: 'MCP server & 18 tools' },
@@ -39,7 +57,17 @@ export const DOCS_NAV: DocsNavGroup[] = [
     ],
   },
   {
-    group: 'Operations',
+    group: 'Configuration',
+    href: '/docs/configuration',
+    blurb: 'glide.config options, remote access allowlists and plugin settings.',
+    tile: 'braces',
+    items: [{ id: 'configuration', label: 'glide.config & remote access' }],
+  },
+  {
+    group: 'Troubleshooting',
+    href: '/docs/troubleshooting',
+    blurb: 'Every error code Glide returns, what caused it and how to fix it.',
+    tile: 'splice',
     items: [{ id: 'troubleshooting', label: 'Error codes & fixes' }],
   },
 ];

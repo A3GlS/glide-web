@@ -1,0 +1,400 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Mascot from '../components/Mascot.astro';
+import PixelEmoji from '../components/PixelEmoji.astro';
+import PixelTile from '../components/PixelTile.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CloudHorizon from '../components/CloudHorizon.astro';
+import SectionTrail, { type SectionStop } from '../components/SectionTrail.astro';
+import SectionMascot from '../components/SectionMascot.astro';
+import '../styles/about.css';
+
+const SITE = 'https://www.glidesrc.com';
+
+const ABOUT_SECTIONS: SectionStop[] = [
+  { id: 'about-hook', num: '01', label: 'Why', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
+  { id: 'eli5', num: '02', label: 'ELI5', icon: 'spark', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'idea', num: '03', label: 'Idea', icon: 'braces', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'origin', num: '04', label: 'Path', icon: 'star', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  { id: 'maker', num: '05', label: 'Maker', icon: 'globe', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'try', num: '06', label: 'Try', icon: 'npm', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+];
+
+// Dates and numbers from the release history (Obsidian: 02-Track-Record/Release-History.md).
+const TIMELINE = [
+  { date: '2026-06-27', when: '27 Jun 2026', name: 'First commit', text: 'The Glide repository is created.' },
+  { date: '2026-07', when: 'Jul 2026', name: 'v1.0', text: 'A zero-config bridge into your running app, a layers tree, a full-page canvas, resize handles and inline text editing.' },
+  { date: '2026-09-24', when: '24 Sep 2026', name: 'v1.1', text: 'Canvas and code sync both ways, Tailwind tokens are rewritten in place, and agent skills ship with glide install-skills.' },
+  { date: '2026-10-17', when: '17 Oct 2026', name: 'v1.1.2', text: 'Every write is checked against a SHA-256 digest and saved atomically, with multi-file rollback.' },
+  { date: '2026-11-21', when: '21 Nov 2026', name: 'v2.0', text: 'An architecture reset. The editor moves into your Vite dev server at /__glide/, Vue, Svelte, Astro and HTML get write-back, and the bundle shrinks from 33 MB to 3.3 MB.' },
+  { date: '2026-11-28', when: '28 Nov 2026', name: 'v3.0', text: 'Layout-first inserts, an Interactions panel, a Pages panel, the MCP server for AI agents, and a hardening sweep across security, the compiler and the CLI.' },
+  { date: '2026-12-07', when: '7 Dec 2026', name: 'v3.1', text: 'A Figma-style canvas: frozen artboards, Live Preview, CSS animations, an Assets board and a Code panel. 860 commits in.' },
+];
+
+const PROFILES = [
+  { href: 'https://github.com/SrivarsanK', tile: 'github', label: 'GitHub' },
+  { href: 'https://www.linkedin.com/in/ksrivarsan/', tile: 'linkedin', label: 'LinkedIn' },
+  { href: 'https://x.com/KSrivarsan', tile: 'x', label: 'X' },
+  { href: 'https://srivarsank.github.io/', tile: 'globe', label: 'Portfolio' },
+] as const;
+
+const ABOUT_GRAPH = [
+  {
+    '@type': 'AboutPage',
+    '@id': `${SITE}/about#page`,
+    url: `${SITE}/about`,
+    name: 'About Glide',
+    about: { '@id': `${SITE}/#software` },
+    author: { '@id': `${SITE}/#author` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE}/about` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="About Glide | The Story Behind the Code-Native Visual Editor"
+  description="Why Glide exists, explained simply: change your website on screen and the edit is written straight into your source code. The idea, the five-month build, and who is making it."
+  jsonLd={ABOUT_GRAPH}
+>
+  <SiteHeader active="about" />
+
+  <main id="main">
+    <SectionTrail items={ABOUT_SECTIONS} />
+    <!-- Hook -->
+    <section class="band-night story-hook" id="about-hook" aria-labelledby="about-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container story-hook__grid">
+        <div class="story-hook__copy">
+          <h1 class="story-hook__title" id="about-heading">
+            <span>It looked perfect.</span>
+            <span>Then you hit refresh.</span>
+          </h1>
+          <p class="story-hook__lede">
+            You nudged a color in DevTools until it was exactly right. One refresh later it was gone,
+            and you were back in your editor hunting for the file, the line and the class name.
+            Glide exists so that never happens again: change it on screen, and the change is written
+            into your source code.
+          </p>
+          <div class="story-hook__actions">
+            <a class="btn" href="#eli5">How it works</a>
+            <a class="btn btn--quiet" href="/install">Install Glide</a>
+          </div>
+        </div>
+
+        <figure class="refresh-demo" aria-labelledby="refresh-demo-caption">
+          <div class="refresh-demo__titlebar" aria-hidden="true">
+            <span class="refresh-demo__stripes"></span>
+            <span class="refresh-demo__wintitle">BROWSER · DEVTOOLS</span>
+            <span class="refresh-demo__stripes"></span>
+            <span class="refresh-demo__winbtns">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <div class="refresh-demo__bar" aria-hidden="true">
+            <span class="refresh-demo__reload-key">
+              <svg class="refresh-demo__reload" viewBox="0 0 8 8" width="14" height="14" shape-rendering="crispEdges">
+                <path d="M2 1h4v1H2zM1 2h1v4H1zM2 6h4v1H2zM6 4h1v2H6zM5 0h1v1H5zM6 1h1v2H6zM4 3h3v1H4z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="refresh-demo__url">http://localhost:5173</span>
+            <span class="refresh-demo__mode">
+              <span class="refresh-demo__mode-pill refresh-demo__mode-pill--edit">UNSAVED</span>
+              <span class="refresh-demo__mode-pill refresh-demo__mode-pill--lost">F5 RESET</span>
+            </span>
+          </div>
+
+          <div class="refresh-demo__stage">
+            <div class="refresh-demo__target">
+              <span class="refresh-demo__node-tag" aria-hidden="true">&lt;h1&gt; · inline</span>
+              <span class="refresh-demo__handle refresh-demo__handle--tl" aria-hidden="true"></span>
+              <span class="refresh-demo__handle refresh-demo__handle--tr" aria-hidden="true"></span>
+              <span class="refresh-demo__handle refresh-demo__handle--bl" aria-hidden="true"></span>
+              <span class="refresh-demo__handle refresh-demo__handle--br" aria-hidden="true"></span>
+              <p class="refresh-demo__headline">Notes your whole team can find.</p>
+              <img
+                class="refresh-demo__cursor"
+                src="/assets/glide-cursor-lg.png"
+                width="14"
+                height="24"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+              />
+              <img
+                class="refresh-demo__oops"
+                src="/assets/pixel/bubbles/oops.svg"
+                width="64"
+                height="29"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+              />
+            </div>
+
+            <span class="refresh-demo__tag refresh-demo__tag--edit" aria-hidden="true">
+              <i class="refresh-demo__swatch"></i>
+              <span>COLOR: #34D399</span>
+            </span>
+            <span class="refresh-demo__tag refresh-demo__tag--lost" aria-hidden="true">
+              <i class="refresh-demo__x">✕</i>
+              <span>REFRESHED · EDIT LOST</span>
+            </span>
+            <span class="refresh-demo__flash" aria-hidden="true"></span>
+          </div>
+
+          <figcaption class="refresh-demo__caption" id="refresh-demo-caption">
+            <span class="refresh-demo__led" aria-hidden="true"></span>
+            <span>A DevTools edit lives in the browser, not in your code. One refresh and it is gone.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <!-- Explain it like I'm five -->
+    <section class="band-ice story-eli5" id="eli5" aria-labelledby="eli5-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="story-narrow" data-reveal>
+          <h2 class="section-heading" id="eli5-heading">Explain it like I'm five.</h2>
+          <p class="story-prose">
+            Every website is a picture made from a recipe. You see the picture. The computer only reads
+            the recipe, and the recipe is the code. Changing the picture normally means finding the right
+            line in the recipe and rewriting it by hand.
+          </p>
+          <p class="story-prose">
+            Glide lets you point at the picture and change it. Glide finds that line in the recipe and
+            rewrites it for you, in the same place a person would.
+          </p>
+        </div>
+
+        <div class="eli5-diagram">
+          <figure class="eli5-figure">
+            <div class="eli5-picture" aria-hidden="true">
+              <span class="eli5-picture__line"></span>
+              <span class="eli5-picture__line eli5-picture__line--short"></span>
+              <span class="eli5-picture__btn">
+                Sign up
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <figcaption><strong>The picture.</strong> What you see, and where you point.</figcaption>
+          </figure>
+
+          <div class="eli5-bridge">
+            <SectionMascot
+              id="about-eli5-mascot"
+              bubble="saved"
+              bubbles={['saved', 'one-click']}
+              say="Point at screen, saved in code"
+              tone="ice"
+              size={44}
+            />
+            <span class="eli5-bridge__label">Glide</span>
+          </div>
+
+          <figure class="eli5-figure">
+            <div class="eli5-recipe" aria-hidden="true">
+              <span class="eli5-recipe__file">SignUp.tsx</span>
+              <code class="eli5-recipe__code"><span>&lt;button className="</span><span class="is-del">-  bg-zinc-200 text-zinc-900</span><span class="is-add">+  bg-emerald-400 text-zinc-950</span><span>"&gt;Sign up&lt;/button&gt;</span></code>
+            </div>
+            <figcaption><strong>The recipe.</strong> What the computer reads, and what Glide rewrites.</figcaption>
+          </figure>
+        </div>
+
+        <ol class="eli5-steps">
+          <li>
+            <strong>Point at anything.</strong>
+            <span>Click a button, a heading or a card on your running app.</span>
+          </li>
+          <li>
+            <strong>Change it like a drawing app.</strong>
+            <span>Drag, resize, recolor and retype, right on the page.</span>
+          </li>
+          <li>
+            <strong>It is saved in your code.</strong>
+            <span>The exact line in the exact file changes. Nothing else does.</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" />
+
+    <!-- The idea -->
+    <section class="band-night story-idea" id="idea" aria-labelledby="idea-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container">
+        <div class="story-narrow" data-reveal>
+          <h2 class="section-heading" id="idea-heading">Your source files are the design.</h2>
+          <p class="story-prose">
+            Design tools keep their own copy of your product, and someone has to translate that copy back
+            into code. Glide skips the copy. The code you already have is the design file.
+          </p>
+        </div>
+
+        <dl class="idea-list">
+          <div class="idea-list__row">
+            <dt>It stays on your machine.</dt>
+            <dd>
+              Glide runs inside your own dev server. No cloud account, no export step, no lock-in, and zero
+              Glide code in your production build.
+            </dd>
+          </div>
+          <div class="idea-list__row">
+            <dt>It writes like a careful person.</dt>
+            <dd>
+              Each edit changes only the token it targets. Your comments and formatting stay exactly where you
+              left them, and every write can be undone.
+            </dd>
+          </div>
+          <div class="idea-list__row">
+            <dt>It says no when it should.</dt>
+            <dd>
+              If the file changed underneath it, or a value comes from logic it cannot safely rewrite, Glide
+              refuses and leaves your disk untouched.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" mirror />
+
+    <!-- How it started -->
+    <section class="band-ice story-origin" id="origin" aria-labelledby="origin-heading">
+      <PixelSkyDecor variant="ice" mirror />
+      <div class="container story-origin__grid">
+        <div class="story-origin__intro" data-reveal>
+          <h2 class="section-heading" id="origin-heading">How it started.</h2>
+          <p class="story-prose">
+            I used to build mockups in Figma, and once vibe coding took off, generated UI always felt like a
+            few elements were missing or slightly off. Prompting to fix one tiny spacing or alignment detail
+            often broke another nearby, even though a simple drag in Figma would have solved it in seconds.
+            I built Glide so you can make that drag right on your live app and save the exact change straight
+            to source.
+          </p>
+          <p class="story-prose">
+            From an empty repository to v3.1 took five months and 860 commits. Each release closed a gap
+            between what you see and what is on disk.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <span class="timeline__progress" aria-hidden="true"></span>
+          {TIMELINE.map((t) => (
+            <li class="timeline__item">
+              <time class="timeline__when" datetime={t.date}>{t.when}</time>
+              <span class="timeline__name">{t.name}</span>
+              <p class="timeline__text">{t.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" mirror />
+
+    <!-- Who -->
+    <section class="band-night story-maker" id="maker" aria-labelledby="maker-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container story-maker__grid">
+        <figure class="story-maker__card">
+          <div class="story-maker__titlebar" aria-hidden="true">
+            <span class="story-maker__stripes"></span>
+            <span class="story-maker__wintitle">AUTHOR · CHENNAI</span>
+            <span class="story-maker__stripes"></span>
+          </div>
+          <div class="story-maker__frame">
+            <img
+              class="story-maker__photo"
+              src="/assets/srivarsan-portrait.webp"
+              srcset="/assets/srivarsan-portrait.webp 448w, /assets/srivarsan-portrait-2x.webp 896w"
+              sizes="(max-width: 767px) 280px, 320px"
+              width="448"
+              height="576"
+              alt="8-bit pixel character of Srivarsan Kannan in a charcoal blazer and white shirt"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              class="story-maker__hello"
+              src="/assets/pixel/bubbles/hello.svg"
+              width="74"
+              height="26"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="story-maker__caption">
+            <Mascot id="about-maker-mascot" size={24} />
+            <span>Srivarsan Kannan · Creator of Glide</span>
+          </figcaption>
+        </figure>
+        <div class="story-maker__copy" data-reveal>
+          <h2 class="section-heading" id="maker-heading">Who is building it.</h2>
+          <p class="story-prose">
+            Glide is designed and built by <strong>Srivarsan Kannan</strong>.
+          </p>
+          <p class="story-prose">
+            I’m an open-source developer and AI undergrad in Chennai, building developer tools and agentic
+            systems in TypeScript, Python, and Rust. I care about keeping tooling honest and close to real
+            code, and I hope Glide becomes a tool everyone naturally adapts toward when shaping UI for the web.
+          </p>
+          <p class="story-prose">
+            Glide is open source under Apache 2.0, and v3.1 ships to npm with Sigstore provenance. Issues,
+            ideas and pull requests are all welcome.
+          </p>
+          <ul class="story-maker__links">
+            {PROFILES.map((p) => (
+              <li>
+                <a class="btn btn--quiet" href={p.href} target="_blank" rel="noopener noreferrer">
+                  <PixelTile name={p.tile} size={18} />
+                  <span>{p.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section class="band-close" id="try" aria-labelledby="about-close-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="about-close-heading">Try it on your own app.</h2>
+          <p class="close-lede">Thirty seconds to install. Nothing ships to production.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn" href="/install">Install Glide</a>
+          <a class="btn btn--quiet" href="/docs">Read the docs</a>
+          <a
+            class="btn btn--quiet btn--starred"
+            href="https://github.com/SrivarsanK/Glide"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Star on GitHub
+            <PixelEmoji name="star" size={30} class="btn__sticker" />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</Layout>

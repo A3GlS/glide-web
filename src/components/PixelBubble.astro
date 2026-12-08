@@ -1,0 +1,44 @@
+---
+export type PixelBubbleName =
+  | 'atomic-rename'
+  | 'one-click'
+  | 'saved'
+  | 'refused'
+  | 'zero-reformats'
+  | 'live'
+  | 'snap'
+  | 'ship-it'
+  | 'mcp-ready'
+  | 'wow'
+  | 'yes'
+  | 'boom'
+  | 'hello'
+  | 'no'
+  | 'cool'
+  | 'lol'
+  | 'ok'
+  | 'hi'
+  | 'omg'
+  | 'oops'
+  | 'bye'
+  | 'thanks'
+  | 'thank-you';
+
+interface Props {
+  name: PixelBubbleName;
+  height?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, height = 34, class: className, label } = Astro.props;
+---
+
+<img
+  class:list={['px-bubble', className]}
+  src={`/assets/pixel/bubbles/${name}.svg`}
+  style={`height: ${height}px; width: auto;`}
+  alt={label ?? ''}
+  aria-hidden={label ? undefined : 'true'}
+  decoding="async"
+/>

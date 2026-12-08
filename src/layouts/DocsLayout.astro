@@ -1,0 +1,140 @@
+---
+import Layout from './Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Mascot from '../components/Mascot.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import { DOCS_NAV } from '../data/docs';
+import '../styles/docs.css';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lede: string;
+  /** Matches a DOCS_NAV group href, or '/docs' for the docs landing. */
+  page: string;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, heading, lede, page, jsonLd = [] } = Astro.props;
+const SITE = 'https://www.glidesrc.com';
+
+const current = DOCS_NAV.find((g) => g.href === page);
+const order = DOCS_NAV.map((g) => g.href);
+const idx = order.indexOf(page);
+const prev = idx > 0 ? DOCS_NAV[idx - 1] : undefined;
+// The docs landing (not in DOCS_NAV) points forward to the first group.
+const next = idx >= 0 ? DOCS_NAV[idx + 1] : DOCS_NAV[0];
+const itemHref = (href: string, id: string) => (href === page ? `#${id}` : `${href}#${id}`);
+
+const crumbs = [
+  { name: 'Glide', item: `${SITE}/` },
+  ...(page === '/install' ? [] : [{ name: 'Documentation', item: `${SITE}/docs` }]),
+  ...(current ? [{ name: current.group, item: `${SITE}${page}` }] : []),
+];
+const graph = [
+  ...jsonLd,
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
+  },
+];
+---
+
+<Layout title={title} description={description} ogType="article" jsonLd={graph}>
+  <SiteHeader active={page === '/install' ? 'install' : 'docs'} />
+
+  <main id="main" class="container docs-shell">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
+      <div class="docs-search-wrap">
+        <input
+          class="docs-search"
+          id="docs-filter"
+          type="search"
+          placeholder="Filter topics..."
+          aria-label="Filter documentation topics"
+          autocomplete="off"
+        />
+        <span class="docs-search-kbd" aria-hidden="true">/</span>
+      </div>
+      <p class="docs-no-results" id="docs-no-results">No matching topics.</p>
+
+      <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+        <a class="docs-nav__home" href="/docs" aria-current={page === '/docs' ? 'page' : undefined}>
+          Docs home
+        </a>
+        {DOCS_NAV.map((group) => (
+          <div class:list={['docs-nav__group', { 'is-current': group.href === page }]} data-nav-group>
+            <a
+              class="docs-nav__heading"
+              href={group.href}
+              aria-current={group.href === page ? 'page' : undefined}
+            >
+              {group.group}
+            </a>
+            <ul class="docs-nav__list">
+              {group.items.map((item, i) => (
+                <li>
+                  <a
+                    class="docs-nav__link"
+                    href={itemHref(group.href, item.id)}
+                    data-doc-link={item.id}
+                    aria-current={group.href === page && i === 0 ? 'true' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <article class="docs-article">
+      {current && current.items.length > 1 && (
+        <details class="docs-mobile-toc">
+          <summary>On this page</summary>
+          <div class="docs-mobile-toc__list">
+            {current.items.map((item) => <a href={`#${item.id}`}>{item.label}</a>)}
+          </div>
+        </details>
+      )}
+
+      <header class="docs-hero">
+        <PixelSkyDecor variant="night" />
+        <div class="docs-hero__meta">
+          <Mascot id="docs-mascot" size={28} />
+          <span>@srivarsank/glide v3.1.0 · Node ≥ 22.22 · Vite 6–8 &amp; Next.js · Apache 2.0</span>
+        </div>
+        <h1 class="docs-hero__title">{heading}</h1>
+        <p class="docs-hero__lede">{lede}</p>
+        <slot name="hero" />
+      </header>
+
+      <slot />
+
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Previous and next topics">
+          {prev ? (
+            <a class="docs-pager__link" href={prev.href} rel="prev">
+              <span class="docs-pager__dir">Previous</span>
+              <span class="docs-pager__title">{prev.group}</span>
+            </a>
+          ) : <span />}
+          {next && (
+            <a class="docs-pager__link docs-pager__link--next" href={next.href} rel="next">
+              <span class="docs-pager__dir">Next</span>
+              <span class="docs-pager__title">{next.group}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </article>
+  </main>
+
+  <SiteFooter />
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</Layout>

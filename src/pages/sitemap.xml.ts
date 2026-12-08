@@ -5,7 +5,15 @@ const LASTMOD = new Date().toISOString().split('T')[0];
 
 const URLS = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/about', changefreq: 'monthly', priority: '0.8' },
+  { path: '/install', changefreq: 'weekly', priority: '0.9' },
   { path: '/docs', changefreq: 'weekly', priority: '0.9' },
+  { path: '/faq', changefreq: 'monthly', priority: '0.8' },
+  ...['workspace', 'editing', 'agents', 'configuration', 'troubleshooting'].map((p) => ({
+    path: `/docs/${p}`,
+    changefreq: 'weekly',
+    priority: '0.8',
+  })),
   { path: '/contact', changefreq: 'monthly', priority: '0.7' },
 ];
 

@@ -1,0 +1,51 @@
+---
+import Mascot from './Mascot.astro';
+import type { PixelBubbleName } from './PixelBubble.astro';
+
+interface Props {
+  id: string;
+  bubble: PixelBubbleName;
+  say: string;
+  tone?: 'night' | 'ice';
+  size?: number;
+  bubbles?: PixelBubbleName[];
+  class?: string;
+}
+
+const {
+  id,
+  bubble,
+  say,
+  tone = 'night',
+  size = 38,
+  bubbles,
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['section-mascot-deck', className]}>
+  <button
+    class:list={[
+      'section-mascot-rig',
+      tone === 'ice' ? 'section-mascot-rig--ice' : 'section-mascot-rig--night',
+    ]}
+    style={`--mascot-size: ${size}px;`}
+    type="button"
+    data-section-mascot={id}
+    data-mascot-bubbles={bubbles ? bubbles.join(',') : undefined}
+    aria-label={say}
+    title={say}
+  >
+    <span class="section-mascot-rig__group" data-mascot-group>
+      <Mascot id={id} size={size} />
+      <img
+        class="px-bubble section-mascot-rig__bubble"
+        data-mascot-bubble
+        src={`/assets/pixel/bubbles/${bubble}.svg`}
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+      />
+    </span>
+  </button>
+</div>

@@ -1,0 +1,37 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { TROUBLESHOOTING_ROWS } from '../../data/docs';
+---
+
+<DocsLayout
+  title="Troubleshooting Docs | Glide Error Codes & Fixes"
+  description="Every Glide error code, including STALE_DIGEST and UNSUPPORTED_OPERATION, with its cause and fix."
+  heading="Troubleshooting"
+  lede="Every error code Glide returns, what caused it, and the fix."
+  page="/docs/troubleshooting"
+>
+      <!-- 13. Troubleshooting -->
+      <section class="docs-section" id="troubleshooting" aria-labelledby="h-troubleshooting">
+        <h2 class="docs-section__title" id="h-troubleshooting">Error codes & troubleshooting</h2>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Code / Symptom</th>
+                <th scope="col">Cause</th>
+                <th scope="col">Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TROUBLESHOOTING_ROWS.map((row) => (
+                <tr>
+                  <td data-label="Code / Symptom"><code>{row.code}</code></td>
+                  <td data-label="Cause">{row.cause}</td>
+                  <td data-label="Fix">{row.fix}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+</DocsLayout>

@@ -1,0 +1,63 @@
+---
+export type PixelTileName =
+  | 'github'
+  | 'linkedin'
+  | 'x'
+  | 'youtube'
+  | 'globe'
+  | 'mail'
+  | 'npm'
+  | 'discord'
+  | 'star'
+  | 'glide'
+  | 'react'
+  | 'nextjs'
+  | 'vue'
+  | 'svelte'
+  | 'astro'
+  | 'html'
+  | 'tailwind'
+  | 'vite'
+  | 'mcp'
+  | 'target'
+  | 'splice'
+  | 'braces'
+  | 'shield'
+  | 'spark';
+
+interface Props {
+  name: PixelTileName;
+  size?: number;
+  mode?: 'hover-color' | 'mono' | 'color';
+  class?: string;
+}
+
+const { name, size = 20, mode = 'hover-color', class: className } = Astro.props;
+---
+
+<span
+  class:list={['px-tile', mode === 'hover-color' ? 'px-tile--swap' : `px-tile--${mode}`, className]}
+  style={`width:${size}px;height:${size}px;`}
+  aria-hidden="true"
+>
+  {mode !== 'color' && (
+    <img
+      class="px-tile__img px-tile__img--mono"
+      src={`/assets/pixel/mono/${name}.svg`}
+      width={size}
+      height={size}
+      alt=""
+      decoding="async"
+    />
+  )}
+  {mode !== 'mono' && (
+    <img
+      class="px-tile__img px-tile__img--color"
+      src={`/assets/pixel/color/${name}.svg`}
+      width={size}
+      height={size}
+      alt=""
+      decoding="async"
+    />
+  )}
+</span>

@@ -1,0 +1,70 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import PixelTile, { type PixelTileName } from '../../components/PixelTile.astro';
+import { DOCS_NAV } from '../../data/docs';
+
+// Old single-page anchors (/docs#mcp-server) now live on group pages; forward them.
+const legacy = Object.fromEntries(
+  DOCS_NAV.flatMap((g) => g.items.map((i) => [i.id, `${g.href}#${i.id}`]))
+);
+legacy['configuration'] = '/docs/configuration#configuration';
+
+const QUICK = [
+  { cmd: 'npm install -D @srivarsank/glide', tag: 'Install' },
+  { cmd: 'npx -y @srivarsank/glide install-skills --agent all', tag: 'Agent skills' },
+  { cmd: 'npx -y @srivarsank/glide mcp install --agent all', tag: 'MCP setup' },
+];
+---
+
+<DocsLayout
+  title="Glide Docs | Vite & Next.js Setup, Frozen Artboards, AST Loop & 18 MCP Tools"
+  description="Documentation for @srivarsank/glide v3.1.0: install, visual workspace, editing and safety, AI agents and 18 MCP tools, configuration and troubleshooting."
+  heading="Documentation"
+  lede="Pick a topic, or press / to filter every page. Commands and code blocks copy on click."
+  page="/docs"
+  jsonLd={[
+    {
+      '@type': 'TechArticle',
+      '@id': 'https://www.glidesrc.com/docs#article',
+      headline: 'Glide Docs: Vite & Next.js Setup, Frozen Artboards, AST Write Loop & 18 MCP Tools',
+      url: 'https://www.glidesrc.com/docs',
+      inLanguage: 'en-US',
+      dependencies: 'Node.js >= 22.22.0, Vite 6–8 or Next.js dev server',
+      author: { '@type': 'Person', name: 'Srivarsan Kannan', url: 'https://srivarsank.github.io/' },
+      about: { '@id': 'https://www.glidesrc.com/#software' },
+    },
+  ]}
+>
+  <script is:inline define:vars={{ legacy }}>
+    const target = legacy[location.hash.slice(1)];
+    if (target) location.replace(target);
+  </script>
+
+  <div class="docs-hero__cmds" slot="hero">
+    {QUICK.map((q) => (
+      <button class="cmd-copy-row" type="button" data-copy={q.cmd} data-copy-label={q.cmd}>
+        <span class="cmd-copy-row__code">{q.cmd}</span>
+        <span class="cmd-copy-row__tag" data-copy-state>{q.tag}</span>
+      </button>
+    ))}
+  </div>
+
+  <section class="docs-section" aria-label="Documentation topics">
+    <ul class="docs-topics">
+      {DOCS_NAV.map((g) => (
+        <li class="docs-topic">
+          <a class="docs-topic__head" href={g.href}>
+            <PixelTile name={g.tile as PixelTileName} size={22} />
+            <span class="docs-topic__title">{g.group}</span>
+          </a>
+          <p class="docs-topic__blurb">{g.blurb}</p>
+          <ul class="docs-topic__links">
+            {g.items.map((i) => (
+              <li><a href={`${g.href}#${i.id}`}>{i.label}</a></li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
+  </section>
+</DocsLayout>

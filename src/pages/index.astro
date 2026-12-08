@@ -3,21 +3,34 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
+import PixelEmoji from '../components/PixelEmoji.astro';
+import PixelTile, { type PixelTileName } from '../components/PixelTile.astro';
 import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CloudHorizon from '../components/CloudHorizon.astro';
 import CopyIcon from '../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../components/SectionTrail.astro';
+import SectionMascot from '../components/SectionMascot.astro';
 import {
-  FRAMEWORK_SETUPS,
   WORKSPACE_CAPTURES,
   WATCH_CODE_CHAPTERS,
+  WATCH_PROOFS,
   SAFETY_SCENARIOS,
-  GLIDE_INSTALL_PROMPT,
-  GLIDE_SKILLS_PROMPT,
-  AGENT_COMMANDS,
   MCP_EXAMPLE_CODE,
   FAQ_ITEMS,
 } from '../data/frameworks';
 
 const SITE = 'https://www.glidesrc.com';
+
+const HOME_SECTIONS: SectionStop[] = [
+  { id: 'hero', num: '01', label: 'Hero', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
+  { id: 'safe-edits', num: '02', label: 'Edits', icon: 'splice', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'workspace', num: '03', label: 'Studio', icon: 'target', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'architecture', num: '04', label: 'Guard', icon: 'shield', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  { id: 'agents', num: '05', label: 'MCP', icon: 'mcp', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'next', num: '06', label: 'Next', icon: 'spark', hi: '#fb7185', mid: '#e11d48', lo: '#9f1239' },
+  { id: 'faq', num: '07', label: 'FAQ', icon: 'braces', hi: '#2dd4bf', mid: '#0d9488', lo: '#115e59' },
+  { id: 'ship', num: '08', label: 'Ship', icon: 'npm', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+];
 
 const HOME_GRAPH = [
   {
@@ -101,6 +114,12 @@ const HOME_GRAPH = [
   },
 ];
 
+const NEXT_STEPS: { href: string; tile: PixelTileName; title: string; body: string; cta: string }[] = [
+  { href: '/about', tile: 'spark', title: 'The story', body: 'What Glide is, explained like you are five, and why it exists.', cta: 'Read the story' },
+  { href: '/install', tile: 'glide', title: 'Install', body: 'Every command: npm, Vite, Astro, Next.js, agent skills and MCP.', cta: 'Get set up' },
+  { href: '/docs', tile: 'braces', title: 'Docs', body: 'Workspace, editing and safety, MCP tools, config and error codes.', cta: 'Browse the docs' },
+];
+
 const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <h1 className="
     mt-6 text-6xl font-semibold
@@ -120,7 +139,8 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
   <SiteHeader active="home" />
 
   <main id="main">
-    <div class="hero-sky-band">
+    <SectionTrail items={HOME_SECTIONS} />
+    <div class="hero-sky-band" id="hero">
     <PixelSkyDecor variant="hero" />
     <section class="hero container" aria-labelledby="hero-heading">
       <div class="hero-eyebrow-row">
@@ -180,15 +200,11 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           </div>
           <div class="hero-secondary">
             <button class="text-link text-link--icon" type="button" data-open-demo>
-              <svg class="text-link__icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-              </svg>
+              <PixelTile name="youtube" size={20} class="text-link__icon" />
               <span class="text-link__label">Watch 2:22 walkthrough</span>
             </button>
             <a class="text-link text-link--icon" href="/contact#contribute">
-              <svg class="text-link__icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
+              <PixelTile name="github" size={20} class="text-link__icon" />
               <span class="text-link__label">Contribute</span>
             </a>
           </div>
@@ -308,9 +324,6 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 />
               </picture>
             </div>
-            <div class="stage-toolbar">
-              <span class="diff-pane__note">Glide v3.1 · Hero.tsx workspace capture</span>
-            </div>
           </div>
         </div>
 
@@ -366,17 +379,15 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               title="Click to copy code"
             ><code><span class="diff-line">&lt;section className="mx-auto max-w-3xl"&gt;</span><span class="diff-line">  &lt;h1 className="</span><span class="diff-line">    mt-6 text-6xl font-semibold</span><span class="diff-line diff-line--del">-   text-zinc-600</span><span class="diff-line diff-line--add" id="hero-diff-token">+   text-emerald-400</span><span class="diff-line">  "&gt;</span><span class="diff-line">    Notes your whole team can find.</span><span class="diff-line">  &lt;/h1&gt;</span><span class="diff-line">&lt;/section&gt;</span></code></pre>
 
-            <div class="diff-speech-callout" id="hero-atomic-bubble" aria-label="Applied via atomic rename">
+            <div class="diff-speech-callout diff-speech-callout--pixel" id="hero-atomic-bubble">
               <img
-                class="diff-speech-callout__bg"
-                src="/assets/speech-bubble.svg"
-                width="136"
-                height="46"
-                alt=""
-                aria-hidden="true"
+                class="px-bubble"
+                src="/assets/pixel/bubbles/atomic-rename.svg"
+                width="162"
+                height="32"
+                alt="ATOMIC RENAME"
                 decoding="async"
               />
-              <span class="diff-speech-callout__text">ATOMIC RENAME</span>
             </div>
           </div>
 
@@ -397,33 +408,54 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       </div>
     </section>
 
-    <div class="cloud-horizon" aria-hidden="true">
-      <svg viewBox="0 0 1440 48" preserveAspectRatio="none" shape-rendering="crispEdges">
-        <path fill="#454854" d="M0,16 h64 v-6 h54 v-6 h66 v6 h48 v10 h72 v-6 h62 v-8 h82 v8 h54 v8 h84 v-6 h68 v-8 h84 v8 h60 v8 h88 v-6 h74 v-8 h78 v8 h62 v8 h78 v-8 h72 v-8 h80 v8 h62 v8 h68 v24 H0 Z" />
-        <path fill="#9FA3B0" d="M0,26 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
-        <path fill="#F5F6F8" d="M0,36 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
-      </svg>
-    </div>
+    <CloudHorizon to="ice" sky="#24262e" />
     </div>
 
     <section class="band-ice" id="safe-edits" aria-labelledby="safe-edits-heading">
       <PixelSkyDecor variant="ice" />
       <div class="container">
-        <div class="section-head-split" data-reveal>
-          <h2 class="section-heading" id="safe-edits-heading">End the DevTools-to-editor loop.</h2>
-          <p class="section-intro">
-            Inspect, guess a Tailwind class, tab back to VS Code, wait for HMR, repeat twenty times. Watch Glide click a live element and rewrite real TSX in one shot.
-          </p>
+        <div class="watch-header" data-reveal>
+          <div class="watch-header__left">
+            <SectionMascot
+              id="edits-mascot"
+              bubble="one-click"
+              bubbles={['one-click', 'snap', 'saved', 'refused']}
+              say="One click edits real JSX"
+              tone="ice"
+            />
+            <h2 class="section-heading" id="safe-edits-heading">End the DevTools-to-editor loop.</h2>
+          </div>
+          <div class="watch-header__right">
+            <p class="section-intro">
+              Inspect, guess a Tailwind class, tab back to VS Code, wait for HMR, repeat twenty times. Watch Glide click a live element and rewrite real TSX in one shot.
+            </p>
+            <div class="watch-payoff-row" aria-label="Core deliverables">
+              <span class="watch-payoff-chip"><strong>1 click</strong> → 1 AST diff</span>
+              <span class="watch-payoff-chip"><strong>0</strong> reformat drift</span>
+              <span class="watch-payoff-chip"><strong>0 bytes</strong> on unsafe edits</span>
+            </div>
+          </div>
         </div>
 
-        <div class="watch-workbench">
-          <div class="stage-shell" data-video-stage data-reveal>
-            <div class="video-viewport video-viewport--square">
+        <div class="watch-workbench" data-watch-workbench>
+          <div class="watch-stage" data-video-stage data-reveal>
+            <div class="watch-stage__hud" data-watch-hud data-tone="write">
+              <div class="watch-stage__status">
+                <span class="watch-stage__dot" aria-hidden="true"></span>
+                <span class="watch-stage__step" data-watch-step>01 · COLOR TOKEN</span>
+              </div>
+              <div class="watch-stage__meta">
+                <span class="watch-stage__file" data-watch-file>App.tsx:24</span>
+                <span class="watch-stage__clock" data-watch-clock>0:00 / 0:24</span>
+              </div>
+            </div>
+
+            <div class="video-viewport video-viewport--square watch-stage__viewport" data-watch-viewport>
               <video
                 id="watch-code-video"
                 src="/media/watch-the-code.mp4"
                 poster="/media/watch-the-code-poster.jpg"
-                aria-label="Watch the code change live in App.tsx and Button.tsx as Glide edits styles, scopes, and refuses unsafe bindings"
+                aria-label="Watch the code change live in App.tsx and Button.tsx as Glide edits color tokens, responsive classes, component scopes, layout, and refuses unsafe bindings"
                 width="800"
                 height="800"
                 autoplay
@@ -433,26 +465,69 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 preload="metadata"
               ></video>
             </div>
-            <div class="stage-toolbar">
-              <span class="diff-pane__file">App.tsx / Button.tsx</span>
-              <div class="stage-controls">
-                <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
-                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                  </svg>
-                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M7 4.5a1 1 0 0 1 1.52-.85l11 7.5a1 1 0 0 1 0 1.7l-11 7.5A1 1 0 0 1 7 19.5v-15z" />
-                  </svg>
-                </button>
+
+            <div class="watch-stage__footer">
+              <div class="watch-scrubber" role="group" aria-label="Video chapter timeline">
+                {WATCH_CODE_CHAPTERS.map((chapter, idx) => (
+                  <button
+                    class="watch-scrubber__seg"
+                    type="button"
+                    style={`flex-grow: ${(chapter.end - chapter.start).toFixed(1)};`}
+                    data-scrub-idx={idx}
+                    data-tone={chapter.tone}
+                    aria-label={`Jump to ${chapter.timeLabel} ${chapter.title}`}
+                    title={`${chapter.timeLabel} · ${chapter.title}`}
+                    aria-current={idx === 0 ? 'true' : 'false'}
+                  >
+                    <span class="watch-scrubber__track" aria-hidden="true">
+                      <span class="watch-scrubber__fill" data-scrub-fill></span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="watch-stage__bar">
+                <span class="watch-stage__delivering" data-watch-delivering>
+                  <span class="watch-stage__delivering-tag" data-watch-badge>1 TOKEN SWAPPED</span>
+                  <span class="watch-stage__delivering-text" data-watch-headline>Click a swatch, rewrite one Tailwind class</span>
+                </span>
+                <div class="stage-controls">
+                  <button class="watch-ctrl-btn" type="button" data-watch-next aria-label="Next chapter" title="Jump to next chapter">
+                    Next beat →
+                  </button>
+                  <button class="stage-btn stage-btn--icon watch-play-btn" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
+                    <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                    <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7 4.5a1 1 0 0 1 1.52-.85l11 7.5a1 1 0 0 1 0 1.7l-11 7.5A1 1 0 0 1 7 19.5v-15z" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="watch-right">
+            <div class="watch-rail-head">
+              <span class="watch-rail-head__label">WHAT EVERY SECOND DELIVERS</span>
+              <span class="watch-rail-head__hint">Click any beat to scrub</span>
+            </div>
+
             <div class="chapter-list" role="group" aria-label="Watch the code chapters">
               {WATCH_CODE_CHAPTERS.map((chapter, idx) => (
-                <div class="chapter-row" data-chapter-row aria-current={idx === 0 ? 'true' : 'false'}>
+                <div
+                  class="chapter-row"
+                  data-chapter-row
+                  data-chapter-tone={chapter.tone}
+                  data-chapter-proof={chapter.proofId}
+                  data-chapter-step={`${chapter.step} · ${chapter.title.toUpperCase()}`}
+                  data-chapter-file={chapter.file}
+                  data-chapter-badge={chapter.deliveryBadge}
+                  data-chapter-headline={chapter.headline}
+                  aria-current={idx === 0 ? 'true' : 'false'}
+                >
                   <button
                     class="chapter-btn"
                     type="button"
@@ -460,47 +535,72 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                     data-chapter-end={chapter.end}
                     aria-current={idx === 0 ? 'true' : 'false'}
                   >
-                    <span class="chapter-btn__time">{chapter.timeLabel}</span>
-                    <span class="chapter-btn__title">{chapter.title}</span>
+                    <span class="chapter-btn__left">
+                      <span class="chapter-btn__time">{chapter.timeLabel}</span>
+                      <span class="chapter-btn__title">{chapter.title}</span>
+                    </span>
+                    <span class="chapter-btn__right">
+                      <span class="chapter-btn__file">{chapter.file}</span>
+                      <span class="chapter-btn__badge">{chapter.deliveryBadge}</span>
+                    </span>
                   </button>
+
                   <p class="chapter-row__detail">{chapter.detail}</p>
+
+                  <div class="chapter-diff" aria-label={`Source diff delivered in ${chapter.title}`}>
+                    <div class="chapter-diff__head">
+                      <span class="chapter-diff__file">{chapter.file}</span>
+                      <span class="chapter-diff__meta">{chapter.diffMeta}</span>
+                    </div>
+                    <pre class="chapter-diff__code"><code>{chapter.diff.map((line) => (
+                      <span class={`chapter-diff__line chapter-diff__line--${line.kind}`}>{line.text}</span>
+                    ))}</code></pre>
+                  </div>
+
+                  <p class="chapter-row__delivered">
+                    <span class="chapter-row__delivered-mark" aria-hidden="true">↳</span>
+                    <span>{chapter.deliveredNote}</span>
+                  </p>
+
                   <span class="chapter-btn__bar" aria-hidden="true"></span>
                 </div>
               ))}
             </div>
-
-            <dl class="guarantees">
-              <div class="guarantee-item">
-                <dt>Exact targeting</dt>
-                <dd>File, line, column, JSX hash.</dd>
-              </div>
-              <div class="guarantee-item">
-                <dt>Stale-file guard</dt>
-                <dd>SHA-256 blocks stale edits.</dd>
-              </div>
-              <div class="guarantee-item">
-                <dt>Class expressions</dt>
-                <dd>cn, clsx, cva, template strings.</dd>
-              </div>
-              <div class="guarantee-item">
-                <dt>Local loopback</dt>
-                <dd>127.0.0.1 + session token.</dd>
-              </div>
-            </dl>
           </div>
         </div>
+
+        <dl class="watch-proof-strip" aria-label="Source-write guarantees">
+          {WATCH_PROOFS.map((item, idx) => (
+            <div class="watch-proof-cell" data-proof-cell={item.id} data-active={idx === 0 ? 'true' : 'false'}>
+              <div class="watch-proof-cell__top">
+                <span class="watch-proof-cell__icon watch-proof-cell__icon--tile" aria-hidden="true">
+                  <PixelTile
+                    name={
+                      item.id === 'targeting'
+                        ? 'target'
+                        : item.id === 'splice'
+                          ? 'splice'
+                          : item.id === 'expressions'
+                            ? 'braces'
+                            : 'shield'
+                    }
+                    size={28}
+                  />
+                </span>
+                <span class="watch-proof-cell__metric">{item.metric}</span>
+              </div>
+              <dt>{item.label}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
 
-    <div class="cloud-horizon cloud-horizon--flip" aria-hidden="true">
-      <svg viewBox="0 0 1440 48" preserveAspectRatio="none" shape-rendering="crispEdges">
-        <path fill="#454854" d="M0,16 h64 v-6 h54 v-6 h66 v6 h48 v10 h72 v-6 h62 v-8 h82 v8 h54 v8 h84 v-6 h68 v-8 h84 v8 h60 v8 h88 v-6 h74 v-8 h78 v8 h62 v8 h78 v-8 h72 v-8 h80 v8 h62 v8 h68 v24 H0 Z" />
-        <path fill="#9FA3B0" d="M0,26 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
-        <path fill="#E5E7EC" d="M0,36 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
-      </svg>
-    </div>
+    <CloudHorizon to="night" mirror />
 
-    <section class="band-hairline" id="workspace" aria-labelledby="workspace-heading">
+    <section class="band-night" id="workspace" aria-labelledby="workspace-heading">
+      <PixelSkyDecor variant="night" />
       <div class="container" data-story-walkthrough>
         <div class="story-header" data-reveal>
           <div class="story-header__copy">
@@ -509,12 +609,21 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               Your app stays running on localhost. Freeze the artboard so motion holds still, line up four breakpoints at once, drop project assets, and inspect the exact diff before you commit.
             </p>
           </div>
-          <div class="story-progress" aria-live="polite">
-            <span class="story-progress__label" data-story-counter>STEP 01 / 04</span>
-            <div class="story-progress__bars" aria-hidden="true">
-              {WORKSPACE_CAPTURES.map((shot, index) => (
-                <span class:list={['story-progress__seg', { 'is-active': index === 0 }]} data-story-seg={index}></span>
-              ))}
+          <div class="story-progress-stack">
+            <SectionMascot
+              id="workspace-mascot"
+              bubble="live"
+              bubbles={['live', 'snap', 'cool', 'saved']}
+              say="Live localhost artboards and diffs"
+              tone="night"
+            />
+            <div class="story-progress" aria-live="polite">
+              <span class="story-progress__label" data-story-counter>STEP 01 / 04</span>
+              <div class="story-progress__bars" aria-hidden="true">
+                {WORKSPACE_CAPTURES.map((shot, index) => (
+                  <span class:list={['story-progress__seg', { 'is-active': index === 0 }]} data-story-seg={index}></span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -576,16 +685,12 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                       src={shot.png}
                       width={shot.width}
                       height={shot.height}
-                      loading={index === 0 ? 'eager' : 'lazy'}
+                      loading="lazy"
                       decoding="async"
                       alt={shot.alt}
                       style="object-fit: contain; background: #0b0e14;"
                     />
                   </picture>
-                </div>
-                <div class="stage-toolbar">
-                  <span class="diff-pane__note">{shot.caption}</span>
-                  <a class="text-link" href="/docs#canvas-artboards" style="min-height: 32px;">Read workspace docs</a>
                 </div>
               </div>
             ))}
@@ -594,7 +699,11 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       </div>
     </section>
 
-    <section class="band-open container" id="architecture" aria-labelledby="arch-heading">
+    <CloudHorizon to="ice" />
+
+    <section class="band-ice" id="architecture" aria-labelledby="arch-heading">
+      <PixelSkyDecor variant="ice" mirror />
+      <div class="container">
       <div class="arch-head" data-reveal>
         <div>
           <h2 class="section-heading" id="arch-heading">Refuses what it can't edit cleanly.</h2>
@@ -602,6 +711,13 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             Visual editors lose trust the second they reformat a file or overwrite dynamic logic. Test a real transaction below — watch Glide pass every check or halt with zero bytes written.
           </p>
         </div>
+        <SectionMascot
+          id="guard-mascot"
+          bubble="refused"
+          bubbles={['refused', 'zero-reformats']}
+          say="Refuses unsafe dynamic bindings"
+          tone="ice"
+        />
       </div>
 
       <div class="safety-console" data-safety-sim>
@@ -674,22 +790,19 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           </div>
         </div>
 
-        <div class="safety-foot">
-          <span>Loopback 127.0.0.1 + session token</span>
-          <span>SHA-256 preflight + JSX hash</span>
-          <span>Recast / Vue / Svelte / Astro AST</span>
-          <span>All-or-nothing temp rename</span>
-        </div>
-
         <script
           type="application/json"
           data-safety-data
           set:html={JSON.stringify(SAFETY_SCENARIOS)}
         />
       </div>
+      </div>
     </section>
 
-    <section class="band-hairline" id="agents" aria-labelledby="agents-heading">
+    <CloudHorizon to="night" />
+
+    <section class="band-night" id="agents" aria-labelledby="agents-heading">
+      <PixelSkyDecor variant="night" mirror />
       <div class="container split-agents">
         <div data-reveal>
           <h2 class="section-heading" id="agents-heading">Stop describing pixels to your AI.</h2>
@@ -697,83 +810,24 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             Quit pasting screenshots and typing "tighten the third card." Click the element on canvas and let Claude Code, Cursor, Codex, or Antigravity inspect the exact file, line, and styles over 18 MCP tools.
           </p>
 
-          <div class="agent-commands" aria-label="Glide agent CLI commands">
-            {AGENT_COMMANDS.map((item) => (
-              <button
-                class="cmd-copy-row"
-                type="button"
-                data-copy={item.command}
-                data-copy-label={item.command}
-                aria-label={`Copy ${item.label}: ${item.command}`}
-              >
-                <span class="cmd-copy-row__code">{item.command}</span>
-                <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
-              </button>
-            ))}
-          </div>
-
           <div class="prompt-quick-row">
-            <button
-              class="btn btn--quiet"
-              type="button"
-              data-copy={GLIDE_INSTALL_PROMPT}
-              data-copy-label="Glide Install prompt"
-            >
-              Copy install prompt
-            </button>
-            <button
-              class="btn btn--quiet"
-              type="button"
-              data-copy={GLIDE_SKILLS_PROMPT}
-              data-copy-label="Glide Skills + MCP prompt"
-            >
-              Copy skills prompt
-            </button>
+            <a class="btn btn--quiet" href="/install#agent-setup">Set up skills &amp; MCP</a>
+            <a class="btn btn--quiet" href="/docs/agents#mcp-server">See all 18 tools</a>
           </div>
+          <SectionMascot
+            id="agents-mascot"
+            bubble="mcp-ready"
+            bubbles={['mcp-ready', 'cool']}
+            say="18 MCP tools ready for agents"
+            tone="night"
+            class="agents-mascot-deck"
+          />
         </div>
 
-        <div class="agent-workbench" data-switch="agent-panels" data-reveal>
-          <div class="tablist" role="tablist" aria-label="Agent integration views">
-            <button
-              class="tab-btn"
-              type="button"
-              role="tab"
-              id="tab-agent-mcp"
-              aria-selected="true"
-              aria-controls="panel-agent-mcp"
-              tabindex="0"
-            >
-              MCP
-            </button>
-            <button
-              class="tab-btn"
-              type="button"
-              role="tab"
-              id="tab-agent-skills"
-              aria-selected="false"
-              aria-controls="panel-agent-skills"
-              tabindex="-1"
-            >
-              Skills prompt
-            </button>
-            <button
-              class="tab-btn"
-              type="button"
-              role="tab"
-              id="tab-agent-install"
-              aria-selected="false"
-              aria-controls="panel-agent-install"
-              tabindex="-1"
-            >
-              Install prompt
-            </button>
-          </div>
-
+        <div class="agent-workbench" data-reveal>
           <aside
             class="diff-pane"
-            role="tabpanel"
-            id="panel-agent-mcp"
-            aria-labelledby="tab-agent-mcp"
+            aria-label="Glide MCP tool call example"
           >
             <div class="diff-pane__head">
               <span class="diff-pane__file">glide mcp</span>
@@ -795,261 +849,64 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               data-copy-label="Glide MCP tool example"
               title="Click to copy code"
             ><code><span class="diff-line">get_selection()</span><span class="diff-line">  node: "src/Hero.tsx:32:9"</span><span class="diff-line">  tag:  "h1"</span><span class="diff-line"></span><span class="diff-line">update_styles(&#123; color: "#38bdf8" &#125;)</span><span class="diff-line diff-line--del">- text-slate-900</span><span class="diff-line diff-line--add">+ text-sky-400</span><span class="diff-line"></span><span class="diff-line">capture_screenshot(&#123; source: "src/Hero.tsx:32:9" &#125;)</span><span class="diff-line diff-line--comment">  -&gt; resting-state PNG verified</span></code></pre>
-
-            <div class="diff-meta">
-              <span>18 MCP tools</span>
-              <span>Canvas undo</span>
-            </div>
           </aside>
-
-          <div
-            class="code-panel"
-            role="tabpanel"
-            id="panel-agent-skills"
-            aria-labelledby="tab-agent-skills"
-            hidden
-          >
-            <div class="code-panel__bar">
-              <span class="code-panel__file">prompt: install-glide-skills-mcp.md</span>
-              <button
-                class="code-panel__copy"
-                type="button"
-                data-copy={GLIDE_SKILLS_PROMPT}
-                data-copy-label="Glide Skills + MCP prompt"
-                aria-label="Copy Glide Skills + MCP prompt"
-                title="Copy prompt"
-              >
-                <CopyIcon />
-              </button>
-            </div>
-            <pre
-              class="prompt-code"
-              data-copy-code={GLIDE_SKILLS_PROMPT}
-              data-copy-label="Glide Skills + MCP prompt"
-              title="Click to copy prompt"
-            ><code>{GLIDE_SKILLS_PROMPT}</code></pre>
-            <div class="code-panel__foot">
-              <span>Installs 3 skills + MCP configs + verifier</span>
-              <span>Click block to copy</span>
-            </div>
-          </div>
-
-          <div
-            class="code-panel"
-            role="tabpanel"
-            id="panel-agent-install"
-            aria-labelledby="tab-agent-install"
-            hidden
-          >
-            <div class="code-panel__bar">
-              <span class="code-panel__file">prompt: install-glide.md</span>
-              <button
-                class="code-panel__copy"
-                type="button"
-                data-copy={GLIDE_INSTALL_PROMPT}
-                data-copy-label="Glide Install prompt"
-                aria-label="Copy Glide Install prompt"
-                title="Copy prompt"
-              >
-                <CopyIcon />
-              </button>
-            </div>
-            <pre
-              class="prompt-code"
-              data-copy-code={GLIDE_INSTALL_PROMPT}
-              data-copy-label="Glide Install prompt"
-              title="Click to copy prompt"
-            ><code>{GLIDE_INSTALL_PROMPT}</code></pre>
-            <div class="code-panel__foot">
-              <span>Preflight, plugin setup, and HMR verification</span>
-              <span>Click block to copy</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="band-well" id="install" aria-labelledby="install-heading">
-      <div class="container" data-switch="frameworks">
+    <CloudHorizon to="ice" mirror />
+
+    <section class="band-ice" id="next" aria-labelledby="next-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
         <div class="install-head" data-reveal>
           <div>
-            <h2 class="section-heading" id="install-heading">Live on your app in 30 seconds.</h2>
+            <h2 class="section-heading" id="next-heading">Pick your next step.</h2>
             <p class="section-intro">
-              One devDependency. One Vite or Astro plugin line — or one CLI command for Next.js. Zero runtime code ever ships to production.
+              Hear how Glide came to be, put it on your app in thirty seconds, or go deep on how every edit stays safe.
             </p>
           </div>
-          <div class="tablist" role="tablist" aria-label="Framework configuration">
-            {FRAMEWORK_SETUPS.map((fw, index) => (
-              <button
-                class="tab-btn"
-                type="button"
-                role="tab"
-                id={`tab-fw-${fw.id}`}
-                aria-selected={index === 0 ? 'true' : 'false'}
-                aria-controls={`panel-fw-${fw.id}`}
-                tabindex={index === 0 ? '0' : '-1'}
-              >
-                {fw.label}
-              </button>
-            ))}
-            <button
-              class="tab-btn"
-              type="button"
-              role="tab"
-              id="tab-fw-ai-prompt"
-              aria-selected="false"
-              aria-controls="panel-fw-ai-prompt"
-              tabindex="-1"
-            >
-              AI Prompt
-            </button>
-          </div>
+          <SectionMascot
+            id="next-mascot"
+            bubble="cool"
+            bubbles={['cool', 'yes', 'wow']}
+            say="Pick story, install, or docs"
+            tone="ice"
+          />
         </div>
 
-        <div class="install-grid">
-          <div>
-            {FRAMEWORK_SETUPS.map((fw, index) => (
-              <div
-                class="code-panel"
-                role="tabpanel"
-                id={`panel-fw-${fw.id}`}
-                aria-labelledby={`tab-fw-${fw.id}`}
-                hidden={index !== 0}
-              >
-                <div class="code-panel__bar">
-                  <span class="code-panel__file">{fw.filename}</span>
-                  <button
-                    class="code-panel__copy"
-                    type="button"
-                    data-copy={fw.code}
-                    data-copy-label={`${fw.label} ${fw.filename}`}
-                    aria-label={`Copy ${fw.label} ${fw.filename}`}
-                    title="Copy code"
-                  >
-                    <CopyIcon />
-                  </button>
-                </div>
-                <pre
-                  data-copy-code={fw.code}
-                  data-copy-label={`${fw.label} ${fw.filename}`}
-                  title="Click to copy snippet"
-                ><code>{fw.code}</code></pre>
-                <div class="code-panel__foot">
-                  <button
-                    class="cmd-inline"
-                    type="button"
-                    data-copy={fw.runCmd || 'npm run dev'}
-                    data-copy-label={fw.runCmd || 'npm run dev'}
-                  >
-                    <span>{fw.runLabel || 'Run'}</span>
-                    <code>{fw.runCmd || 'npm run dev'}</code>
-                  </button>
-                  <button
-                    class="cmd-inline"
-                    type="button"
-                    data-copy={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
-                    data-copy-label={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
-                  >
-                    <span>{fw.openLabel || 'Open'}</span>
-                    <code>{fw.openDisplay || '127.0.0.1:5173/__glide/'}</code>
-                  </button>
-                </div>
-              </div>
-            ))}
-
-            <div
-              class="code-panel"
-              role="tabpanel"
-              id="panel-fw-ai-prompt"
-              aria-labelledby="tab-fw-ai-prompt"
-              hidden
-            >
-              <div class="code-panel__bar">
-                <span class="code-panel__file">prompt: install-glide.md</span>
-                <button
-                  class="code-panel__copy"
-                  type="button"
-                  data-copy={GLIDE_INSTALL_PROMPT}
-                  data-copy-label="Glide Install prompt"
-                  aria-label="Copy Glide Install prompt"
-                  title="Copy prompt"
-                >
-                  <CopyIcon />
-                </button>
-              </div>
-              <pre
-                class="prompt-code"
-                data-copy-code={GLIDE_INSTALL_PROMPT}
-                data-copy-label="Glide Install prompt"
-                title="Click to copy prompt"
-              ><code>{GLIDE_INSTALL_PROMPT}</code></pre>
-              <div class="code-panel__foot">
-                <span>Paste into Claude Code, Cursor, Antigravity, or Codex</span>
-                <span>Click block to copy</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="install-aside">
-            <table class="support-table">
-              <thead>
-                <tr>
-                  <th scope="col">File type</th>
-                  <th scope="col">Styles, text, attrs</th>
-                  <th scope="col">Structure</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="File type">JSX / TSX</td>
-                  <td data-label="Styles, text, attrs">Yes</td>
-                  <td data-label="Structure">Full (+ group, paste)</td>
-                </tr>
-                <tr>
-                  <td data-label="File type">Vue, Svelte, Astro</td>
-                  <td data-label="Styles, text, attrs">Yes</td>
-                  <td data-label="Structure">Insert, delete, move</td>
-                </tr>
-                <tr>
-                  <td data-label="File type">Plain HTML</td>
-                  <td data-label="Styles, text, attrs">Yes</td>
-                  <td data-label="Structure">Insert, delete, move</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <div class="install-quick-actions">
-              <button
-                class="cmd-copy-row"
-                type="button"
-                data-copy="npx @srivarsank/glide"
-                data-copy-label="npx @srivarsank/glide"
-                aria-label="Copy standalone proxy command npx @srivarsank/glide"
-              >
-                <span class="cmd-copy-row__code">npx @srivarsank/glide</span>
-                <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
-              </button>
-              <button
-                class="btn btn--quiet"
-                type="button"
-                data-copy={GLIDE_INSTALL_PROMPT}
-                data-copy-label="Glide Install prompt"
-              >
-                Copy install prompt
-              </button>
-            </div>
-          </div>
-        </div>
+        <ul class="next-grid">
+          {NEXT_STEPS.map((step) => (
+            <li>
+              <a class="next-card" href={step.href}>
+                <PixelTile name={step.tile} size={28} />
+                <span class="next-card__title">{step.title}</span>
+                <span class="next-card__body">{step.body}</span>
+                <span class="next-card__cta">{step.cta} →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
-    <section class="band-hairline" id="faq" aria-labelledby="faq-heading">
+    <CloudHorizon to="night" mirror />
+
+    <section class="band-night" id="faq" aria-labelledby="faq-heading">
+      <PixelSkyDecor variant="night" />
       <div class="container faq-grid">
         <div class="faq-aside" data-reveal>
           <h2 class="section-heading" id="faq-heading">Still skeptical? Straight answers.</h2>
           <p class="section-intro">
             Bundle footprint, AST safety, framework support, and Apache 2.0 licensing — answered plainly.
           </p>
+          <SectionMascot
+            id="faq-mascot"
+            bubble="zero-reformats"
+            bubbles={['zero-reformats', 'yes']}
+            say="Zero reformat drift guaranteed"
+            tone="night"
+          />
           <div class="faq-actions">
             <a class="btn btn--quiet" href="/docs">Read full docs</a>
             <a class="btn btn--quiet" href="/contact">Ask or contribute</a>
@@ -1087,11 +944,18 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       </div>
     </section>
 
-    <section class="band-close" aria-labelledby="close-heading">
+    <section class="band-close" id="ship" aria-labelledby="close-heading">
       <PixelSkyDecor variant="night" />
       <div class="container close-row">
         <div class="close-brand">
-          <Mascot id="close-mascot" size={40} />
+          <SectionMascot
+            id="close-mascot"
+            bubble="ship-it"
+            bubbles={['ship-it', 'saved', 'boom']}
+            say="Ship real source edits"
+            tone="night"
+            size={40}
+          />
           <div class="close-copy">
             <h2 class="section-heading" id="close-heading">Your source files are the design.</h2>
             <p class="close-lede">
@@ -1114,12 +978,13 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             Contribute / Contact
           </a>
           <a
-            class="btn btn--quiet"
+            class="btn btn--quiet btn--starred"
             href="https://github.com/SrivarsanK/Glide"
             target="_blank"
             rel="noopener noreferrer"
           >
             Star on GitHub
+            <PixelEmoji name="star" size={30} class="btn__sticker" />
           </a>
         </div>
       </div>

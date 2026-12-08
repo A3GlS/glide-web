@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { mountPixelTrail } from './pixel-trail';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,11 +12,42 @@ const isTouchViewport = () =>
   window.matchMedia('(pointer: coarse)').matches ||
   (navigator.maxTouchPoints > 0 && window.innerWidth < 1024);
 
+// Set before first paint in Layout.astro on devices with ≤4 cores, ≤4 GB memory, or Save-Data on.
+const isLiteDevice = () => document.documentElement.classList.contains('perf-lite');
+
+/**
+ * Runs each element's setup now when it is within two screens of the viewport, otherwise once it
+ * scrolls within a screen of it. Building every offscreen ScrollTrigger at load forced a layout
+ * per trigger and blocked the home page for ~0.8 s on a 4x-slowed CPU. Returns a cleanup.
+ */
+function setupWhenNear(jobs: Map<Element, () => void>): () => void {
+  const els = [...jobs.keys()];
+  const rects = els.map((el) => el.getBoundingClientRect()); // measure all before any setup writes
+  const later = els.filter((el, i) => {
+    const near = rects[i].bottom > -window.innerHeight && rects[i].top < window.innerHeight * 2;
+    if (near) jobs.get(el)!();
+    return !near;
+  });
+  if (!later.length) return () => {};
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        jobs.get(entry.target)?.();
+      }
+    },
+    { rootMargin: '100% 0px' }
+  );
+  later.forEach((el) => io.observe(el));
+  return () => io.disconnect();
+}
+
 /* --------------------------------------------------------------------------
  * 1. Lenis smooth scroll synced cleanly with GSAP ScrollTrigger
  * -------------------------------------------------------------------------- */
 function initSmoothScroll(): Lenis | null {
-  if (prefersReduced() || isTouchViewport()) return null;
+  if (prefersReduced() || isTouchViewport() || isLiteDevice()) return null;
 
   const lenis = new Lenis({
     duration: 1.05,
@@ -66,20 +98,44 @@ function initSmoothScroll(): Lenis | null {
 /* --------------------------------------------------------------------------
  * 2. Glide pixel mascot squash-and-stretch reaction (motion-design skill)
  * -------------------------------------------------------------------------- */
-function hopMascot(selector = '[data-mascot]') {
+function hopMascot(selector = '[data-mascot]', animateBubbleFade = false) {
   if (prefersReduced()) return;
+  const compactViewport = window.matchMedia('(max-width: 47.9375rem)').matches;
+  const jumpY = compactViewport ? -8 : -11;
+  const bubbleJumpY = compactViewport ? -9 : -13;
+
   document.querySelectorAll<HTMLElement>(selector).forEach((wrap) => {
     const sprite = wrap.querySelector<SVGElement>('.mascot-sprite');
     const g1 = wrap.querySelector<SVGElement>('.mascot-ghost--1');
     const g2 = wrap.querySelector<SVGElement>('.mascot-ghost--2');
+    const rig = wrap.closest<HTMLElement>('[data-section-mascot]');
+    const bubble =
+      rig?.querySelector<HTMLElement>('[data-mascot-bubble]') ??
+      (wrap.id === 'hero-mascot' ? document.querySelector<HTMLElement>('#hero-atomic-bubble .px-bubble') : null);
     if (!sprite) return;
 
-    gsap.killTweensOf([sprite, g1, g2]);
+    gsap.killTweensOf([sprite, g1, g2, bubble].filter(Boolean));
     const tl = gsap.timeline();
-    tl.to(sprite, { scaleX: 1.14, scaleY: 0.84, y: 2, duration: 0.08, ease: 'power2.out' })
-      .to(sprite, { scaleX: 0.92, scaleY: 1.12, y: -11, duration: 0.16, ease: 'power3.out' })
-      .to(sprite, { scaleX: 1.05, scaleY: 0.95, y: 0, duration: 0.13, ease: 'power2.in' })
-      .to(sprite, { scaleX: 1, scaleY: 1, y: 0, duration: 0.11, ease: 'power2.out' });
+    tl.to(sprite, { scaleX: 1.14, scaleY: 0.84, y: 2, duration: 0.08, ease: 'power2.out' }, 0)
+      .to(sprite, { scaleX: 0.92, scaleY: 1.12, y: jumpY, duration: 0.16, ease: 'power3.out' }, 0.08)
+      .to(sprite, { scaleX: 1.05, scaleY: 0.95, y: 0, duration: 0.13, ease: 'power2.in' }, 0.24)
+      .to(sprite, { scaleX: 1, scaleY: 1, y: 0, duration: 0.11, ease: 'power2.out', clearProps: 'transform' }, 0.37);
+
+    if (bubble) {
+      if (animateBubbleFade) gsap.set(bubble, { opacity: 0.55 });
+      tl.to(bubble, { y: 2, scale: 0.96, rotation: -1.5, duration: 0.08, ease: 'power2.out' }, 0)
+        .to(
+          bubble,
+          { y: bubbleJumpY, x: 2, scale: 1.04, rotation: 2.5, opacity: 1, duration: 0.17, ease: 'power3.out' },
+          0.08
+        )
+        .to(bubble, { y: 1, x: 0, scale: 0.98, rotation: -1, duration: 0.13, ease: 'power2.in' }, 0.25)
+        .to(
+          bubble,
+          { y: 0, x: 0, scale: 1, rotation: 0, duration: 0.12, ease: 'power2.out', clearProps: 'transform,opacity' },
+          0.38
+        );
+    }
 
     if (g1 && g2) {
       gsap.fromTo(
@@ -93,6 +149,150 @@ function hopMascot(selector = '[data-mascot]') {
         { opacity: 0, x: -28, y: 0, duration: 0.42, ease: 'power2.out' }
       );
     }
+  });
+}
+
+function setMascotBubble(mascotId: string, bubbleName: string, hop = true) {
+  const rig = document.querySelector<HTMLElement>(`[data-section-mascot="${mascotId}"]`);
+  const bubbleEl = rig?.querySelector<HTMLImageElement>('[data-mascot-bubble]');
+  let changed = false;
+  if (bubbleEl && bubbleName) {
+    const targetSrc = `/assets/pixel/bubbles/${bubbleName}.svg`;
+    if (bubbleEl.getAttribute('src') !== targetSrc) {
+      bubbleEl.setAttribute('src', targetSrc);
+      changed = true;
+    }
+  }
+  if (hop) hopMascot(`#${mascotId}`, changed);
+}
+
+function initSectionTrail(lenis: Lenis | null) {
+  const trail = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-trail]'));
+  if (!trail.length) return;
+
+  const stops = trail
+    .map((link) => ({
+      link,
+      el: document.getElementById(link.dataset.trail || ''),
+    }))
+    .filter((item): item is { link: HTMLAnchorElement; el: HTMLElement } => Boolean(item.el));
+  if (!stops.length) return;
+
+  const syncTrail = () => {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    let activeIdx = 0;
+    if (atEnd) {
+      activeIdx = stops.length - 1;
+    } else {
+      const mid = window.innerHeight * 0.45;
+      stops.forEach((s, i) => {
+        if (s.el.getBoundingClientRect().top <= mid) activeIdx = i;
+      });
+    }
+    stops.forEach((s, i) => {
+      s.link.classList.toggle('is-done', i < activeIdx);
+      if (i === activeIdx) s.link.setAttribute('aria-current', 'location');
+      else s.link.removeAttribute('aria-current');
+    });
+  };
+
+  window.addEventListener('scroll', syncTrail, { passive: true });
+  window.addEventListener('resize', syncTrail, { passive: true });
+  syncTrail();
+
+  stops.forEach((s) => {
+    s.link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const topOffset = s.el.id === 'hero' || s.el.id === 'about-hook' ? 0 : -74;
+      if (lenis) {
+        lenis.scrollTo(s.el, { offset: topOffset });
+      } else {
+        s.el.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+      }
+      history.replaceState(null, '', `#${s.el.id}`);
+    });
+  });
+}
+
+function initSectionMascots() {
+  const rigs = Array.from(document.querySelectorAll<HTMLElement>('[data-section-mascot]'));
+  const heroMascot = document.getElementById('hero-mascot');
+
+  // Interactive click-to-hop + cycle contextual bubbles
+  rigs.forEach((rig) => {
+    const id = rig.dataset.sectionMascot || '';
+    const bubbles = (rig.dataset.mascotBubbles || '').split(',').filter(Boolean);
+    let idx = 0;
+    const triggerRig = () => {
+      if (bubbles.length > 1) {
+        idx = (idx + 1) % bubbles.length;
+        setMascotBubble(id, bubbles[idx], true);
+      } else {
+        setMascotBubble(id, bubbles[0] || '', true);
+      }
+    };
+    rig.addEventListener('click', triggerRig);
+  });
+
+  // Home FAQ toggles make the FAQ mascot react warmly
+  document.querySelectorAll<HTMLDetailsElement>('#faq .faq-item').forEach((details) => {
+    details.addEventListener('toggle', () => {
+      setMascotBubble('faq-mascot', details.open ? 'yes' : 'zero-reformats', true);
+    });
+  });
+
+  if (prefersReduced()) return;
+
+  // Each visible section mascot bounces gently while in viewport and pauses cleanly offscreen
+  const bounceTargets: { id: string; host: Element; hasBubble: boolean; delay: number }[] = rigs.map((rig, i) => ({
+    id: rig.dataset.sectionMascot || '',
+    host: rig,
+    hasBubble: true,
+    delay: 2.7 + (i % 3) * 0.45,
+  }));
+
+  if (heroMascot) {
+    bounceTargets.push({
+      id: 'hero-mascot',
+      host: heroMascot,
+      hasBubble: false,
+      delay: 3.0,
+    });
+  }
+
+  bounceTargets.forEach(({ id, host, hasBubble, delay }) => {
+    if (!id) return;
+    let timer = 0;
+    const stopLoop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = 0;
+      }
+    };
+    const startLoop = () => {
+      stopLoop();
+      timer = window.setInterval(() => hopMascot(`#${id}`), delay * 1000);
+    };
+
+    const popOnce = () => {
+      hopMascot(`#${id}`, hasBubble);
+    };
+
+    ScrollTrigger.create({
+      trigger: host,
+      start: 'top 88%',
+      end: 'bottom 8%',
+      onEnter: () => {
+        popOnce();
+        startLoop();
+      },
+      onEnterBack: () => {
+        popOnce();
+        startLoop();
+      },
+      onLeave: stopLoop,
+      onLeaveBack: stopLoop,
+    });
   });
 }
 
@@ -123,6 +323,7 @@ function initScrollChoreography() {
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTl
         .from('.mast-title', { opacity: 0.72, duration: 0.36, clearProps: 'opacity' })
+        .from('.hero .pixel-ribbon', { y: 8, opacity: 0.4, duration: 0.3, clearProps: 'transform,opacity' }, '-=0.28')
         .from('.hero-side', { opacity: 0.72, duration: 0.32, clearProps: 'opacity' }, '-=0.26')
         .from('.hero-workbench', { opacity: 0.78, duration: 0.38, clearProps: 'opacity' }, '-=0.24');
     }
@@ -142,12 +343,14 @@ function initScrollChoreography() {
       });
     });
 
-    // Micro-cascade for guarantee items, chapter rows, agent commands, and FAQ items
+    // Micro-cascade for chapter rows, workspace beats, agent commands, next cards, and homepage FAQ items
     const groups = [
-      '.guarantees .guarantee-item',
       '.chapter-list .chapter-row',
+      '#workspace .story-beat',
       '.agent-commands .cmd-copy-row',
-      '.faq-list .faq-item',
+      '#agents .prompt-quick-btn',
+      '#next .next-card',
+      '#faq .faq-list .faq-item',
     ];
     groups.forEach((selector) => {
       const items = gsap.utils.toArray<HTMLElement>(selector);
@@ -156,16 +359,22 @@ function initScrollChoreography() {
         y: 12,
         opacity: 0.01,
         duration: 0.36,
-        stagger: 0.045,
+        stagger: 0.055,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
-          trigger: items[0].parentElement,
+          trigger: items[0].closest('ul, dl, ol, section') ?? items[0].parentElement,
           start: 'top 86%',
           once: true,
         },
       });
     });
+
+    // /about hero, ELI5 diagram, idea rows, timeline scroll progress + item reveals, and maker card
+    initAboutMotion();
+
+    // /faq hero entrance + filter-safe group reveals (keeps sticky headings & search visibility intact)
+    initFaqPageMotion();
 
     // Interactive AST write-guard simulator plays automatically once on scroll entry (see initSafetySimulator)
 
@@ -188,6 +397,145 @@ function initScrollChoreography() {
       });
     });
   });
+}
+
+function initAboutMotion() {
+  const storyHook = document.querySelector<HTMLElement>('.story-hook');
+  if (storyHook) {
+    const hookTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    hookTl
+      .from('.story-hook__title span', { y: 12, opacity: 0.15, duration: 0.4, stagger: 0.09, clearProps: 'transform,opacity' })
+      .from('.story-hook__lede, .story-hook__actions', { opacity: 0.35, duration: 0.36, stagger: 0.08, clearProps: 'opacity' }, '-=0.22')
+      .from('.story-hook .refresh-demo', { opacity: 0.45, duration: 0.42, clearProps: 'opacity' }, '-=0.28');
+  }
+
+  const eli5Diagram = document.querySelector<HTMLElement>('.eli5-diagram');
+  if (eli5Diagram) {
+    const parts = eli5Diagram.querySelectorAll<HTMLElement>('.eli5-figure, .eli5-bridge');
+    if (parts.length) {
+      gsap.from(parts, {
+        y: 16,
+        opacity: 0.01,
+        duration: 0.42,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: eli5Diagram, start: 'top 85%', once: true },
+      });
+    }
+  }
+
+  const cascade = (parentSelector: string, childSelector: string, stagger = 0.085) => {
+    const parent = document.querySelector<HTMLElement>(parentSelector);
+    if (!parent) return;
+    const items = parent.querySelectorAll<HTMLElement>(childSelector);
+    if (!items.length) return;
+    gsap.from(items, {
+      y: 14,
+      opacity: 0.01,
+      duration: 0.38,
+      stagger,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: parent, start: 'top 86%', once: true },
+    });
+  };
+
+  cascade('.eli5-steps', 'li');
+  cascade('.idea-list', '.idea-list__row', 0.1);
+
+  const timeline = document.querySelector<HTMLElement>('.timeline');
+  if (timeline) {
+    const progress = timeline.querySelector<HTMLElement>('.timeline__progress');
+    if (progress) {
+      gsap.to(progress, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: timeline,
+          start: 'top 72%',
+          end: 'bottom 68%',
+          scrub: 0.35,
+        },
+      });
+    }
+
+    timeline.querySelectorAll<HTMLElement>('.timeline__item').forEach((item) => {
+      const content = item.querySelectorAll<HTMLElement>('.timeline__when, .timeline__name, .timeline__text');
+      if (content.length) {
+        gsap.from(content, {
+          y: 14,
+          opacity: 0.01,
+          duration: 0.4,
+          stagger: 0.055,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: item, start: 'top 86%', once: true },
+        });
+      }
+
+      ScrollTrigger.create({
+        trigger: item,
+        start: 'top 72%',
+        onEnter: () => item.classList.add('is-lit'),
+        onLeaveBack: () => item.classList.remove('is-lit'),
+      });
+    });
+  }
+
+  const makerCard = document.querySelector<HTMLElement>('.story-maker__card');
+  const makerHello = makerCard?.querySelector<HTMLElement>('.story-maker__hello');
+  if (makerCard && makerHello) {
+    gsap.from(makerHello, {
+      y: 8,
+      scale: 0.72,
+      opacity: 0.01,
+      duration: 0.42,
+      delay: 0.16,
+      ease: 'back.out(2.1)',
+      clearProps: 'transform,opacity',
+      scrollTrigger: { trigger: makerCard, start: 'top 84%', once: true },
+    });
+  }
+
+  cascade('.story-maker__links', 'li', 0.07);
+}
+
+function initFaqPageMotion() {
+  const faqHero = document.querySelector<HTMLElement>('.faq-hero');
+  if (faqHero) {
+    const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTl
+      .from('.faq-hero__title', { opacity: 0.35, duration: 0.34, clearProps: 'opacity' })
+      .from('.faq-hero__lede', { opacity: 0.35, duration: 0.34, clearProps: 'opacity' }, '-=0.22')
+      .from('.faq-hero .faq-search', { opacity: 0.35, duration: 0.32, clearProps: 'opacity' }, '-=0.2')
+      .from('.faq-hero .faq-topics__link', { y: 8, opacity: 0.01, duration: 0.3, stagger: 0.035, clearProps: 'transform,opacity' }, '-=0.18');
+  }
+
+  const faqGroups = document.getElementById('faq-groups');
+  if (faqGroups) {
+    faqGroups.querySelectorAll<HTMLElement>('.faq-group').forEach((group) => {
+      gsap.from(group, {
+        opacity: 0.25,
+        duration: 0.38,
+        ease: 'power2.out',
+        clearProps: 'opacity',
+        scrollTrigger: { trigger: group, start: 'top 90%', once: true },
+      });
+    });
+
+    const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
+    faqGroups.addEventListener('toggle', refresh, true);
+    document.getElementById('faq-filter')?.addEventListener('input', refresh, { passive: true });
+  }
+
+  const errorBand = document.querySelector<HTMLElement>('.error-band');
+  if (errorBand) {
+    const items = errorBand.querySelectorAll<HTMLElement>('.container > div > *');
+    if (items.length) {
+      gsap.from(items, { y: 12, opacity: 0.25, duration: 0.36, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity' });
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -280,55 +628,176 @@ function initVideoPlayers() {
     });
   });
 
-  // Watch-the-code interactive chapter scrubber
+  // Watch-the-code synchronized interactive chapter workbench (60fps scrubber + HUD + live diff + proof rail)
   const chapterVideo = document.querySelector<HTMLVideoElement>('#watch-code-video');
   const chapterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chapter-start]'));
   if (chapterVideo && chapterButtons.length) {
-    const chapters = chapterButtons.map((btn) => {
+    const hudEl = document.querySelector<HTMLElement>('[data-watch-hud]');
+    const stepEl = document.querySelector<HTMLElement>('[data-watch-step]');
+    const fileEl = document.querySelector<HTMLElement>('[data-watch-file]');
+    const clockEl = document.querySelector<HTMLElement>('[data-watch-clock]');
+    const deliveringEl = document.querySelector<HTMLElement>('[data-watch-delivering]');
+    const badgeEl = document.querySelector<HTMLElement>('[data-watch-badge]');
+    const headlineEl = document.querySelector<HTMLElement>('[data-watch-headline]');
+    const nextBtn = document.querySelector<HTMLButtonElement>('[data-watch-next]');
+    const viewportEl = document.querySelector<HTMLElement>('[data-watch-viewport]');
+    const scrubSegs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-scrub-idx]'));
+    const proofCells = Array.from(document.querySelectorAll<HTMLElement>('[data-proof-cell]'));
+
+    const chapters = chapterButtons.map((btn, idx) => {
       const row = btn.closest<HTMLElement>('[data-chapter-row]');
       return {
+        idx,
         btn,
         row,
         start: Number(btn.dataset.chapterStart || '0'),
         end: Number(btn.dataset.chapterEnd || '24.5'),
         bar: (row || btn).querySelector<HTMLElement>('.chapter-btn__bar'),
+        scrubSeg: scrubSegs[idx] ?? null,
+        scrubFill: scrubSegs[idx]?.querySelector<HTMLElement>('[data-scrub-fill]') ?? null,
+        tone: row?.dataset.chapterTone || 'write',
+        proofId: row?.dataset.chapterProof || '',
+        stepLabel: row?.dataset.chapterStep || '',
+        file: row?.dataset.chapterFile || 'App.tsx',
+        badge: row?.dataset.chapterBadge || '',
+        headline: row?.dataset.chapterHeadline || '',
+        pct: -1, // last progress written to the bars
       };
     });
 
-    const setActiveChapter = (activeIndex: number) => {
+    const formatClock = (sec: number) => {
+      const clamped = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(clamped / 60);
+      const rem = clamped % 60;
+      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+    };
+
+    let currentActiveIdx = 0;
+    let renderedIdx = -1;
+
+    const setActiveChapter = (activeIndex: number, animateDiff = false) => {
+      const changed = activeIndex !== currentActiveIdx;
+      currentActiveIdx = activeIndex;
+      const active = chapters[activeIndex];
+      if (!active) return;
+      // The progress loop calls this every frame; rewriting unchanged text/attributes re-laid the page each frame.
+      if (activeIndex === renderedIdx && !animateDiff) return;
+      renderedIdx = activeIndex;
+
       chapters.forEach((ch, idx) => {
         const val = idx === activeIndex ? 'true' : 'false';
         ch.btn.setAttribute('aria-current', val);
         ch.row?.setAttribute('aria-current', val);
+        ch.scrubSeg?.setAttribute('aria-current', val);
       });
+
+      if (hudEl) hudEl.setAttribute('data-tone', active.tone);
+      if (deliveringEl) deliveringEl.setAttribute('data-tone', active.tone);
+      if (stepEl && active.stepLabel) stepEl.textContent = active.stepLabel;
+      if (fileEl && active.file) fileEl.textContent = active.file;
+      if (badgeEl && active.badge) badgeEl.textContent = active.badge;
+      if (headlineEl && active.headline) headlineEl.textContent = active.headline;
+
+      proofCells.forEach((cell) => {
+        cell.setAttribute('data-active', cell.dataset.proofCell === active.proofId ? 'true' : 'false');
+      });
+
+      if ((changed || animateDiff) && !prefersReduced()) {
+        const chapterBubbles = ['one-click', 'snap', 'saved', 'refused'];
+        setMascotBubble('edits-mascot', chapterBubbles[activeIndex] || 'one-click', true);
+        const diffLines = active.row?.querySelectorAll<HTMLElement>('.chapter-diff__line');
+        if (diffLines?.length) {
+          gsap.fromTo(
+            diffLines,
+            { x: -6, opacity: 0.3 },
+            { x: 0, opacity: 1, duration: 0.24, stagger: 0.05, ease: 'power2.out', clearProps: 'transform,opacity' }
+          );
+        }
+      }
     };
 
-    chapters.forEach((ch, idx) => {
-      const seek = () => {
-        chapterVideo.currentTime = ch.start + 0.05;
-        chapterVideo.play().catch(() => {});
-        setActiveChapter(idx);
-        hopMascot('#close-mascot');
-      };
-      ch.btn.addEventListener('click', seek);
-      ch.row?.addEventListener('click', (e) => {
-        if (e.target !== ch.btn && !ch.btn.contains(e.target as Node)) seek();
-      });
-    });
+    const syncTimeline = (forceDiffAnim = false) => {
+      const duration = Number.isFinite(chapterVideo.duration) && chapterVideo.duration > 0 ? chapterVideo.duration : 24.5;
+      const t = chapterVideo.currentTime || 0;
+      const clock = `${formatClock(t)} / ${formatClock(duration)}`;
+      if (clockEl && clockEl.textContent !== clock) {
+        clockEl.textContent = clock;
+      }
 
-    chapterVideo.addEventListener('timeupdate', () => {
-      const t = chapterVideo.currentTime;
       let activeIdx = 0;
       chapters.forEach((ch, idx) => {
         if (t >= ch.start) activeIdx = idx;
+        const span = Math.max(0.1, ch.end - ch.start);
+        const pct = t < ch.start ? 0 : t >= ch.end ? 1 : (t - ch.start) / span;
+        if (pct === ch.pct) return;
+        ch.pct = pct;
         if (ch.bar) {
-          const span = Math.max(0.1, ch.end - ch.start);
-          const pct = t < ch.start ? 0 : t >= ch.end ? 1 : (t - ch.start) / span;
           ch.bar.style.transform = `scaleX(${pct})`;
         }
+        if (ch.scrubFill) {
+          ch.scrubFill.style.transform = `scaleX(${pct})`;
+        }
       });
-      setActiveChapter(activeIdx);
+
+      setActiveChapter(activeIdx, forceDiffAnim);
+    };
+
+    const jumpToChapter = (idx: number) => {
+      const ch = chapters[idx];
+      if (!ch) return;
+      chapterVideo.currentTime = ch.start + 0.06;
+      chapterVideo.play().catch(() => {});
+      syncTimeline(true);
+      hopMascot('#edits-mascot');
+    };
+
+    chapters.forEach((ch, idx) => {
+      ch.btn.addEventListener('click', () => jumpToChapter(idx));
+      ch.row?.addEventListener('click', (e) => {
+        if (e.target !== ch.btn && !ch.btn.contains(e.target as Node)) jumpToChapter(idx);
+      });
+      ch.scrubSeg?.addEventListener('click', () => jumpToChapter(idx));
     });
+
+    nextBtn?.addEventListener('click', () => {
+      jumpToChapter((currentActiveIdx + 1) % chapters.length);
+    });
+
+    viewportEl?.addEventListener('click', () => {
+      const toggle = viewportEl.closest<HTMLElement>('[data-video-stage]')?.querySelector<HTMLButtonElement>('[data-video-toggle]');
+      toggle?.click();
+    });
+
+    // Smooth 60fps progress loop ONLY while playing (stops automatically on pause/off-screen)
+    let rafId = 0;
+    const tick = () => {
+      syncTimeline();
+      if (!chapterVideo.paused && !chapterVideo.ended) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startRaf = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(tick);
+    };
+    const stopRaf = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      syncTimeline();
+    };
+
+    chapterVideo.addEventListener('play', startRaf);
+    chapterVideo.addEventListener('pause', stopRaf);
+    chapterVideo.addEventListener('ended', stopRaf);
+    chapterVideo.addEventListener('seeked', () => syncTimeline());
+    chapterVideo.addEventListener('loadedmetadata', () => syncTimeline());
+
+    syncTimeline();
+    if (!chapterVideo.paused) startRaf();
   }
 }
 
@@ -527,6 +996,8 @@ function initInteractions(lenis: Lenis | null = null) {
 
     const activateBeat = (index: number, focusBeat = false) => {
       activeIndex = Math.max(0, Math.min(beats.length - 1, index));
+      const beatBubbles = ['live', 'snap', 'cool', 'saved'];
+      setMascotBubble('workspace-mascot', beatBubbles[activeIndex] || 'live', true);
       beats.forEach((beat, i) => {
         const selected = i === activeIndex;
         beat.classList.toggle('is-active', selected);
@@ -717,15 +1188,18 @@ function initDocsNavigation() {
     const applyFilter = () => {
       const query = filterInput.value.trim().toLowerCase();
       let visibleCount = 0;
+      nav.classList.toggle('is-filtering', Boolean(query));
 
       groups.forEach((group) => {
         let groupHasMatch = false;
+        const groupLabel = (group.querySelector('.docs-nav__heading')?.textContent || '').toLowerCase();
         group.querySelectorAll<HTMLElement>('li').forEach((li) => {
           const link = li.querySelector<HTMLAnchorElement>('[data-doc-link]');
           const id = link?.dataset.docLink || '';
+          // Topics on other pages are not in this DOM, so they match on label and group only.
           const sectionText = document.getElementById(id)?.textContent?.toLowerCase() || '';
           const label = (link?.textContent || '').toLowerCase();
-          const match = !query || label.includes(query) || sectionText.includes(query);
+          const match = !query || label.includes(query) || groupLabel.includes(query) || sectionText.includes(query);
           li.hidden = !match;
           if (match) {
             groupHasMatch = true;
@@ -796,35 +1270,86 @@ function initHeaderAndStars() {
     });
   };
 
-  const CACHE_KEY = 'glide_gh_stars_v1';
-  const CACHE_TTL_MS = 5 * 60 * 1000;
-  try {
-    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw) as { count: number; ts: number };
-      if (typeof cached.count === 'number' && Date.now() - cached.ts < CACHE_TTL_MS) {
-        renderStars(cached.count);
-        return;
-      }
-    }
-  } catch {}
+  const CACHE_KEY = 'glide_gh_stars_v2';
+  const CACHE_TTL_MS = 60 * 1000;
+  let lastFetched = 0;
 
-  fetch('https://api.github.com/repos/SrivarsanK/Glide', {
-    headers: { Accept: 'application/vnd.github+json' },
-  })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (typeof data?.stargazers_count === 'number') {
-        renderStars(data.stargazers_count);
-        try {
-          sessionStorage.setItem(
-            CACHE_KEY,
-            JSON.stringify({ count: data.stargazers_count, ts: Date.now() })
-          );
-        } catch {}
+  const readCache = () => {
+    try {
+      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+      if (!cachedRaw) return null;
+      const parsed = JSON.parse(cachedRaw) as { count: number; ts: number };
+      if (typeof parsed.count === 'number' && parsed.count > 0) return parsed;
+    } catch {}
+    return null;
+  };
+
+  const writeCache = (count: number) => {
+    lastFetched = Date.now();
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ count, ts: lastFetched }));
+    } catch {}
+  };
+
+  const fetchLiveCount = async (): Promise<number | null> => {
+    // 1. Primary: same-origin Vercel edge-cached serverless endpoint (multi-source, immune to GitHub IP rate limits)
+    try {
+      const r = await fetch('/api/stars', { headers: { Accept: 'application/json' } });
+      if (r.ok) {
+        const data = (await r.json()) as { stars?: unknown };
+        if (typeof data?.stars === 'number' && data.stars > 0) return data.stars;
       }
-    })
-    .catch(() => {});
+    } catch {}
+
+    // 2. Fallback: ungh.cc cached GitHub proxy
+    try {
+      const r = await fetch('https://ungh.cc/repos/SrivarsanK/Glide', {
+        headers: { Accept: 'application/json' },
+      });
+      if (r.ok) {
+        const data = (await r.json()) as { repo?: { stars?: unknown } };
+        if (typeof data?.repo?.stars === 'number' && data.repo.stars > 0) return data.repo.stars;
+      }
+    } catch {}
+
+    // 3. Fallback: direct GitHub REST API
+    try {
+      const r = await fetch('https://api.github.com/repos/SrivarsanK/Glide', {
+        headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (r.ok) {
+        const data = (await r.json()) as { stargazers_count?: unknown };
+        if (typeof data?.stargazers_count === 'number' && data.stargazers_count > 0) {
+          return data.stargazers_count;
+        }
+      }
+    } catch {}
+
+    return null;
+  };
+
+  const refreshStars = async (force = false) => {
+    const cached = readCache();
+    if (!force && cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+      lastFetched = cached.ts;
+      renderStars(cached.count);
+      return;
+    }
+    const count = await fetchLiveCount();
+    if (count !== null) {
+      renderStars(count);
+      writeCache(count);
+    }
+  };
+
+  void refreshStars(false);
+
+  // Re-check live stars when visitor returns to the tab after cache TTL expires
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastFetched >= CACHE_TTL_MS) {
+      void refreshStars(true);
+    }
+  });
 }
 
 function initContactForm() {
@@ -987,63 +1512,128 @@ function initContactForm() {
  *    - Full prefers-reduced-motion respect
  * -------------------------------------------------------------------------- */
 function initAtmosphericClouds() {
-  if (prefersReduced()) return;
+  if (prefersReduced() || isLiteDevice()) return;
 
-  // 1. Depth-scaled scroll parallax across every sky section
+  type WindItem = {
+    depth: number;
+    dir: number;
+    setX: gsap.QuickToFunc;
+    setY: gsap.QuickToFunc;
+  };
+  const skyWindMap = new Map<HTMLElement, WindItem[]>();
+  const activeSkies = new Set<HTMLElement>();
+
+  // 1. Depth-scaled scroll parallax for clouds, stars & 4-pt pixel sparkles across EVERY sky section
+  //    (each sky is built as it nears the viewport; see setupWhenNear)
+  const skies = new Map<Element, () => void>();
   document.querySelectorAll<HTMLElement>('.sky-decor').forEach((sky) => {
     const parent = sky.parentElement;
-    if (!parent) return;
+    if (parent) skies.set(sky, () => buildSky(sky, parent));
+  });
+  setupWhenNear(skies);
+
+  function buildSky(sky: HTMLElement, parent: HTMLElement) {
+    const isTopBand = parent.matches('.hero-sky-band, .faq-hero, .docs-hero, .contact-hero, .story-hook, .error-band');
+    const triggerOpts = isTopBand
+      ? { trigger: parent, start: 'top top', end: 'bottom top' }
+      : { trigger: parent, start: 'top bottom', end: 'bottom top' };
+
+    const windItems: WindItem[] = [];
+    const dir = sky.classList.contains('sky-decor--mirror') ? -1 : 1;
+
     sky.querySelectorAll<HTMLElement>('.sky-cloud-parallax[data-cloud-depth]').forEach((layer) => {
       const depth = Number(layer.getAttribute('data-cloud-depth') || '0.5');
       const travelY = Math.round(depth * 52);
+      const fromY = isTopBand ? 0 : -travelY * 0.45;
       gsap.fromTo(
         layer,
-        { y: -travelY * 0.45 },
+        { y: fromY },
         {
           y: travelY,
           ease: 'none',
           scrollTrigger: {
-            trigger: parent,
-            start: 'top bottom',
-            end: 'bottom top',
+            ...triggerOpts,
             scrub: 1.35,
           },
         }
       );
-    });
-  });
 
-  // 2. Subtle damped mouse wind-shear in hero sky (fine-pointer desktops only)
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const heroSky = document.querySelector<HTMLElement>('.sky-decor--hero');
-  if (!finePointer || !heroSky) return;
-
-  const windRig = Array.from(
-    heroSky.querySelectorAll<HTMLElement>('.sky-cloud-parallax[data-cloud-depth]')
-  )
-    .map((layer) => {
       const windEl = layer.querySelector<HTMLElement>('.sky-cloud-wind');
-      const depth = Number(layer.getAttribute('data-cloud-depth') || '0.5');
-      if (!windEl) return null;
-      return {
-        depth,
-        setX: gsap.quickTo(windEl, 'x', { duration: 1.6, ease: 'power3.out' }),
-        setY: gsap.quickTo(windEl, 'y', { duration: 1.6, ease: 'power3.out' }),
-      };
-    })
-    .filter((item): item is NonNullable<typeof item> => item !== null);
+      if (windEl) {
+        windItems.push({
+          depth,
+          dir,
+          setX: gsap.quickTo(windEl, 'x', { duration: 1.6, ease: 'power3.out' }),
+          setY: gsap.quickTo(windEl, 'y', { duration: 1.6, ease: 'power3.out' }),
+        });
+      }
+    });
 
-  if (!windRig.length) return;
+    if (windItems.length) {
+      skyWindMap.set(sky, windItems);
+    }
+
+    const farStars = sky.querySelectorAll<HTMLElement>('.px-star:not(.px-star--lg):not(.px-star--cyan):not(.px-star--pink)');
+    const accentStars = sky.querySelectorAll<HTMLElement>('.px-star--lg, .px-star--cyan, .px-star--pink');
+    const sparkles = sky.querySelectorAll<HTMLElement>('.px-sparkle');
+
+    if (farStars.length) {
+      gsap.fromTo(
+        farStars,
+        { y: isTopBand ? 0 : -16 },
+        { y: 20, ease: 'none', scrollTrigger: { ...triggerOpts, scrub: 1.35 } }
+      );
+    }
+    if (accentStars.length) {
+      gsap.fromTo(
+        accentStars,
+        { y: isTopBand ? 0 : -24 },
+        { y: 30, ease: 'none', scrollTrigger: { ...triggerOpts, scrub: 1.25 } }
+      );
+    }
+    if (sparkles.length) {
+      gsap.fromTo(
+        sparkles,
+        { y: isTopBand ? 0 : -32 },
+        { y: 40, ease: 'none', scrollTrigger: { ...triggerOpts, scrub: 1.15 } }
+      );
+    }
+  }
+
+  // 2. Subtle damped mouse wind-shear across visible sky sections (fine-pointer desktops only)
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer || !skies.size) return;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const sky = entry.target as HTMLElement;
+          if (entry.isIntersecting) activeSkies.add(sky);
+          else activeSkies.delete(sky);
+        }
+      },
+      { rootMargin: '80px 0px' }
+    );
+    skies.forEach((_, sky) => observer.observe(sky));
+  } else {
+    skies.forEach((_, sky) => activeSkies.add(sky as HTMLElement));
+  }
 
   window.addEventListener(
     'pointermove',
     (event) => {
+      if (!activeSkies.size) return;
       const nx = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
       const ny = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
-      for (const item of windRig) {
-        item.setX(-nx * 20 * item.depth);
-        item.setY(-ny * 9 * item.depth);
-      }
+      activeSkies.forEach((sky) => {
+        const rig = skyWindMap.get(sky);
+        if (!rig) return;
+        for (const item of rig) {
+          item.setX(-nx * 18 * item.depth * item.dir);
+          item.setY(-ny * 8 * item.depth);
+        }
+      });
     },
     { passive: true }
   );
@@ -1057,9 +1647,12 @@ function initAtmosphericClouds() {
  *    - Automatically disabled under prefers-reduced-motion: reduce
  * -------------------------------------------------------------------------- */
 function initSectionParallax() {
+  if (isLiteDevice()) return;
   const mm = gsap.matchMedia();
 
-  const attachParallax = (scale: number) => {
+  const attachParallax = (scale: number, ctx: gsap.Context) => {
+    // Tweens are grouped by trigger and built when that section nears the viewport (setupWhenNear).
+    const jobs = new Map<Element, (() => void)[]>();
     const scrubRange = (
       trigger: Element | null,
       target: gsap.TweenTarget,
@@ -1070,23 +1663,26 @@ function initSectionParallax() {
       if (!trigger) return;
       const targets = gsap.utils.toArray(target);
       if (!targets.length) return;
-      gsap.fromTo(targets, fromVars, {
-        ...toVars,
-        ease: 'none',
-        scrollTrigger: {
-          trigger,
-          start: opts.start ?? 'top bottom',
-          end: opts.end ?? 'bottom top',
-          scrub: opts.scrub ?? 1.15,
-        },
-      });
+      const build = () =>
+        gsap.fromTo(targets, fromVars, {
+          ...toVars,
+          ease: 'none',
+          scrollTrigger: {
+            trigger,
+            start: opts.start ?? 'top bottom',
+            end: opts.end ?? 'bottom top',
+            scrub: opts.scrub ?? 1.15,
+          },
+        });
+      const list = jobs.get(trigger);
+      if (list) list.push(build);
+      else jobs.set(trigger, [build]);
     };
 
     // 1. Hero band: Bayer dither, starfield, masthead & differential video/diff panes
     const heroBand = document.querySelector('.hero-sky-band');
     if (heroBand) {
       scrubRange(heroBand, '.hero-sky-band .sky-dither', { y: 0 }, { y: 54 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.25 });
-      scrubRange(heroBand, '.sky-decor--hero .px-star, .sky-decor--hero .px-sparkle', { y: 0 }, { y: 34 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.3 });
       scrubRange(heroBand, '.hero .mast-head', { y: 0 }, { y: -24 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.05 });
       scrubRange(heroBand, '.hero-workbench > .stage-shell', { y: 0 }, { y: -14 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.1 });
       scrubRange(heroBand, '.hero-workbench > .diff-pane', { y: 0 }, { y: -38 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.15 });
@@ -1103,14 +1699,12 @@ function initSectionParallax() {
       }
     });
 
-    // 2. Section: #safe-edits (Daylight ash band — Watch edits)
+    // 2. Section: #safe-edits (Daylight ash band — unified rigid workbench parallax so video & chapter rail stay locked level)
     const safeEdits = document.getElementById('safe-edits');
     if (safeEdits) {
-      scrubRange(safeEdits, '#safe-edits .sky-decor--ice .px-sparkle, #safe-edits .sky-decor--ice .px-star', { y: -26 * scale }, { y: 34 * scale }, { scrub: 1.3 });
-      scrubRange(safeEdits, '#safe-edits .section-heading', { y: 18 * scale }, { y: -14 * scale });
-      scrubRange(safeEdits, '#safe-edits .section-intro', { y: 30 * scale }, { y: -22 * scale });
-      scrubRange(safeEdits, '#safe-edits .watch-workbench > .stage-shell', { y: 24 * scale }, { y: -24 * scale });
-      scrubRange(safeEdits, '#safe-edits .watch-right', { y: 46 * scale }, { y: -36 * scale });
+      scrubRange(safeEdits, '#safe-edits .watch-header', { y: 18 * scale }, { y: -14 * scale });
+      scrubRange(safeEdits, '#safe-edits .watch-workbench', { y: 26 * scale }, { y: -22 * scale });
+      scrubRange(safeEdits, '#safe-edits .watch-proof-strip', { y: 32 * scale }, { y: -22 * scale });
     }
 
     // 3. Section: #workspace (4-beat interactive story: left rail vs right spotlight stage)
@@ -1144,7 +1738,13 @@ function initSectionParallax() {
       scrubRange(install, '#install .install-grid > :last-child', { y: 46 * scale }, { y: -38 * scale });
     }
 
-    // 7. Section: #faq (Keep sticky .faq-aside anchored while .faq-list glides smoothly past)
+    // 7. Section: #next & #faq (Keep sticky .faq-aside anchored while .faq-list glides smoothly past)
+    const nextSec = document.getElementById('next');
+    if (nextSec) {
+      scrubRange(nextSec, '#next .section-heading', { y: 16 * scale }, { y: -12 * scale });
+      scrubRange(nextSec, '#next .next-grid', { y: 28 * scale }, { y: -20 * scale });
+    }
+
     const faq = document.getElementById('faq');
     if (faq) {
       scrubRange(faq, '#faq .faq-list', { y: 34 * scale }, { y: -26 * scale });
@@ -1153,7 +1753,6 @@ function initSectionParallax() {
     // 8. Section: .band-close (Closing CTA night sky & staggered brand/actions lift)
     const closeBand = document.querySelector('.band-close');
     if (closeBand) {
-      scrubRange(closeBand, '.band-close .sky-decor--night .px-star, .band-close .sky-decor--night .px-sparkle', { y: -24 * scale }, { y: 28 * scale }, { scrub: 1.3 });
       scrubRange(closeBand, '.band-close .close-brand', { y: 28 * scale }, { y: -16 * scale });
       scrubRange(closeBand, '.band-close .close-actions', { y: 46 * scale }, { y: -24 * scale });
     }
@@ -1161,7 +1760,6 @@ function initSectionParallax() {
     // 9. /docs page sections (preserve sticky .docs-sidebar; parallax hero, sections & cards)
     const docsHero = document.querySelector('.docs-hero');
     if (docsHero) {
-      scrubRange(docsHero, '.docs-hero .sky-decor .px-star, .docs-hero .sky-decor .px-sparkle', { y: 0 }, { y: 26 * scale }, { start: 'top top', end: 'bottom top' });
       scrubRange(docsHero, '.docs-hero__title, .docs-hero__lede', { y: 0 }, { y: -18 * scale }, { start: 'top top', end: 'bottom top' });
     }
     document.querySelectorAll<HTMLElement>('.docs-section').forEach((sec) => {
@@ -1177,22 +1775,56 @@ function initSectionParallax() {
     // 10. /contact page hero & symmetric grid parallax (keeps left form and right cards locked level)
     const contactHero = document.querySelector('.contact-hero');
     if (contactHero) {
-      scrubRange(contactHero, '.contact-hero .sky-decor .px-star, .contact-hero .sky-decor .px-sparkle', { y: 0 }, { y: 26 * scale }, { start: 'top top', end: 'bottom top' });
       scrubRange(contactHero, '.contact-hero__title, .contact-hero__lede', { y: 0 }, { y: -18 * scale }, { start: 'top top', end: 'bottom top' });
     }
     const contactGrid = document.querySelector('.contact-grid');
     if (contactGrid) {
       scrubRange(contactGrid, '.contact-grid', { y: 20 * scale }, { y: -16 * scale });
     }
+
+    // 11. /about page multi-plane parallax (preserves sticky .story-origin__intro on origin timeline)
+    const storyHook = document.querySelector('.story-hook');
+    if (storyHook) {
+      scrubRange(storyHook, '.story-hook__copy', { y: 0 }, { y: -20 * scale }, { start: 'top top', end: 'bottom top' });
+      scrubRange(storyHook, '.story-hook .refresh-demo', { y: 0 }, { y: -36 * scale }, { start: 'top top', end: 'bottom top' });
+    }
+    const storyEli5 = document.querySelector('.story-eli5');
+    if (storyEli5) {
+      scrubRange(storyEli5, '.story-eli5 .story-narrow', { y: 16 * scale }, { y: -14 * scale });
+      scrubRange(storyEli5, '.story-eli5 .eli5-diagram', { y: 28 * scale }, { y: -22 * scale });
+      scrubRange(storyEli5, '.story-eli5 .eli5-steps', { y: 22 * scale }, { y: -16 * scale });
+    }
+    const storyIdea = document.querySelector('.story-idea');
+    if (storyIdea) {
+      scrubRange(storyIdea, '.story-idea .story-narrow', { y: 16 * scale }, { y: -14 * scale });
+      scrubRange(storyIdea, '.story-idea .idea-list', { y: 30 * scale }, { y: -22 * scale });
+    }
+    const storyMaker = document.querySelector('.story-maker');
+    if (storyMaker) {
+      scrubRange(storyMaker, '.story-maker__card', { y: 34 * scale }, { y: -26 * scale });
+      scrubRange(storyMaker, '.story-maker__copy', { y: 18 * scale }, { y: -14 * scale });
+    }
+
+    // 12. /faq page hero & group parallax (preserves sticky .faq-group__title anchors)
+    const faqHero = document.querySelector('.faq-hero');
+    if (faqHero) {
+      scrubRange(faqHero, '.faq-hero__title, .faq-hero__lede', { y: 0 }, { y: -16 * scale }, { start: 'top top', end: 'bottom top' });
+      scrubRange(faqHero, '.faq-hero .faq-search', { y: 0 }, { y: -26 * scale }, { start: 'top top', end: 'bottom top' });
+    }
+    document.querySelectorAll<HTMLElement>('#faq-groups .faq-group').forEach((group) => {
+      const list = group.querySelector('.faq-list');
+      if (list) scrubRange(group, list, { y: 18 * scale }, { y: -12 * scale });
+    });
+
+    // ctx.add records tweens built later in this matchMedia context, so a breakpoint change still reverts them.
+    const builds = new Map<Element, () => void>();
+    jobs.forEach((list, trigger) => builds.set(trigger, () => ctx.add(() => list.forEach((build) => build()))));
+    return setupWhenNear(builds);
   };
 
-  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 64rem)', () => {
-    attachParallax(1);
-  });
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 64rem)', (ctx) => attachParallax(1, ctx));
 
-  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 63.9375rem)', () => {
-    attachParallax(0.45);
-  });
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 63.9375rem)', (ctx) => attachParallax(0.45, ctx));
 
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
@@ -1329,6 +1961,7 @@ function initSafetySimulator() {
 
     applyStaticContent(sc);
     applyFinalVerdict(sc);
+    setMascotBubble('guard-mascot', sc.outcome === 'pass' ? 'zero-reformats' : 'refused', animate);
 
     // Reset wire fills & pulses cleanly
     wires.forEach((w) => {
@@ -1442,7 +2075,147 @@ function initSafetySimulator() {
   }
 }
 
+/* --------------------------------------------------------------------------
+ * Pointer craft: dithered velocity trail, Glide selection box, press sparks
+ * -------------------------------------------------------------------------- */
+const hasFinePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+const SELECTABLE_CARDS = [
+  '.story-beat', '.watch-proof-cell', '.chapter-row', '.stage-shell',
+  '.safety-node', '.safety-pane', '.faq-item',
+  '.cmd-copy-row', '.cmd-chip', '.code-panel', '.diff-pane',
+  '.docs-card', '.docs-step', '.docs-flow-step', '.docs-shortcut-card', '.info-card', '.social-card',
+  '.next-card', '.docs-topic', '.docs-pager__link', '.story-card', '.story-chapter',
+].join(', ');
+
+// 8-bit pixel trail: each lit cell takes the colour of the page beneath it, posterized and low-toned.
+function initCursorTrail() {
+  if (prefersReduced() || !hasFinePointer() || isLiteDevice()) return;
+  const layer = document.createElement('div');
+  layer.className = 'pixel-trail';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  mountPixelTrail(layer, { cellSize: 14, trailSize: 0.028, maxAge: 380, interpolate: 5, clickBurst: true });
+}
+
+// Hovering a card "selects" it the way Glide's editor does; one shared box glides between cards.
+function initCardSelection() {
+  if (!hasFinePointer() || !document.querySelector(SELECTABLE_CARDS)) return;
+
+  const box = document.createElement('div');
+  box.className = 'glide-select';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<span class="glide-select__tag"></span><span class="glide-select__dim"></span><i></i><i></i><i></i><i></i>';
+  document.body.append(box);
+  const tagEl = box.querySelector<HTMLElement>('.glide-select__tag')!;
+  const dimEl = box.querySelector<HTMLElement>('.glide-select__dim')!;
+
+  const PAD = 6;
+  const ease = prefersReduced() ? 1 : 0.3;
+  let target: HTMLElement | null = null;
+  let settled = true;
+  let cur = { x: 0, y: 0, w: 0, h: 0 };
+  let raf = 0;
+  let hideTimer = 0;
+  let dimText = '';
+  let drawn = ''; // last written box geometry: a hovered card is re-measured every frame but rarely moves
+
+  const goalFor = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - PAD, y: r.top - PAD, w: r.width + PAD * 2, h: r.height + PAD * 2 };
+  };
+
+  // Re-measured every frame: cards ride scroll parallax and accordions resize.
+  const tick = () => {
+    if (!target) {
+      raf = 0;
+      return;
+    }
+    const goal = goalFor(target);
+    if (settled) {
+      cur = goal;
+    } else {
+      cur = {
+        x: cur.x + (goal.x - cur.x) * ease,
+        y: cur.y + (goal.y - cur.y) * ease,
+        w: cur.w + (goal.w - cur.w) * ease,
+        h: cur.h + (goal.h - cur.h) * ease,
+      };
+      settled = Math.max(Math.abs(goal.x - cur.x), Math.abs(goal.y - cur.y), Math.abs(goal.w - cur.w), Math.abs(goal.h - cur.h)) < 0.5;
+    }
+    const geometry = `${Math.round(cur.x)},${Math.round(cur.y)},${Math.round(cur.w)},${Math.round(cur.h)}`;
+    if (geometry !== drawn) {
+      drawn = geometry;
+      box.style.transform = `translate(${Math.round(cur.x)}px, ${Math.round(cur.y)}px)`;
+      box.style.width = `${Math.round(cur.w)}px`;
+      box.style.height = `${Math.round(cur.h)}px`;
+    }
+    const nextDim = `${Math.round(goal.w - PAD * 2)} × ${Math.round(goal.h - PAD * 2)}`;
+    if (nextDim !== dimText) dimEl.textContent = dimText = nextDim;
+    raf = requestAnimationFrame(tick);
+  };
+
+  const select = (el: HTMLElement) => {
+    window.clearTimeout(hideTimer);
+    if (target === el) return;
+    if (!target) {
+      cur = goalFor(el); // appear in place instead of sliding in from the last card
+      settled = true;
+    } else {
+      settled = false;
+    }
+    target = el;
+    tagEl.textContent = `${el.tagName.toLowerCase()}.${el.classList[0]}`;
+    box.classList.add('is-on');
+    if (!raf) raf = requestAnimationFrame(tick);
+  };
+
+  const release = () => {
+    window.clearTimeout(hideTimer);
+    if (!target) return;
+    // Short grace period so moving across a gap glides to the next card instead of blinking.
+    hideTimer = window.setTimeout(() => {
+      target = null;
+      box.classList.remove('is-on');
+    }, 140);
+  };
+
+  // Delegated: the innermost card under the pointer wins, so nested cards (a code panel inside a
+  // docs step) hand the selection back and forth, and re-rendered cards keep working.
+  document.addEventListener(
+    'pointerover',
+    (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const card = (event.target as Element | null)?.closest<HTMLElement>(SELECTABLE_CARDS);
+      if (card) select(card);
+      else release();
+    },
+    { passive: true }
+  );
+  document.documentElement.addEventListener('pointerleave', release);
+}
+
+// Every running CSS animation restyles the page each frame, off-screen ones included: at rest the home
+// page's ~150 loops kept ~45% of a CPU core busy. Pause a section's loops while it is out of view
+// (.anim-offscreen in page.css). The header's loops stay live; it never leaves the screen.
+function initAnimationGate() {
+  if (!document.getAnimations || typeof CSSAnimation === 'undefined' || !('IntersectionObserver' in window)) return;
+  const roots = new Set<Element>();
+  for (const anim of document.getAnimations()) {
+    if (!(anim instanceof CSSAnimation) || anim.effect?.getComputedTiming().iterations !== Infinity) continue;
+    // A sky gates its own stars and clouds; top-band skies sit outside any <section>.
+    const root = (anim.effect as KeyframeEffect).target?.closest('.sky-decor, section, footer, [data-anim-root]');
+    if (root) roots.add(root);
+  }
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.target.classList.toggle('anim-offscreen', !entry.isIntersecting)),
+    { rootMargin: '25% 0px' }
+  );
+  roots.forEach((root) => io.observe(root));
+}
+
 // Boot once DOM is ready
+initAnimationGate();
 const lenisInstance = initSmoothScroll();
 initScrollChoreography();
 initAtmosphericClouds();
@@ -1450,6 +2223,10 @@ initSectionParallax();
 initSafetySimulator();
 initVideoPlayers();
 initInteractions(lenisInstance);
+initSectionTrail(lenisInstance);
+initSectionMascots();
 initDocsNavigation();
 initHeaderAndStars();
 initContactForm();
+initCursorTrail();
+initCardSelection();

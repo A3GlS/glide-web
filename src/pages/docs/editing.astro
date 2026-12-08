@@ -1,0 +1,202 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { ARCHITECTURE_PARTS, ADAPTER_SPECS, TAILWIND_PREFIXES } from '../../data/docs';
+const WRITE_FLOW_STEPS = [
+  {
+    num: '01',
+    title: 'Canvas edit',
+    spec: 'batch-edit (file:line:col + expectedDigest)',
+    detail: 'Editor sends one serialized transaction carrying the file SHA-256 digest.',
+  },
+  {
+    num: '02',
+    title: 'Trust & digest gate',
+    spec: 'Session + path + SHA-256 check',
+    detail: 'Verifies 127.0.0.1 session token, workspace boundary, and file/node identity.',
+    refusal: 'Mismatch → STALE_DIGEST / STALE_NODE (disk untouched)',
+  },
+  {
+    num: '03',
+    title: 'Exact source writer',
+    spec: 'AST splice / tag-position patch',
+    detail: 'Mutates only the target token in memory; comments and formatting stay intact.',
+    refusal: 'Dynamic binding → UNSUPPORTED_OPERATION',
+  },
+  {
+    num: '04',
+    title: 'Atomic write & history',
+    spec: 'Temp file → re-check → rename',
+    detail: 'Writes temp file, re-verifies digest, renames atomically, and logs undo history.',
+  },
+  {
+    num: '05',
+    title: 'Live HMR sync',
+    spec: 'status (selectionRemaps) + Vite HMR',
+    detail: 'Returns remapped element coordinates and updates the canvas without reloading.',
+  },
+];
+---
+
+<DocsLayout
+  title="Editing & Safety Docs | Glide AST Write Loop, Adapters & Tailwind Rewriting"
+  description="How Glide turns a canvas edit into an atomic source write: the trust and digest gate, framework adapters, surgical Tailwind rewriting, staged edits and drag."
+  heading="Editing & safety"
+  lede="How a canvas edit becomes an atomic, digest-checked source write, and exactly when Glide refuses one."
+  page="/docs/editing"
+>
+      <!-- 5. Architecture & Write Loop -->
+      <section class="docs-section" id="write-loop" aria-labelledby="h-write-loop">
+        <h2 class="docs-section__title" id="h-write-loop">Architecture & write loop</h2>
+        <p class="docs-prose">
+          Every visual edit flows through a serialized, authenticated transaction server. Files are
+          checked by SHA-256 digest before and after mutation, written to a temp file, and atomically
+          renamed. IDE or agent saves sync back to the canvas via file watcher without reloading the iframe.
+        </p>
+
+        <ol class="docs-flow-diagram" aria-label="Glide edit-to-disk write loop">
+          {WRITE_FLOW_STEPS.map((step, idx) => (
+            <li class="docs-flow-step">
+              <div class="docs-flow-step__rail" aria-hidden="true">
+                <span class="docs-flow-step__num">{step.num}</span>
+                {idx < WRITE_FLOW_STEPS.length - 1 && <span class="docs-flow-step__line"></span>}
+              </div>
+              <div class="docs-flow-step__body">
+                <div class="docs-flow-step__head">
+                  <h3 class="docs-flow-step__title">{step.title}</h3>
+                  <code class="docs-flow-step__spec">{step.spec}</code>
+                </div>
+                <p class="docs-flow-step__detail">{step.detail}</p>
+                {step.refusal && <span class="docs-flow-step__refusal">{step.refusal}</span>}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <ul class="docs-list">
+          <li><strong>Serialized & idempotent:</strong> Transactions run one at a time. Replaying a <code>batchId</code> returns the cached result; different content with the same ID returns <code>TRANSACTION_CONFLICT</code>.</li>
+          <li><strong>Digest & node identity gates:</strong> Every operation sends <code>expectedDigest</code> (SHA-256). JSX targets also include a short content hash to reject stale nodes (<code>STALE_NODE</code>).</li>
+          <li><strong>Path & socket confinement:</strong> Server binds to <code>127.0.0.1</code>, enforces <code>Host</code> and <code>Origin</code> checks, requires a <code>hello</code> session token handshake, and blocks writes into <code>.git</code>, <code>node_modules</code>, symlink escapes, or hard links.</li>
+        </ul>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Subsystem</th>
+                <th scope="col">Role</th>
+                <th scope="col">Package</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ARCHITECTURE_PARTS.map((row) => (
+                <tr>
+                  <td data-label="Subsystem"><strong>{row.part}</strong></td>
+                  <td data-label="Role">{row.role}</td>
+                  <td data-label="Package"><code>{row.location}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Framework Adapters -->
+      <section class="docs-section" id="adapters" aria-labelledby="h-adapters">
+        <h2 class="docs-section__title" id="h-adapters">Framework adapters</h2>
+        <p class="docs-prose">
+          Glide splices only the edited token into your original source text so formatting, quotes, and
+          comments remain intact. Whenever an edit cannot be made cleanly, Glide refuses with
+          <code>UNSUPPORTED_OPERATION</code> and leaves disk untouched.
+        </p>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">File type</th>
+                <th scope="col">Engine</th>
+                <th scope="col">Supported</th>
+                <th scope="col">Refused</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ADAPTER_SPECS.map((row) => (
+                <tr>
+                  <td data-label="File type"><strong>{row.framework}</strong></td>
+                  <td data-label="Engine"><code>{row.engine}</code></td>
+                  <td data-label="Supported">{row.supported}</td>
+                  <td data-label="Refused">{row.refused}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 7. Tailwind Rewriting -->
+      <section class="docs-section" id="tailwind" aria-labelledby="h-tailwind">
+        <h2 class="docs-section__title" id="h-tailwind">Surgical Tailwind rewriting</h2>
+        <p class="docs-prose">
+          Rather than rewriting entire <code>className</code> strings, Glide swaps only the utility token
+          matching the property and variant scope you edited. It reads Tailwind v3 configs and v4
+          <code>@theme</code> tokens to emit theme classes (<code>bg-brand-500</code>, <code>p-4</code>)
+          when values match, and bracketed arbitrary values (<code>w-[360px]</code>) otherwise.
+        </p>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Property</th>
+                <th scope="col">Prefix</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TAILWIND_PREFIXES.map((row) => (
+                <tr>
+                  <td data-label="Property">{row.prop}</td>
+                  <td data-label="Prefix"><code>{row.prefix}</code></td>
+                  <td data-label="Before"><code>{row.oldToken}</code></td>
+                  <td data-label="After"><code>{row.nextToken}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="docs-list">
+          <li><strong>Variant scoping:</strong> Base edits never strip responsive (<code>sm:</code>–<code>2xl:</code>) or state variants (<code>hover:</code>, <code>focus:</code>, <code>focus-visible:</code>, <code>active:</code>, <code>disabled:</code>).</li>
+          <li><strong>Class expressions (JSX):</strong> Edits unconditional classes inside <code>cn(...)</code>, <code>clsx(...)</code>, <code>cva(...)</code>, and template literals. For shared components, choose target scope: component definition, single usage, or a specific <code>cva</code> variant.</li>
+        </ul>
+      </section>
+
+      <!-- 8. Staged Edits & Drag -->
+      <section class="docs-section" id="staged-edits" aria-labelledby="h-staged-edits">
+        <h2 class="docs-section__title" id="h-staged-edits">Staged edits & drag layout</h2>
+
+        <div class="docs-two-col">
+          <div class="docs-card">
+            <h3>Instant mode</h3>
+            <p>
+              Each canvas change previews immediately and commits to source after a short settle delay,
+              updating live via Vite HMR.
+            </p>
+          </div>
+          <div class="docs-card">
+            <h3>Staged mode</h3>
+            <p>
+              Buffers changes across elements with a Before / After toggle. Clicking Apply sends one
+              all-or-nothing <code>batch-edit</code> transaction; Discard clears preview styles cleanly.
+            </p>
+          </div>
+        </div>
+
+        <ul class="docs-list">
+          <li><strong>Layout-safe drag & resize:</strong> Previews live with zero disk writes during drag. On release, writes layout styles (Tailwind classes or inline styles) and adds <code>position: relative</code> for normal-flow nodes so flex/grid flow never collapses.</li>
+          <li><strong>Pasteboard drafts:</strong> Moving an element off-canvas wraps it as <code>{'{false && <div data-gl-workspace-id="..." ...>}'}</code>. It never renders; do not delete it as dead code.</li>
+          <li><strong>No sidecar file:</strong> Glide does not create or require <code>glide-positions.json</code>.</li>
+        </ul>
+      </section>
+</DocsLayout>

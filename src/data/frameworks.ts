@@ -174,47 +174,151 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
   },
 ];
 
+export interface VideoChapterDiffLine {
+  kind: 'ctx' | 'del' | 'add' | 'refuse';
+  text: string;
+}
+
 export interface VideoChapter {
   id: string;
+  step: string;
   timeLabel: string;
   start: number;
   end: number;
   title: string;
+  file: string;
+  diffMeta: string;
+  deliveryBadge: string;
+  headline: string;
   detail: string;
+  deliveredNote: string;
+  diff: VideoChapterDiffLine[];
+  tone: 'write' | 'refuse';
+  proofId: 'targeting' | 'splice' | 'expressions' | 'guard';
 }
 
 export const WATCH_CODE_CHAPTERS: VideoChapter[] = [
   {
     id: 'color',
+    step: '01',
     timeLabel: '0:00',
     start: 0,
-    end: 6.4,
+    end: 7.6,
     title: 'Color token',
-    detail: 'Updates only text-brand-500 in App.tsx.',
+    file: 'App.tsx:24',
+    diffMeta: '1 token swapped · 0 reformats',
+    deliveryBadge: '1 TOKEN SWAPPED',
+    headline: 'Click a swatch, rewrite one Tailwind class',
+    detail: 'Updates only text-brand-500 on <h1> in App.tsx. No inline style dump.',
+    deliveredNote: 'Spliced directly into className — siblings and layout classes untouched.',
+    diff: [
+      { kind: 'ctx', text: '  <h1 className="mt-4 text-5xl md:text-6xl' },
+      { kind: 'ctx', text: '    font-bold tracking-tight' },
+      { kind: 'del', text: '-   text-slate-900">Building Glide.</h1>' },
+      { kind: 'add', text: '+   text-brand-500">Building Glide.</h1>' },
+    ],
+    tone: 'write',
+    proofId: 'targeting',
   },
   {
     id: 'class',
-    timeLabel: '0:06',
-    start: 6.4,
-    end: 9.8,
+    step: '02',
+    timeLabel: '0:08',
+    start: 7.6,
+    end: 13.2,
     title: 'Exact class',
-    detail: 'Rewrites md:text-7xl; comments stay intact.',
+    file: 'App.tsx:24',
+    diffMeta: 'md: prefix isolated · comments kept',
+    deliveryBadge: 'VARIANTS PRESERVED',
+    headline: 'Change md: size without touching base classes',
+    detail: 'Rewrites only md:text-7xl; text-5xl, font-bold, and comments stay intact.',
+    deliveredNote: 'Responsive prefix updated in place without stripping mobile base tokens.',
+    diff: [
+      { kind: 'ctx', text: '  {/* Hero headline */}' },
+      { kind: 'ctx', text: '  <h1 className="mt-4 text-5xl' },
+      { kind: 'del', text: '-   md:text-6xl font-bold tracking-tight' },
+      { kind: 'add', text: '+   md:text-7xl font-bold tracking-tight' },
+    ],
+    tone: 'write',
+    proofId: 'splice',
   },
   {
     id: 'scope',
-    timeLabel: '0:10',
-    start: 9.8,
-    end: 15.0,
+    step: '03',
+    timeLabel: '0:13',
+    start: 13.2,
+    end: 18.0,
     title: 'Component scope',
-    detail: 'Targets one usage, definition, or variant.',
+    file: 'Button.tsx:18',
+    diffMeta: 'cva() size.lg variant targeted',
+    deliveryBadge: 'CVA VARIANT TARGETED',
+    headline: 'Edit one usage or every lg button at once',
+    detail: 'Pick this instance, component definition, or the cva size.lg variant.',
+    deliveredNote: 'Scope picker routes the edit straight to Button.tsx instead of duplicating overrides.',
+    diff: [
+      { kind: 'ctx', text: '  size: {' },
+      { kind: 'ctx', text: "    sm: 'h-8 px-3 text-sm'," },
+      { kind: 'del', text: "-   lg: 'h-12 px-6 text-base'," },
+      { kind: 'add', text: "+   lg: 'h-12 px-6 text-lg'," },
+    ],
+    tone: 'write',
+    proofId: 'expressions',
   },
   {
     id: 'refuse',
-    timeLabel: '0:15',
-    start: 15.0,
+    step: '04',
+    timeLabel: '0:18',
+    start: 18.0,
     end: 24.5,
-    title: 'Refusal and frameworks',
-    detail: 'Refuses unsafe edits across four frameworks.',
+    title: 'Layout & safe refusal',
+    file: 'App.tsx:25',
+    diffMeta: 'layout written · ambiguous text blocked',
+    deliveryBadge: '0 BYTES ON REFUSAL',
+    headline: 'Write exact layout — refuse ambiguous targets',
+    detail: 'Writes left-[48px] cleanly, then blocks multi-node text edits before disk write.',
+    deliveredNote: 'Ambiguous multi-node edits halt cleanly so Glide never corrupts source.',
+    diff: [
+      { kind: 'ctx', text: '  <p className="mt-6 text-xl text-slate-600' },
+      { kind: 'add', text: '+   left-[48px] top-[0px] relative">' },
+      { kind: 'ctx', text: '    Design visually. Ship real source code.</p>' },
+      { kind: 'refuse', text: '! REFUSED · no unique text target (0 bytes)' },
+    ],
+    tone: 'refuse',
+    proofId: 'guard',
+  },
+];
+
+export interface WatchProofItem {
+  id: 'targeting' | 'splice' | 'expressions' | 'guard';
+  label: string;
+  metric: string;
+  detail: string;
+}
+
+export const WATCH_PROOFS: WatchProofItem[] = [
+  {
+    id: 'targeting',
+    label: 'Exact targeting',
+    metric: 'File · Line · Col',
+    detail: 'Stamps exact source span and JSX node hash before every write.',
+  },
+  {
+    id: 'splice',
+    label: 'Zero-drift splice',
+    metric: '0 reformats',
+    detail: 'Replaces only the edited token; quotes, comments, and md: prefixes stay.',
+  },
+  {
+    id: 'expressions',
+    label: 'Class expressions',
+    metric: 'cn · clsx · cva',
+    detail: 'Edits helper calls, variants, and static template strings natively.',
+  },
+  {
+    id: 'guard',
+    label: 'Refusal & loopback',
+    metric: 'SHA-256 · 127.0.0.1',
+    detail: 'Blocks stale files and ambiguous targets with session-token isolation.',
   },
 ];
 

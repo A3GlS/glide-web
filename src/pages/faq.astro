@@ -1,0 +1,205 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CloudHorizon from '../components/CloudHorizon.astro';
+import CopyIcon from '../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../components/SectionTrail.astro';
+import { FAQ_GROUPS } from '../data/faq';
+import '../styles/faq.css';
+
+const SITE = 'https://www.glidesrc.com';
+const total = FAQ_GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+const FAQ_META: Record<string, Pick<SectionStop, 'label' | 'icon' | 'hi' | 'mid' | 'lo'>> = {
+  basics: { label: 'Basics', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
+  setup: { label: 'Setup', icon: 'npm', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  editing: { label: 'Code', icon: 'splice', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  workspace: { label: 'Canvas', icon: 'target', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  agents: { label: 'MCP', icon: 'mcp', hi: '#fb7185', mid: '#e11d48', lo: '#9f1239' },
+  security: { label: 'Safety', icon: 'shield', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  troubleshooting: { label: 'Fix', icon: 'braces', hi: '#2dd4bf', mid: '#0d9488', lo: '#115e59' },
+  project: { label: 'Repo', icon: 'github', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+};
+
+const FAQ_SECTIONS: SectionStop[] = FAQ_GROUPS.map((g, i) => ({
+  id: g.id,
+  num: `0${i + 1}`,
+  ...(FAQ_META[g.id] ?? { label: g.title, icon: 'star', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' }),
+}));
+
+const FAQ_GRAPH = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${SITE}/faq#page`,
+    url: `${SITE}/faq`,
+    mainEntity: FAQ_GROUPS.flatMap((g) =>
+      g.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      }))
+    ),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'FAQ', item: `${SITE}/faq` },
+    ],
+  },
+];
+---
+
+<Layout
+  title="Glide FAQ | Setup, Frameworks, Safety, AI Agents & Troubleshooting"
+  description={`${total} answers about Glide: what it is, setup and framework support, how edits reach your source, security and privacy, AI agents over MCP, and troubleshooting.`}
+  jsonLd={FAQ_GRAPH}
+>
+  <SiteHeader active="faq" />
+
+  <main id="main">
+    <SectionTrail items={FAQ_SECTIONS} />
+    <section class="band-night faq-hero" aria-labelledby="faq-page-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <h1 class="faq-hero__title" id="faq-page-heading">Questions, answered.</h1>
+        <p class="faq-hero__lede">
+          Everything people ask about Glide, from what it is to why it refused an edit. Type to filter, or jump
+          to a topic.
+        </p>
+        <div class="faq-search">
+          <input
+            class="faq-search__input"
+            id="faq-filter"
+            type="search"
+            placeholder={`Search ${total} questions...`}
+            aria-label="Search the FAQ"
+            aria-controls="faq-groups"
+            autocomplete="off"
+          />
+          <span class="faq-search__count" id="faq-count" aria-live="polite"></span>
+        </div>
+        <nav class="faq-topics" aria-label="FAQ topics">
+          {FAQ_GROUPS.map((g) => (
+            <a class="faq-topics__link" href={`#${g.id}`}>
+              {g.title}
+              <span class="faq-topics__n">{g.items.length}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <section class="band-ice faq-body" aria-label="Frequently asked questions">
+      <PixelSkyDecor variant="ice" />
+      <div class="container faq-body__inner" id="faq-groups">
+        {FAQ_GROUPS.map((g) => (
+          <section class="faq-group" id={g.id} aria-labelledby={`${g.id}-title`} data-faq-group>
+            <h2 class="faq-group__title" id={`${g.id}-title`}>{g.title}</h2>
+            <div class="faq-list">
+              {g.items.map((item) => (
+                <details class="faq-item" id={item.id} data-faq-item>
+                  <summary class="faq-item__q">
+                    <span>{item.q}</span>
+                    <span class="faq-item__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="faq-item__a">
+                    <p>{item.a}</p>
+                    {item.cmd && (
+                      <button class="cmd-copy-row" type="button" data-copy={item.cmd} data-copy-label={item.cmd}>
+                        <span class="cmd-copy-row__code">{item.cmd}</span>
+                        <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+                      </button>
+                    )}
+                    {item.link && (
+                      <a
+                        class="faq-item__link"
+                        href={item.link.href}
+                        {...(item.link.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {item.link.label} →
+                      </a>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+        <p class="faq-empty" id="faq-empty" hidden>
+          No question matches that. <a href="/contact">Ask it on the Contact page</a> and it may end up here.
+        </p>
+      </div>
+    </section>
+
+    <section class="band-close" aria-labelledby="faq-close-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="faq-close-heading">Still have a question?</h2>
+          <p class="close-lede">Ask directly, or go deeper in the docs.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn" href="/contact">Ask a question</a>
+          <a class="btn btn--quiet" href="/docs">Read the docs</a>
+          <a class="btn btn--quiet" href="/install">Install Glide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</Layout>
+
+<script>
+  const input = document.getElementById('faq-filter') as HTMLInputElement | null;
+  const count = document.getElementById('faq-count');
+  const empty = document.getElementById('faq-empty');
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-group]'));
+  const items = Array.from(document.querySelectorAll<HTMLDetailsElement>('[data-faq-item]'));
+  const haystack = new Map(items.map((d) => [d, (d.textContent || '').toLowerCase()]));
+
+  const apply = () => {
+    const words = (input?.value || '').toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    items.forEach((d) => {
+      const text = haystack.get(d) || '';
+      const match = words.every((w) => text.includes(w));
+      d.hidden = !match;
+      // Open matches while searching so the answer is visible; close them again when cleared.
+      d.open = words.length > 0 && match;
+      if (match) shown++;
+    });
+    groups.forEach((g) => {
+      g.hidden = !g.querySelector('[data-faq-item]:not([hidden])');
+    });
+    if (empty) empty.hidden = shown > 0;
+    if (count) count.textContent = words.length ? `${shown} of ${items.length}` : '';
+  };
+
+  input?.addEventListener('input', apply);
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      input.value = '';
+      apply();
+    }
+  });
+
+  // Deep links (/faq#nextjs) open the matching answer.
+  const openFromHash = () => {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+</script>

@@ -16,8 +16,16 @@ export const GET: APIRoute = () => {
 - MCP server install: \`npx -y @srivarsank/glide mcp install --agent all\`
 
 ## Key Pages
-- [Home](${SITE}/): Live video demos, v3.1 workspace captures (Live Preview, Breakpoints, Code & Assets, Editor Map), interactive Tailwind AST diff preview, Vite & Next.js install, AI prompts, and FAQ
-- [Documentation](${SITE}/docs): Full setup for React/Next.js/Vue/Svelte/Astro/HTML, frozen artboards & Live Preview, animations/effects/assets/code panel, architecture, adapter matrix, Tailwind rewriting, 18 MCP tools, component registry, and error codes
+- [Home](${SITE}/): Live video demos, v3.1 workspace captures (Live Preview, Breakpoints, Code & Assets, Editor Map), interactive Tailwind AST diff preview, and FAQ
+- [About](${SITE}/about): What Glide is in plain language, the idea behind it, the release timeline, and who builds it
+- [Install](${SITE}/install): npm/pnpm/yarn/bun, Vite, Astro and Next.js setup, agent skills, MCP setup for Claude Code, Cursor and Codex, AI setup prompts, standalone proxy and GitHub Packages
+- [FAQ](${SITE}/faq): Answers on setup, framework support, how edits reach source, security and privacy, AI agents over MCP, and troubleshooting
+- [Documentation](${SITE}/docs): Topic index for the docs pages below
+- [Visual workspace](${SITE}/docs/workspace): Frozen artboards, Live Preview, layers, animations, effects, assets, code panel, keyboard shortcuts
+- [Editing & safety](${SITE}/docs/editing): AST write loop, framework adapter matrix, Tailwind rewriting, staged edits
+- [AI agents & MCP](${SITE}/docs/agents): Agent skills, MCP server and 18 tools, component registry
+- [Configuration](${SITE}/docs/configuration): glide.config and remoteAccess
+- [Troubleshooting](${SITE}/docs/troubleshooting): Error codes and fixes
 - [Contact & Contribute](${SITE}/contact): Open-source contribution guide, mailto composer, and maintainer links
 - [Full LLM Documentation](${SITE}/llms-full.txt): Complete single-file technical reference and AI installation prompts
 

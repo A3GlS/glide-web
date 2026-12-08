@@ -1,9 +1,11 @@
 ---
 interface Props {
   variant?: 'hero' | 'ice' | 'night';
+  /** Mirror the night sky so repeated night bands don't share one star layout. */
+  mirror?: boolean;
 }
 
-const { variant = 'hero' } = Astro.props;
+const { variant = 'hero', mirror = false } = Astro.props;
 ---
 
 {variant === 'hero' && (
@@ -142,13 +144,13 @@ const { variant = 'hero' } = Astro.props;
 )}
 
 {variant === 'ice' && (
-  <div class="sky-decor sky-decor--ice" aria-hidden="true">
+  <div class:list={['sky-decor sky-decor--ice', { 'sky-decor--mirror': mirror }]} aria-hidden="true">
     <svg class="px-sparkle px-sparkle--a" style="top: 42px; right: 5%;" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
       <rect x="4" y="0" width="1" height="9" fill="#16171C" />
       <rect x="0" y="4" width="9" height="1" fill="#16171C" />
       <rect x="3" y="3" width="3" height="3" fill="#16171C" />
     </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top: 86px; left: 3%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+    <svg class="px-sparkle px-sparkle--b" style="top: 22px; left: 2.2%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
       <rect x="3" y="0" width="1" height="7" fill="#5C606C" />
       <rect x="0" y="3" width="7" height="1" fill="#5C606C" />
       <rect x="2" y="2" width="3" height="3" fill="#5C606C" />
@@ -159,32 +161,34 @@ const { variant = 'hero' } = Astro.props;
       <rect x="2" y="2" width="3" height="3" fill="#16171C" />
     </svg>
     <span class="px-star px-star--indigo" style="top: 160px; right: 2.5%;"></span>
+    <span class="px-star px-star--indigo px-star--lg" style="top: 38%; left: 3%;"></span>
+    <span class="px-star px-star--indigo" style="top: 66%; right: 2.8%;"></span>
     <span class="px-star px-star--indigo" style="bottom: 92px; left: 2.5%;"></span>
 
-    <!-- Daylight ash sky drifting clouds (gentle opacity keeps black text >= 10:1 contrast) -->
-    <div class="sky-cloud-parallax sky-cloud--ice-far" data-cloud-depth="0.25" style="top: 32px;">
+    <!-- Daylight ash sky drifting clouds (framed above & beside content so ink stays >= 12:1 contrast) -->
+    <div class="sky-cloud-parallax sky-cloud--ice-far" data-cloud-depth="0.22" style="top: 16px;">
       <div class="sky-cloud-wind">
         <div class="sky-cloud-track" style="--drift-dur: 86s; --drift-delay: -19s;">
           <div class="sky-cloud-body" style="--bob-dur: 17s; --bob-delay: -5s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="112" height="70" alt="" loading="lazy" decoding="async" />
+            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="106" height="66" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--ice-mid" data-cloud-depth="0.54" style="top: 168px;">
+    <div class="sky-cloud-parallax sky-cloud--ice-mid" data-cloud-depth="0.48" style="top: 44%;">
       <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 62s; --drift-delay: -44s;">
+        <div class="sky-cloud-track" style="--drift-dur: 64s; --drift-delay: -44s;">
           <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -1s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud-light.svg" width="138" height="87" alt="" loading="lazy" decoding="async" />
+            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud-light.svg" width="128" height="80" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--ice-far sky-cloud--hide-sm" data-cloud-depth="0.34" style="bottom: 52px;">
+    <div class="sky-cloud-parallax sky-cloud--ice-far sky-cloud--hide-sm" data-cloud-depth="0.30" style="bottom: 18px;">
       <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 74s; --drift-delay: -12s;">
+        <div class="sky-cloud-track" style="--drift-dur: 76s; --drift-delay: -12s;">
           <div class="sky-cloud-body" style="--bob-dur: 19s; --bob-delay: -8s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="124" height="78" alt="" loading="lazy" decoding="async" />
+            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="116" height="72" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -193,16 +197,23 @@ const { variant = 'hero' } = Astro.props;
 )}
 
 {variant === 'night' && (
-  <div class="sky-decor sky-decor--night" aria-hidden="true">
+  <div class:list={['sky-decor sky-decor--night', { 'sky-decor--mirror': mirror }]} aria-hidden="true">
     <span class="px-star" style="top: 18px; left: 8%;"></span>
     <span class="px-star px-star--cyan" style="top: 28px; left: 46%;"></span>
     <span class="px-star" style="top: 20px; right: 14%;"></span>
+    <span class="px-star px-star--lg" style="top: 42%; left: 3.2%;"></span>
+    <span class="px-star px-star--cyan" style="top: 56%; right: 4.5%;"></span>
     <span class="px-star px-star--pink" style="bottom: 24px; left: 22%;"></span>
     <span class="px-star" style="bottom: 22px; right: 6%;"></span>
     <svg class="px-sparkle px-sparkle--a" style="top: 22px; right: 4.5%;" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
       <rect x="4" y="0" width="1" height="9" fill="#FFFFFF" />
       <rect x="0" y="4" width="9" height="1" fill="#FFFFFF" />
       <rect x="3" y="3" width="3" height="3" fill="#D4D7DF" />
+    </svg>
+    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top: 48%; right: 3%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <rect x="3" y="0" width="1" height="7" fill="#5AD0F0" />
+      <rect x="0" y="3" width="7" height="1" fill="#5AD0F0" />
+      <rect x="2" y="2" width="3" height="3" fill="#D4D7DF" />
     </svg>
     <svg class="px-sparkle px-sparkle--b" style="bottom: 26px; left: 3.5%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
       <rect x="3" y="0" width="1" height="7" fill="#9EA2AE" />
@@ -224,6 +235,15 @@ const { variant = 'hero' } = Astro.props;
         <div class="sky-cloud-track" style="--drift-dur: 60s; --drift-delay: -16s;">
           <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -6s;">
             <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud.svg" width="128" height="80" alt="" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sky-cloud-parallax sky-cloud--far sky-cloud--hide-sm" data-cloud-depth="0.34" style="bottom: 24px;">
+      <div class="sky-cloud-wind">
+        <div class="sky-cloud-track" style="--drift-dur: 74s; --drift-delay: -28s;">
+          <div class="sky-cloud-body" style="--bob-dur: 19s; --bob-delay: -9s;">
+            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="98" height="62" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>

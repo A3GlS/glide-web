@@ -1,0 +1,455 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import CopyIcon from '../components/CopyIcon.astro';
+import PixelTile, { type PixelTileName } from '../components/PixelTile.astro';
+import { FRAMEWORK_SETUPS, GLIDE_INSTALL_PROMPT, GLIDE_SKILLS_PROMPT, AGENT_COMMANDS } from '../data/frameworks';
+import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE } from '../data/docs';
+---
+
+<DocsLayout
+  title="Install Glide | npm, Vite, Astro, Next.js, Agent Skills & MCP Setup"
+  description="Every command to install @srivarsank/glide v3.1.0: npm, pnpm, yarn and bun, Vite, Astro and Next.js snippets, agent skills, MCP setup for Claude Code, Cursor and Codex, and AI setup prompts."
+  heading="Install Glide"
+  lede="One devDependency, one plugin line, one URL. Every command on this page copies on click, from the first npm install to wiring Glide into your AI agent over MCP."
+  page="/install"
+>
+      <!-- 1. Quick Start -->
+      <section class="docs-section" id="quick-start" aria-labelledby="h-quick-start">
+        <h2 class="docs-section__title" id="h-quick-start">Quick start</h2>
+        <p class="docs-prose">
+          Glide runs locally on your existing Vite dev server (Node.js <code>22.22+</code>, Vite <code>6</code>,
+          <code>7</code>, or <code>8</code>). It stamps each rendered element with its file, line, and column in
+          development only. Production builds ship zero Glide code or attributes.
+        </p>
+
+        <ol class="docs-steps">
+          <li class="docs-step">
+            <div class="docs-step__head">
+              <span class="docs-step__num">01</span>
+              <h3 class="docs-step__title">Install as a devDependency</h3>
+            </div>
+            <div data-switch="docs-pm">
+              <div class="tablist" role="tablist" aria-label="Package manager">
+                {PACKAGE_MANAGERS.map((pm, idx) => (
+                  <button
+                    class="tab-btn"
+                    type="button"
+                    role="tab"
+                    id={`tab-pm-${pm.id}`}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    aria-controls={`panel-pm-${pm.id}`}
+                    tabindex={idx === 0 ? '0' : '-1'}
+                  >
+                    {pm.label}
+                  </button>
+                ))}
+              </div>
+              {PACKAGE_MANAGERS.map((pm, idx) => (
+                <div
+                  role="tabpanel"
+                  id={`panel-pm-${pm.id}`}
+                  aria-labelledby={`tab-pm-${pm.id}`}
+                  hidden={idx !== 0}
+                >
+                  <button
+                    class="cmd-copy-row"
+                    type="button"
+                    data-copy={pm.cmd}
+                    data-copy-label={pm.cmd}
+                  >
+                    <span class="cmd-copy-row__code">{pm.cmd}</span>
+                    <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </li>
+
+          <li class="docs-step">
+            <div class="docs-step__head">
+              <span class="docs-step__num">02</span>
+              <h3 class="docs-step__title">Register glideSourceStamping() in Vite or Astro</h3>
+            </div>
+            <p class="docs-prose">
+              Import <code>glideSourceStamping</code> from <code>@srivarsank/glide/vite-plugin</code> (not
+              <code>{'{ glide }'}</code>) and append it to your existing plugin array without removing your
+              framework plugin. See <a href="#frameworks">Framework setup</a> below for exact snippets.
+            </p>
+          </li>
+
+          <li class="docs-step">
+            <div class="docs-step__head">
+              <span class="docs-step__num">03</span>
+              <h3 class="docs-step__title">Ignore the generated component index</h3>
+            </div>
+            <button
+              class="cmd-copy-row"
+              type="button"
+              data-copy="glide-components.json"
+              data-copy-label="glide-components.json"
+            >
+              <span class="cmd-copy-row__code">glide-components.json</span>
+              <span class="cmd-copy-row__tag" data-copy-state>Copy .gitignore line</span>
+            </button>
+          </li>
+
+          <li class="docs-step">
+            <div class="docs-step__head">
+              <span class="docs-step__num">04</span>
+              <h3 class="docs-step__title">Start your dev server and open /__glide/</h3>
+            </div>
+            <div class="docs-cmd-stack">
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy="npm run dev"
+                data-copy-label="npm run dev"
+              >
+                <span class="cmd-copy-row__code">npm run dev</span>
+                <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+              </button>
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy="http://127.0.0.1:5173/__glide/"
+                data-copy-label="http://127.0.0.1:5173/__glide/"
+              >
+                <span class="cmd-copy-row__code">http://127.0.0.1:5173/__glide/</span>
+                <span class="cmd-copy-row__tag" data-copy-state>Copy editor URL</span>
+              </button>
+            </div>
+            <div class="docs-callout">
+              <strong>Origin isolation:</strong> Open the printed <code>127.0.0.1</code> address rather than
+              <code>localhost</code>. The editor lives on <code>127.0.0.1</code> while the preview iframe loads
+              your app on <code>localhost</code>, keeping app scripts isolated from the editor session.
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 2. Framework Setup -->
+      <section class="docs-section" id="frameworks" aria-labelledby="h-frameworks">
+        <h2 class="docs-section__title" id="h-frameworks">Framework &amp; Next.js setup</h2>
+        <p class="docs-prose">
+          Pick your stack and click anywhere in the code block to copy the exact Vite, Astro, or
+          Next.js standalone setup. Next.js dev servers work without a Vite plugin using React owner
+          stacks and dev source maps; Vue, Svelte, Astro, and production builds require
+          <code>glideSourceStamping()</code>.
+        </p>
+
+        <div data-switch="docs-frameworks">
+          <div class="tablist" role="tablist" aria-label="Framework setup snippets">
+            {FRAMEWORK_SETUPS.map((fw, index) => (
+              <button
+                class="tab-btn"
+                type="button"
+                role="tab"
+                id={`tab-doc-fw-${fw.id}`}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`panel-doc-fw-${fw.id}`}
+                tabindex={index === 0 ? '0' : '-1'}
+              >
+                <PixelTile name={fw.id as PixelTileName} size={18} />
+                <span>{fw.label}</span>
+              </button>
+            ))}
+          </div>
+
+          {FRAMEWORK_SETUPS.map((fw, index) => (
+            <div
+              class="code-panel"
+              role="tabpanel"
+              id={`panel-doc-fw-${fw.id}`}
+              aria-labelledby={`tab-doc-fw-${fw.id}`}
+              hidden={index !== 0}
+            >
+              <div class="code-panel__bar">
+                <span class="code-panel__file">{fw.filename}</span>
+                <button
+                  class="code-panel__copy"
+                  type="button"
+                  data-copy={fw.code}
+                  data-copy-label={`${fw.label} ${fw.filename}`}
+                  aria-label={`Copy ${fw.label} ${fw.filename}`}
+                  title="Copy code"
+                >
+                  <CopyIcon />
+                </button>
+              </div>
+              <pre
+                data-copy-code={fw.code}
+                data-copy-label={`${fw.label} ${fw.filename}`}
+                title="Click to copy snippet"
+              ><code>{fw.code}</code></pre>
+              <div class="code-panel__foot">
+                <button
+                  class="cmd-inline"
+                  type="button"
+                  data-copy={fw.runCmd || 'npm run dev'}
+                  data-copy-label={fw.runCmd || 'npm run dev'}
+                >
+                  <span>{fw.runLabel || 'Run'}</span>
+                  <code>{fw.runCmd || 'npm run dev'}</code>
+                </button>
+                <button
+                  class="cmd-inline"
+                  type="button"
+                  data-copy={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
+                  data-copy-label={fw.openCmd || 'http://127.0.0.1:5173/__glide/'}
+                >
+                  <span>{fw.openLabel || 'Open'}</span>
+                  <code>{fw.openDisplay || '127.0.0.1:5173/__glide/'}</code>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <h3 class="docs-section__sub">What Glide can edit</h3>
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">File type</th>
+                <th scope="col">Styles, text, attrs</th>
+                <th scope="col">Structure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="File type">JSX / TSX</td><td data-label="Styles, text, attrs">Yes</td><td data-label="Structure">Full (+ group, paste)</td></tr>
+              <tr><td data-label="File type">Vue, Svelte, Astro</td><td data-label="Styles, text, attrs">Yes</td><td data-label="Structure">Insert, delete, move</td></tr>
+              <tr><td data-label="File type">Plain HTML</td><td data-label="Styles, text, attrs">Yes</td><td data-label="Structure">Insert, delete, move</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. Agent skills & MCP -->
+      <section class="docs-section" id="agent-setup" aria-labelledby="h-agent-setup">
+        <h2 class="docs-section__title" id="h-agent-setup">Agent skills &amp; MCP setup</h2>
+        <p class="docs-prose">
+          Give Claude Code, Cursor, Codex, or Antigravity eyes on your canvas. Install the bundled skills,
+          register the MCP server, then click any element in Glide and ask your agent about it.
+        </p>
+
+        <div class="docs-cmd-stack">
+          {AGENT_COMMANDS.map((item) => (
+            <button
+              class="cmd-copy-row"
+              type="button"
+              data-copy={item.command}
+              data-copy-label={item.command}
+              aria-label={`Copy ${item.label}: ${item.command}`}
+            >
+              <span class="cmd-copy-row__code">{item.command}</span>
+              <span class="cmd-copy-row__tag" data-copy-state>{item.label}</span>
+            </button>
+          ))}
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="codex mcp add glide -- npx -y @srivarsank/glide mcp"
+            data-copy-label="Codex MCP add command"
+          >
+            <span class="cmd-copy-row__code">codex mcp add glide -- npx -y @srivarsank/glide mcp</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Codex CLI</span>
+          </button>
+        </div>
+
+        <h3 class="docs-section__sub">Verify the setup</h3>
+        <div class="docs-cmd-stack">
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/verify-setup.mjs"
+            data-copy-label="verify-setup.mjs"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/verify-setup.mjs</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+        </div>
+        <p class="docs-prose">
+          What each skill does and the full list of 18 MCP tools live in <a href="/docs/agents">AI agents &amp; MCP</a>.
+        </p>
+      </section>
+
+      <!-- 3. AI Setup Prompts -->
+      <section class="docs-section" id="ai-prompts" aria-labelledby="h-ai-prompts">
+        <h2 class="docs-section__title" id="h-ai-prompts">AI setup prompts</h2>
+        <p class="docs-prose">
+          Paste either prompt into Claude Code, Cursor, Antigravity, Codex, Windsurf, or Copilot. Both
+          prompts include preflight checks, exact export names, lockfile detection, and verification gates.
+        </p>
+
+        <div class="prompt-quick-row">
+          <button
+            class="btn btn--quiet"
+            type="button"
+            data-copy={GLIDE_INSTALL_PROMPT}
+            data-copy-label="Glide Install prompt"
+          >
+            Copy install prompt
+          </button>
+          <button
+            class="btn btn--quiet"
+            type="button"
+            data-copy={GLIDE_SKILLS_PROMPT}
+            data-copy-label="Glide Skills + MCP prompt"
+          >
+            Copy skills + MCP prompt
+          </button>
+        </div>
+
+        <div data-switch="docs-prompts">
+          <div class="tablist" role="tablist" aria-label="Optimized AI agent prompts">
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-doc-prompt-install"
+              aria-selected="true"
+              aria-controls="panel-doc-prompt-install"
+              tabindex="0"
+            >
+              Install Glide prompt
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              id="tab-doc-prompt-skills"
+              aria-selected="false"
+              aria-controls="panel-doc-prompt-skills"
+              tabindex="-1"
+            >
+              Skills + MCP prompt
+            </button>
+          </div>
+
+          <div
+            class="code-panel"
+            role="tabpanel"
+            id="panel-doc-prompt-install"
+            aria-labelledby="tab-doc-prompt-install"
+          >
+            <div class="code-panel__bar">
+              <span class="code-panel__file">prompt: install-glide.md</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={GLIDE_INSTALL_PROMPT}
+                data-copy-label="Glide Install prompt"
+              >
+                Copy prompt
+              </button>
+            </div>
+            <pre
+              class="prompt-code"
+              data-copy-code={GLIDE_INSTALL_PROMPT}
+              data-copy-label="Glide Install prompt"
+              title="Click to copy prompt"
+            ><code>{GLIDE_INSTALL_PROMPT}</code></pre>
+          </div>
+
+          <div
+            class="code-panel"
+            role="tabpanel"
+            id="panel-doc-prompt-skills"
+            aria-labelledby="tab-doc-prompt-skills"
+            hidden
+          >
+            <div class="code-panel__bar">
+              <span class="code-panel__file">prompt: install-glide-skills-mcp.md</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={GLIDE_SKILLS_PROMPT}
+                data-copy-label="Glide Skills + MCP prompt"
+              >
+                Copy prompt
+              </button>
+            </div>
+            <pre
+              class="prompt-code"
+              data-copy-code={GLIDE_SKILLS_PROMPT}
+              data-copy-label="Glide Skills + MCP prompt"
+              title="Click to copy prompt"
+            ><code>{GLIDE_SKILLS_PROMPT}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Other install methods -->
+      <section class="docs-section" id="other-methods" aria-labelledby="h-other-methods">
+        <h2 class="docs-section__title" id="h-other-methods">Standalone &amp; GitHub Packages</h2>
+        <h3 class="docs-section__sub" id="standalone">Standalone proxy mode</h3>
+        <p class="docs-prose">
+          If you prefer running the editor in a second terminal on port <code>7777</code> instead of
+          <code>/__glide/</code>, start your dev server and launch Glide separately. Keep
+          <code>glideSourceStamping()</code> enabled in Vite so elements stay stamped.
+        </p>
+        <div class="docs-cmd-stack">
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npx @srivarsank/glide"
+            data-copy-label="npx @srivarsank/glide"
+          >
+            <span class="cmd-copy-row__code">npx @srivarsank/glide</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Auto-detect port</span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npx @srivarsank/glide 4321"
+            data-copy-label="npx @srivarsank/glide 4321"
+          >
+            <span class="cmd-copy-row__code">npx @srivarsank/glide 4321</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Target custom port</span>
+          </button>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel__bar">
+            <span class="code-panel__file">vite.config.ts (stamping only)</span>
+            <button
+              class="code-panel__copy"
+              type="button"
+              data-copy={PLUGIN_OPTIONS_EXAMPLE}
+              data-copy-label="stamping-only plugin config"
+              aria-label="Copy stamping-only plugin config"
+              title="Copy code"
+            >
+              <CopyIcon />
+            </button>
+          </div>
+          <pre
+            data-copy-code={PLUGIN_OPTIONS_EXAMPLE}
+            data-copy-label="stamping-only plugin config"
+            title="Click to copy snippet"
+          ><code>{PLUGIN_OPTIONS_EXAMPLE}</code></pre>
+        </div>
+
+        <h3 class="docs-section__sub">Install from GitHub Packages (optional)</h3>
+        <div class="docs-cmd-stack">
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy={GITHUB_PACKAGES_NPMRC}
+            data-copy-label=".npmrc registry line"
+          >
+            <span class="cmd-copy-row__code">{GITHUB_PACKAGES_NPMRC}</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Copy .npmrc</span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npm login --registry=https://npm.pkg.github.com"
+            data-copy-label="GitHub Packages npm login"
+          >
+            <span class="cmd-copy-row__code">npm login --registry=https://npm.pkg.github.com</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+        </div>
+      </section>
+</DocsLayout>

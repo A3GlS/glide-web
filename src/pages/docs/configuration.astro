@@ -1,0 +1,67 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import { GLIDE_CONFIG_EXAMPLE, REMOTE_ACCESS_EXAMPLE } from '../../data/docs';
+---
+
+<DocsLayout
+  title="Configuration Docs | glide.config, Remote Access & Plugin Options"
+  description="Configure Glide with glide.config.json: ports, viewport sizes, snap thresholds and remoteAccess host allowlists."
+  heading="Configuration"
+  lede="Glide works with zero configuration. These are the options for when you need custom ports, viewports or remote hosts."
+  page="/docs/configuration"
+>
+      <!-- 4. Configuration -->
+      <section class="docs-section" id="configuration" aria-labelledby="h-configuration">
+        <h2 class="docs-section__title" id="h-configuration">Configuration</h2>
+        <p class="docs-prose">
+          Glide works with zero configuration. For custom ports, viewport sizes, snap thresholds, or
+          remote host allowlists, add <code>glide.config.json</code> (or <code>.ts</code>/<code>.js</code>/<code>.mjs</code>)
+          in the project root.
+        </p>
+
+        <div class="docs-two-col">
+          <div class="code-panel">
+            <div class="code-panel__bar">
+              <span class="code-panel__file">glide.config.json</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={GLIDE_CONFIG_EXAMPLE}
+                data-copy-label="glide.config.json"
+                aria-label="Copy glide.config.json"
+                title="Copy code"
+              >
+                <CopyIcon />
+              </button>
+            </div>
+            <pre
+              data-copy-code={GLIDE_CONFIG_EXAMPLE}
+              data-copy-label="glide.config.json"
+              title="Click to copy config"
+            ><code>{GLIDE_CONFIG_EXAMPLE}</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel__bar">
+              <span class="code-panel__file">glide.config.json (remoteAccess)</span>
+              <button
+                class="code-panel__copy"
+                type="button"
+                data-copy={REMOTE_ACCESS_EXAMPLE}
+                data-copy-label="remoteAccess config"
+                aria-label="Copy remoteAccess config"
+                title="Copy code"
+              >
+                <CopyIcon />
+              </button>
+            </div>
+            <pre
+              data-copy-code={REMOTE_ACCESS_EXAMPLE}
+              data-copy-label="remoteAccess config"
+              title="Click to copy config"
+            ><code>{REMOTE_ACCESS_EXAMPLE}</code></pre>
+          </div>
+        </div>
+      </section>
+</DocsLayout>

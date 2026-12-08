@@ -1,0 +1,188 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import { AGENT_COMMANDS } from '../../data/frameworks';
+import { REGISTRY_EXAMPLE, BUNDLED_SKILLS, MCP_TOOL_CATALOG } from '../../data/docs';
+---
+
+<DocsLayout
+  title="AI Agents & MCP Docs | Glide Skills, 18 MCP Tools & Component Registry"
+  description="Glide for AI coding agents: bundled skills, the MCP server and its 18 tools, and the glide-components.json component registry."
+  heading="AI agents & MCP"
+  lede="Bundled skills, the MCP server and its 18 tools, and the component registry your agent queries."
+  page="/docs/agents"
+>
+      <!-- 10. Agent Skills -->
+      <section class="docs-section" id="skills" aria-labelledby="h-skills">
+        <h2 class="docs-section__title" id="h-skills">Agent skills</h2>
+        <p class="docs-prose">
+          Glide ships three opt-in skills that teach coding agents to locate elements fast, preserve
+          canvas-editable markup, and diagnose setup or refusal errors.
+        </p>
+
+        <div class="docs-cmd-stack">
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npx -y @srivarsank/glide install-skills --agent all"
+            data-copy-label="install-skills --agent all"
+          >
+            <span class="cmd-copy-row__code">npx -y @srivarsank/glide install-skills --agent all</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Copy (.agents + .claude + Cursor)</span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/verify-setup.mjs"
+            data-copy-label="verify-setup.mjs"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/verify-setup.mjs</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Copy setup verifier</span>
+          </button>
+        </div>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Skill</th>
+                <th scope="col">What it teaches the agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BUNDLED_SKILLS.map((skill) => (
+                <tr>
+                  <td data-label="Skill"><code>{skill.name}</code></td>
+                  <td data-label="What it teaches the agent">{skill.purpose}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="docs-prose">
+          Target flags: <code>--agent agents</code> writes <code>.agents/skills/</code> (Antigravity,
+          Codex, Cursor, Windsurf); <code>--agent claude</code> writes <code>.claude/skills/</code>;
+          <code>--agent all</code> writes both plus <code>.cursor/rules/glide.mdc</code> when Cursor
+          config is present.
+        </p>
+      </section>
+
+      <!-- 11. MCP Server & Tools -->
+      <section class="docs-section" id="mcp-server" aria-labelledby="h-mcp-server">
+        <h2 class="docs-section__title" id="h-mcp-server">MCP server &amp; 18 tools</h2>
+        <p class="docs-prose">
+          Run Glide's stdio MCP server so coding agents read your live canvas selection, capture
+          resting-state screenshots, resolve element-pinned requests, and apply edits through the
+          exact same transaction server (preserving style format and canvas undo history).
+        </p>
+
+        <div class="docs-cmd-stack">
+          {AGENT_COMMANDS.map((item) => (
+            <button
+              class="cmd-copy-row"
+              type="button"
+              data-copy={item.command}
+              data-copy-label={item.command}
+            >
+              <span class="cmd-copy-row__code">{item.command}</span>
+              <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+            </button>
+          ))}
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="codex mcp add glide -- npx -y @srivarsank/glide mcp"
+            data-copy-label="Codex MCP add command"
+          >
+            <span class="cmd-copy-row__code">codex mcp add glide -- npx -y @srivarsank/glide mcp</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Copy (Codex CLI)</span>
+          </button>
+        </div>
+
+        <div class="docs-table-wrap">
+          <table class="docs-table">
+            <thead>
+              <tr>
+                <th scope="col">Tool</th>
+                <th scope="col">Type</th>
+                <th scope="col">Parameters</th>
+                <th scope="col">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MCP_TOOL_CATALOG.map((tool) => (
+                <tr>
+                  <td data-label="Tool"><code>{tool.name}</code></td>
+                  <td data-label="Type">
+                    <span
+                      class:list={[
+                        'docs-badge',
+                        { 'docs-badge--edit': tool.kind === 'Edit' },
+                        { 'docs-badge--struct': tool.kind === 'Structure' },
+                      ]}
+                    >
+                      {tool.kind}
+                    </span>
+                  </td>
+                  <td data-label="Parameters"><code>{tool.params}</code></td>
+                  <td data-label="Behavior">{tool.summary}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12. Component Registry -->
+      <section class="docs-section" id="registry" aria-labelledby="h-registry">
+        <h2 class="docs-section__title" id="h-registry">Component registry</h2>
+        <p class="docs-prose">
+          While Glide runs, it indexes every component in your repo into <code>glide-components.json</code>
+          and refreshes within <code>300 ms</code> of changes. Query it via script instead of loading the
+          full file or grepping the repository:
+        </p>
+
+        <div class="docs-cmd-stack">
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/query-components.mjs --list"
+            data-copy-label="query-components --list"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --list</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/query-components.mjs --name Card"
+            data-copy-label="query-components --name Card"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --name Card</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel__bar">
+            <span class="code-panel__file">glide-components.json (generated, read-only)</span>
+            <button
+              class="code-panel__copy"
+              type="button"
+              data-copy={REGISTRY_EXAMPLE}
+              data-copy-label="glide-components.json example"
+              aria-label="Copy glide-components.json example"
+              title="Copy code"
+            >
+              <CopyIcon />
+            </button>
+          </div>
+          <pre
+            data-copy-code={REGISTRY_EXAMPLE}
+            data-copy-label="glide-components.json example"
+            title="Click to copy JSON"
+          ><code>{REGISTRY_EXAMPLE}</code></pre>
+        </div>
+      </section>
+</DocsLayout>

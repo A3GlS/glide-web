@@ -1,0 +1,25 @@
+---
+interface Props {
+  /** Band the clouds open into: 'ice' rises from daylight below, 'night' hangs from daylight above. */
+  to: 'ice' | 'night';
+  /** Night-sky colour at the seam; must match the adjacent night band's edge. */
+  sky?: string;
+  /** Mirror the silhouette so stacked horizons never repeat the same skyline. */
+  mirror?: boolean;
+}
+
+const { to, sky = '#1b1d23', mirror = false } = Astro.props;
+const ground = to === 'ice' ? '#F5F6F8' : '#E5E7EC';
+---
+
+<div
+  class:list={['cloud-horizon', { 'cloud-horizon--flip': to === 'night', 'cloud-horizon--mirror': mirror }]}
+  style={`--horizon-sky: ${sky}`}
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 1440 48" preserveAspectRatio="none" shape-rendering="crispEdges">
+    <path fill="#454854" d="M0,16 h64 v-6 h54 v-6 h66 v6 h48 v10 h72 v-6 h62 v-8 h82 v8 h54 v8 h84 v-6 h68 v-8 h84 v8 h60 v8 h88 v-6 h74 v-8 h78 v8 h62 v8 h78 v-8 h72 v-8 h80 v8 h62 v8 h68 v24 H0 Z" />
+    <path fill="#9FA3B0" d="M0,26 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
+    <path fill={ground} d="M0,36 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
+  </svg>
+</div>

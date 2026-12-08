@@ -1,0 +1,43 @@
+---
+import PixelTile, { type PixelTileName } from './PixelTile.astro';
+
+export interface SectionStop {
+  id: string;
+  num: string;
+  label: string;
+  icon: PixelTileName;
+  hi?: string;
+  mid?: string;
+  lo?: string;
+}
+
+interface Props {
+  items: SectionStop[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="glide-trail" aria-label="Sections of this page" data-section-trail>
+  <ol>
+    {items.map((item) => (
+      <li>
+        <a
+          href={`#${item.id}`}
+          data-trail={item.id}
+          aria-label={`${item.num} ${item.label}`}
+          style={`--bar-hi:${item.hi ?? '#38bdf8'};--bar-mid:${item.mid ?? '#0284c7'};--bar-lo:${item.lo ?? '#075985'};`}
+        >
+          <span class="glide-trail__glint" aria-hidden="true"></span>
+          <span class="glide-trail__icon" aria-hidden="true">
+            <PixelTile name={item.icon} size={22} mode="hover-color" />
+          </span>
+          <span class="glide-trail__drawer">
+            <span class="glide-trail__label">{item.label}</span>
+            <span class="glide-trail__badge" aria-hidden="true">{item.num}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>

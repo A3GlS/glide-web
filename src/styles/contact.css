@@ -307,6 +307,16 @@
   flex-shrink: 0;
 }
 
+.social-card__icon--tile {
+  border: 0;
+  background: transparent;
+}
+
+.social-card__icon--tile {
+  border: 0;
+  background: transparent;
+}
+
 .social-card__meta {
   display: flex;
   flex-direction: column;

@@ -1,0 +1,39 @@
+---
+import { PIXEL_EMOJI, type PixelEmojiName } from '../data/pixel-emoji';
+
+interface Props {
+  name: PixelEmojiName;
+  size?: number;
+  class?: string;
+  label?: string;
+}
+
+const { name, size = 32, class: className, label } = Astro.props;
+const { palette, rows } = PIXEL_EMOJI[name];
+const cols = Math.max(...rows.map((r) => r.length));
+
+// One path per colour, merged into horizontal runs so edges stay seamless at any scale.
+const paths = new Map<string, string>();
+rows.forEach((row, y) => {
+  for (let x = 0; x < row.length; ) {
+    const ch = row[x];
+    let run = 1;
+    while (row[x + run] === ch) run++;
+    if (ch in palette) paths.set(ch, (paths.get(ch) ?? '') + `M${x} ${y}h${run}v1h-${run}Z`);
+    x += run;
+  }
+});
+---
+
+<svg
+  class:list={['pixel-emoji', className]}
+  viewBox={`0 0 ${cols} ${rows.length}`}
+  width={size}
+  height={Math.round((size * rows.length) / cols)}
+  shape-rendering="crispEdges"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  {[...paths].map(([ch, d]) => <path d={d} fill={palette[ch as keyof typeof palette]} />)}
+</svg>

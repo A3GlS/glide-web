@@ -8,6 +8,14 @@ import '@fontsource/silkscreen/700.css';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/page.css';
+// Latin files of the faces every page shows in its first viewport (nav, headings, body). Vite emits the same
+// hashed file the @font-face rules use, so the preload is reused instead of fetched twice.
+import pixelify400 from '@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff2?url';
+import pixelify600 from '@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff2?url';
+import pixelify700 from '@fontsource/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2?url';
+import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+
+const preloadFonts = [pixelify400, pixelify600, pixelify700, geistLatin];
 
 interface Props {
   title?: string;
@@ -68,6 +76,7 @@ const serializedJsonLd = jsonLd
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     {preloadHeroPoster && <link rel="preload" as="image" href="/media/glide-intro-poster.jpg" />}
 
     <meta property="og:type" content={ogType} />
@@ -97,6 +106,16 @@ const serializedJsonLd = jsonLd
 
     {serializedJsonLd && <script type="application/ld+json" set:html={serializedJsonLd} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // Low-end tier (≤4 cores, ≤4 GB, or Save-Data): motion.ts skips smooth scroll, parallax and the cursor
+      // trail, and page.css stills decorative loops. Set before first paint so nothing starts and then stops.
+      (function () {
+        var n = navigator, c = n.connection;
+        if ((n.hardwareConcurrency || 8) <= 4 || (n.deviceMemory || 8) <= 4 || (c && c.saveData)) {
+          document.documentElement.classList.add('perf-lite');
+        }
+      })();
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
