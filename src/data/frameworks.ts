@@ -93,7 +93,12 @@ export default defineConfig({
 
 export interface WorkspaceCapture {
   id: string;
+  step: string;
   label: string;
+  headline: string;
+  story: string;
+  outcome: string;
+  nextLabel: string;
   webp: string;
   png: string;
   width: number;
@@ -105,43 +110,67 @@ export interface WorkspaceCapture {
 export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
   {
     id: 'live-preview',
-    label: 'Live Preview',
-    webp: '/assets/editor-live-preview.webp',
-    png: '/assets/editor-live-preview.png',
+    step: '01',
+    label: 'Freeze & click',
+    headline: 'Hold the animation still. Click the real <h1>.',
+    story:
+      'Entrances and hover states refuse to sit still on a live site. Glide freezes the desktop artboard on the left so you select Hero.tsx:32 cleanly — while Live Preview on the right keeps running real scroll and clicks.',
+    outcome: 'Hero.tsx:32 locked · Live Preview running',
+    nextLabel: 'Next: Check 4 breakpoints →',
+    webp: '/assets/story-01-live-preview.webp',
+    png: '/assets/story-01-live-preview.png',
     width: 1920,
     height: 1200,
-    caption: 'Frozen artboard on the left; interactive Live Preview panel with Reload and Pop out on the right.',
-    alt: 'Glide v3.1 editor showing a frozen Hero.tsx desktop artboard beside the interactive Live Preview side panel',
+    caption: '01 · Frozen Hero.tsx artboard beside unfrozen Live Preview.',
+    alt: 'Glide v3.1 editor with outburst callouts highlighting the frozen Hero.tsx:32 artboard selection and the unfrozen Live Preview panel',
   },
   {
     id: 'breakpoints',
-    label: 'Breakpoints',
-    webp: '/assets/editor-breakpoints.webp',
-    png: '/assets/editor-breakpoints.png',
+    step: '02',
+    label: '4 breakpoints',
+    headline: 'Fix mobile without breaking desktop.',
+    story:
+      'Open Desktop, base, sm, and md artboards side by side. Selection outlines stay synced across all four viewports, so adjusting type or spacing writes exact responsive Tailwind prefixes straight to source.',
+    outcome: '4 viewports synced · exact md: prefix written',
+    nextLabel: 'Next: Drop assets & verify code →',
+    webp: '/assets/story-02-breakpoints.webp',
+    png: '/assets/story-02-breakpoints.png',
     width: 1920,
     height: 1200,
-    caption: 'Edit Desktop, base, sm, and md artboards side by side with synchronized selection outlines.',
-    alt: 'Glide v3.1 editor showing four responsive breakpoint artboards side by side with artboard-grouped layers',
+    caption: '02 · Desktop, base, sm, and md artboards synced side by side.',
+    alt: 'Glide v3.1 editor with outburst callouts magnifying the 1440px Desktop primary selection and synced base, sm, and md breakpoint artboards',
   },
   {
     id: 'code-assets',
-    label: 'Code & Assets',
-    webp: '/assets/editor-code-assets.webp',
-    png: '/assets/editor-code-assets.png',
+    step: '03',
+    label: 'Assets & code',
+    headline: 'Drop the asset. Inspect the exact AST lines.',
+    story:
+      'Drag fernway-mark.svg straight from the Assets Board (Ctrl Alt A) with live Used-In tracking on the left, while the Code tab (Ctrl Alt C) jumps directly to src/Hero.tsx L32–34 so you verify every edit as it lands.',
+    outcome: 'src/Hero.tsx L32–34 · formatting untouched',
+    nextLabel: 'Next: Stage diffs & ship →',
+    webp: '/assets/story-03-code-assets.webp',
+    png: '/assets/story-03-code-assets.png',
     width: 1920,
     height: 1200,
-    caption: 'Browse and drop project assets on the left (Ctrl Alt A) and inspect highlighted source on the right (Ctrl Alt C).',
-    alt: 'Glide v3.1 editor with the Assets Board showing Used-In badges on the left and the read-only Code panel scrolled to Hero.tsx on the right',
+    caption: '03 · Assets Board with Used-In badges + Code panel on L32–34.',
+    alt: 'Glide v3.1 editor with outburst callouts magnifying the Assets Board Used in 1 badge on the left and the Code tab highlighting Hero.tsx lines 32 to 34 on the right',
   },
   {
     id: 'editor-map',
-    label: 'Editor map',
-    webp: '/assets/editor-guide.webp',
-    png: '/assets/editor-guide.png',
-    width: 1960,
-    height: 1540,
-    caption: 'Annotated reference of every bar, panel, and tool in Glide v3.1.',
-    alt: 'Annotated map of the Glide v3.1 editor showing top bar controls, artboard-grouped layers, Design and Code tabs, theme tokens, and the 13-tool bar',
+    step: '04',
+    label: 'Stage & ship',
+    headline: 'Review Staged diffs, open a PR, or hand off to AI.',
+    story:
+      'Switch between Instant writes and Staged Before/After review, inspect Theme tokens and Animations, commit straight to a Git branch, or hand your live selection to Claude or Cursor over 18 MCP tools.',
+    outcome: 'Staged diff reviewed · 0 export files',
+    nextLabel: 'See how it stays safe ↓',
+    webp: '/assets/story-04-stage-ship.webp',
+    png: '/assets/story-04-stage-ship.png',
+    width: 1920,
+    height: 1200,
+    caption: '04 · Instant/Staged writes, Git branch publish, Theme tokens, and 13-tool bar.',
+    alt: 'Glide v3.1 editor with outburst callouts magnifying Staged writes and Git branch controls, Tailwind Theme tokens, and the 13-tool canvas bar',
   },
 ];
 
@@ -189,64 +218,142 @@ export const WATCH_CODE_CHAPTERS: VideoChapter[] = [
   },
 ];
 
-export interface PipelineStage {
+export type SafetyGateState = 'pass' | 'refuse' | 'skip';
+
+export interface SafetyGateOutcome {
   step: string;
-  title: string;
+  label: string;
   spec: string;
+  result: SafetyGateState;
   detail: string;
 }
 
-export const WRITE_LOOP_STAGES: PipelineStage[] = [
-  {
-    step: '01',
-    title: 'Source files',
-    spec: '.tsx .vue .svelte .astro .html',
-    detail: 'Repo stays single source.',
-  },
-  {
-    step: '02',
-    title: 'Vite stamping',
-    spec: 'glideSourceStamping() / owner stack',
-    detail: 'Stamps file, line, column.',
-  },
-  {
-    step: '03',
-    title: 'Frozen canvas',
-    spec: '127.0.0.1:5173/__glide/',
-    detail: 'Static artboards + Live Preview.',
-  },
-  {
-    step: '04',
-    title: 'Atomic write',
-    spec: 'SHA-256 + temp rename',
-    detail: 'Patches token; triggers HMR.',
-  },
-];
+export interface SafetyOutputLine {
+  kind: 'ctx' | 'del' | 'add' | 'note' | 'err';
+  text: string;
+}
 
-export const REFUSAL_GATES: PipelineStage[] = [
+export interface SafetyScenario {
+  id: string;
+  label: string;
+  outcome: 'commit' | 'refuse';
+  action: string;
+  file: string;
+  verdictCode: string;
+  verdictMeta: string;
+  sourceLines: { text: string; highlight?: 'safe' | 'warn' }[];
+  gates: SafetyGateOutcome[];
+  outputLines: SafetyOutputLine[];
+}
+
+export const SAFETY_SCENARIOS: SafetyScenario[] = [
   {
-    step: '01',
-    title: 'Session trust',
-    spec: 'Host + Origin + token',
-    detail: 'Blocks untrusted origins and sockets.',
+    id: 'static-tailwind',
+    label: 'Static Tailwind edit',
+    outcome: 'commit',
+    action: 'Set fill to #38bdf8 on <button>',
+    file: 'src/components/Button.tsx:14',
+    verdictCode: 'COMMITTED · ATOMIC RENAME',
+    verdictMeta: '11ms · 1 class swapped',
+    sourceLines: [
+      { text: '// Primary CTA button' },
+      { text: '<button className="px-4 py-2 bg-slate-800 hover:bg-slate-700">', highlight: 'safe' },
+      { text: '  Start for free' },
+      { text: '</button>' },
+    ],
+    gates: [
+      { step: '01', label: 'Session trust', spec: '127.0.0.1 + token', result: 'pass', detail: 'Loopback Host & Origin verified.' },
+      { step: '02', label: 'Digest & hash', spec: 'sha256:9f2a…', result: 'pass', detail: 'Disk SHA-256 & JSX hash match.' },
+      { step: '03', label: 'Exact AST span', spec: 'Recast / Template', result: 'pass', detail: 'Single static className isolated.' },
+      { step: '04', label: 'Atomic write', spec: 'temp + rename', result: 'pass', detail: 'Committed cleanly; HMR updated.' },
+    ],
+    outputLines: [
+      { kind: 'ctx', text: '  // Primary CTA button' },
+      { kind: 'del', text: '- <button className="px-4 py-2 bg-slate-800 hover:bg-slate-700">' },
+      { kind: 'add', text: '+ <button className="px-4 py-2 bg-sky-400 hover:bg-slate-700">' },
+      { kind: 'note', text: '→ Padding, hover: variant, and comments left untouched.' },
+    ],
   },
   {
-    step: '02',
-    title: 'Digest match',
-    spec: 'STALE_DIGEST',
-    detail: 'Refuses externally edited files.',
+    id: 'stale-digest',
+    label: 'Edited in VS Code',
+    outcome: 'refuse',
+    action: 'Canvas write after external VS Code save',
+    file: 'src/components/Button.tsx:14',
+    verdictCode: 'REFUSED · STALE_DIGEST',
+    verdictMeta: '0 bytes written',
+    sourceLines: [
+      { text: '// File edited in VS Code 2s ago' },
+      { text: 'clientDigest: "sha256:9f2a4c..."' },
+      { text: 'diskDigest:   "sha256:4e81d0..."  // mismatch', highlight: 'warn' },
+      { text: '<button className="px-5 py-2.5 bg-slate-800">' },
+    ],
+    gates: [
+      { step: '01', label: 'Session trust', spec: '127.0.0.1 + token', result: 'pass', detail: 'Loopback Host & Origin verified.' },
+      { step: '02', label: 'Digest & hash', spec: 'STALE_DIGEST', result: 'refuse', detail: 'Disk SHA-256 changed since select.' },
+      { step: '03', label: 'Exact AST span', spec: 'aborted', result: 'skip', detail: 'Halted before parsing AST.' },
+      { step: '04', label: 'Atomic write', spec: '0 bytes written', result: 'skip', detail: 'VS Code edit kept completely safe.' },
+    ],
+    outputLines: [
+      { kind: 'err', text: 'error:  STALE_DIGEST' },
+      { kind: 'ctx', text: 'reason: "File changed on disk since element was selected."' },
+      { kind: 'ctx', text: 'disk:   "0 bytes written · Button.tsx untouched"' },
+      { kind: 'note', text: '→ Never clobbers concurrent edits in your code editor.' },
+    ],
   },
   {
-    step: '03',
-    title: 'Node identity',
-    spec: 'STALE_NODE / UNMAPPED_SOURCE',
-    detail: 'Verifies JSX hash or owner-stack tag.',
+    id: 'dynamic-spread',
+    label: 'Dynamic {...spread}',
+    outcome: 'refuse',
+    action: 'Edit background on spread-prop element',
+    file: 'src/components/Card.tsx:22',
+    verdictCode: 'REFUSED · UNSUPPORTED_OPERATION',
+    verdictMeta: '0 bytes written',
+    sourceLines: [
+      { text: 'export function Card({ children, ...props }) {' },
+      { text: '  return (' },
+      { text: '    <div className="rounded-lg bg-zinc-900" {...props}>', highlight: 'warn' },
+      { text: '      {children}' },
+    ],
+    gates: [
+      { step: '01', label: 'Session trust', spec: '127.0.0.1 + token', result: 'pass', detail: 'Loopback Host & Origin verified.' },
+      { step: '02', label: 'Digest & hash', spec: 'sha256:7c31…', result: 'pass', detail: 'Disk SHA-256 & JSX hash match.' },
+      { step: '03', label: 'Exact AST span', spec: 'UNSUPPORTED_OPERATION', result: 'refuse', detail: 'Spread {...props} can override style.' },
+      { step: '04', label: 'Atomic write', spec: '0 bytes written', result: 'skip', detail: 'Card.tsx left untouched on disk.' },
+    ],
+    outputLines: [
+      { kind: 'err', text: 'error:  UNSUPPORTED_OPERATION' },
+      { kind: 'ctx', text: 'reason: "Spread {...props} can override className at runtime."' },
+      { kind: 'ctx', text: 'disk:   "0 bytes written · Card.tsx untouched"' },
+      { kind: 'note', text: '→ Refuses ambiguous runtime overrides instead of guessing.' },
+    ],
   },
   {
-    step: '04',
-    title: 'Exact AST edit',
-    spec: 'All or nothing',
-    detail: 'Refuses spreads; leaves disk untouched.',
+    id: 'dynamic-expr',
+    label: 'Conditional ternary',
+    outcome: 'refuse',
+    action: 'Change text color inside runtime branch',
+    file: 'src/components/Badge.tsx:9',
+    verdictCode: 'REFUSED · UNSUPPORTED_OPERATION',
+    verdictMeta: '0 bytes written',
+    sourceLines: [
+      { text: '<span className={' },
+      { text: '  isLive ? "text-emerald-400" : "text-zinc-400"', highlight: 'warn' },
+      { text: '}>' },
+      { text: '  {status}' },
+    ],
+    gates: [
+      { step: '01', label: 'Session trust', spec: '127.0.0.1 + token', result: 'pass', detail: 'Loopback Host & Origin verified.' },
+      { step: '02', label: 'Digest & hash', spec: 'sha256:b014…', result: 'pass', detail: 'Disk SHA-256 & JSX hash match.' },
+      { step: '03', label: 'Exact AST span', spec: 'UNSUPPORTED_OPERATION', result: 'refuse', detail: 'Dynamic branch cannot map to 1 class.' },
+      { step: '04', label: 'Atomic write', spec: '0 bytes written', result: 'skip', detail: 'Badge.tsx left untouched on disk.' },
+    ],
+    outputLines: [
+      { kind: 'err', text: 'error:  UNSUPPORTED_OPERATION' },
+      { kind: 'ctx', text: 'reason: "Conditional ternary isLive ? ... is dynamic."' },
+      { kind: 'ctx', text: 'disk:   "0 bytes written · Badge.tsx untouched"' },
+      { kind: 'note', text: '→ Static cn(), clsx(), and cva() variants work natively.' },
+    ],
   },
 ];
 

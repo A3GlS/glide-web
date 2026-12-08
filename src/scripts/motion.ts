@@ -118,26 +118,25 @@ function initScrollChoreography() {
       });
     }
 
-    // Hero settle choreography (visible at first paint for LCP, subtle lift)
+    // Hero settle choreography (visible at first paint for LCP, opacity-only so parallax transforms never fight)
     if (document.querySelector('.mast-title')) {
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTl
-        .from('.mast-title', { y: 12, opacity: 0.72, duration: 0.36, clearProps: 'transform,opacity' })
-        .from('.hero-side', { y: 10, opacity: 0.72, duration: 0.32, clearProps: 'transform,opacity' }, '-=0.26')
-        .from('.hero-workbench', { y: 12, opacity: 0.78, duration: 0.38, clearProps: 'transform,opacity' }, '-=0.24');
+        .from('.mast-title', { opacity: 0.72, duration: 0.36, clearProps: 'opacity' })
+        .from('.hero-side', { opacity: 0.72, duration: 0.32, clearProps: 'opacity' }, '-=0.26')
+        .from('.hero-workbench', { opacity: 0.78, duration: 0.38, clearProps: 'opacity' }, '-=0.24');
     }
 
-    // Section scroll reveals (always visible at rest if JS disabled)
+    // Section scroll reveals (opacity-only so continuous section parallax owns transform cleanly without reset jumps)
     document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
       gsap.from(el, {
-        y: 18,
         opacity: 0.01,
         duration: 0.46,
         ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'opacity',
         scrollTrigger: {
           trigger: el,
-          start: 'top 86%',
+          start: 'top 88%',
           once: true,
         },
       });
@@ -154,49 +153,21 @@ function initScrollChoreography() {
       const items = gsap.utils.toArray<HTMLElement>(selector);
       if (!items.length) return;
       gsap.from(items, {
-        y: 14,
+        y: 12,
         opacity: 0.01,
-        duration: 0.38,
-        stagger: 0.05,
+        duration: 0.36,
+        stagger: 0.045,
         ease: 'power2.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: items[0].parentElement,
-          start: 'top 85%',
+          start: 'top 86%',
           once: true,
         },
       });
     });
 
-    // Write-loop pipeline step wave & scroll-driven step accent
-    const pipeSteps = gsap.utils.toArray<HTMLElement>('#panel-pipe-loop .pipeline-step');
-    if (pipeSteps.length) {
-      gsap.from(pipeSteps, {
-        y: 16,
-        opacity: 0.01,
-        duration: 0.42,
-        stagger: 0.07,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '#panel-pipe-loop',
-          start: 'top 84%',
-          once: true,
-        },
-      });
-
-      ScrollTrigger.create({
-        trigger: '#architecture',
-        start: 'top 70%',
-        end: 'bottom 40%',
-        onUpdate: (self) => {
-          const idx = Math.min(pipeSteps.length - 1, Math.floor(self.progress * pipeSteps.length));
-          pipeSteps.forEach((step, i) => {
-            step.classList.toggle('is-active', i === idx);
-          });
-        },
-      });
-    }
+    // Interactive AST write-guard simulator plays automatically once on scroll entry (see initSafetySimulator)
 
     // Subtle diff token highlight pulse on scroll into view
     document.querySelectorAll<HTMLElement>('.diff-pane').forEach((pane) => {
@@ -389,7 +360,7 @@ async function copyToClipboard(text: string): Promise<boolean> {
   }
 }
 
-function initInteractions() {
+function initInteractions(lenis: Lenis | null = null) {
   const toastEl = document.getElementById('copy-toast');
   let toastTimer: number | undefined;
 
@@ -407,17 +378,22 @@ function initInteractions() {
   const markCopied = (el: HTMLElement) => {
     const stateEl = el.querySelector<HTMLElement>('[data-copy-state]');
     const target = stateEl ?? (el.matches('.btn, .code-panel__copy') ? el : null);
-    if (target && !target.dataset.originalLabel) {
-      target.dataset.originalLabel = target.textContent || '';
+    const isIconOnly = Boolean(
+      target && (target.hasAttribute('data-copy-icon') || target.querySelector('[data-copy-icon]'))
+    );
+    if (target && !isIconOnly) {
+      if (!target.dataset.originalLabel) {
+        target.dataset.originalLabel = target.textContent || '';
+      }
+      target.textContent = 'Copied';
     }
-    if (target) target.textContent = 'Copied';
     el.classList.add('is-copied');
 
     const prev = timers.get(el);
     if (prev) window.clearTimeout(prev);
     const id = window.setTimeout(() => {
       el.classList.remove('is-copied');
-      if (target && target.dataset.originalLabel !== undefined) {
+      if (target && !isIconOnly && target.dataset.originalLabel !== undefined) {
         target.textContent = target.dataset.originalLabel;
       }
     }, 1600);
@@ -487,12 +463,13 @@ function initInteractions() {
     });
   });
 
-  // Hero Tailwind diff token toggle (syncs live diff + pixel snap preview + copyable JSX snippet)
+  // Hero Tailwind diff token toggle (syncs live diff + pixel snap preview + atomic rename cloud bubble + copyable JSX snippet)
   const diffTokenEl = document.getElementById('hero-diff-token');
   const heroDiffCode = document.getElementById('hero-diff-code');
   const heroDiffCopyBtn = document.getElementById('hero-diff-copy');
   const heroSnapPreview = document.getElementById('hero-live-preview-text');
   const heroSnapMs = document.getElementById('hero-snap-ms');
+  const heroAtomicBubble = document.getElementById('hero-atomic-bubble');
   const buildHeroJsx = (token: string) =>
     `<section className="mx-auto max-w-3xl">\n  <h1 className="\n    mt-6 text-6xl font-semibold\n    ${token}\n  ">\n    Notes your whole team can find.\n  </h1>\n</section>`;
 
@@ -502,9 +479,12 @@ function initInteractions() {
       const previewColor = btn.getAttribute('data-preview-color');
       if (!token || !diffTokenEl) return;
       diffTokenEl.textContent = `+   ${token}`;
-      if (heroSnapPreview && previewColor) {
-        heroSnapPreview.style.color = previewColor;
-        heroSnapPreview.style.borderColor = previewColor;
+      if (previewColor) {
+        diffTokenEl.style.setProperty('--diff-add-color', previewColor);
+        if (heroSnapPreview) {
+          heroSnapPreview.style.color = previewColor;
+          heroSnapPreview.style.borderColor = previewColor;
+        }
       }
       if (heroSnapMs) {
         const ms = 9 + Math.floor(Math.random() * 5);
@@ -522,8 +502,99 @@ function initInteractions() {
           { x: -6, opacity: 0.4 },
           { x: 0, opacity: 1, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity' }
         );
+        if (heroAtomicBubble) {
+          gsap.fromTo(
+            heroAtomicBubble,
+            { x: 7, scale: 0.93 },
+            { x: 0, scale: 1, duration: 0.24, ease: 'back.out(2.2)', clearProps: 'transform' }
+          );
+        }
       }
       hopMascot('#hero-mascot');
+    });
+  });
+
+  // Interactive 4-step workspace walkthrough (clicks, keyboard arrows, Prev/Next + Step 4 bridge to #architecture)
+  document.querySelectorAll<HTMLElement>('[data-story-walkthrough]').forEach((root) => {
+    const beats = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-story-step]'));
+    const segs = Array.from(root.querySelectorAll<HTMLElement>('[data-story-seg]'));
+    const counter = root.querySelector<HTMLElement>('[data-story-counter]');
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-story-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-story-next]');
+    if (!beats.length) return;
+
+    let activeIndex = 0;
+
+    const activateBeat = (index: number, focusBeat = false) => {
+      activeIndex = Math.max(0, Math.min(beats.length - 1, index));
+      beats.forEach((beat, i) => {
+        const selected = i === activeIndex;
+        beat.classList.toggle('is-active', selected);
+        beat.setAttribute('aria-selected', selected ? 'true' : 'false');
+        beat.setAttribute('tabindex', selected ? '0' : '-1');
+        const panelId = beat.getAttribute('aria-controls');
+        const panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) {
+          panel.hidden = !selected;
+          if (selected && !prefersReduced()) {
+            gsap.fromTo(
+              panel,
+              { opacity: 0.3, y: 8 },
+              { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
+      });
+
+      segs.forEach((seg, i) => {
+        seg.classList.toggle('is-active', i <= activeIndex);
+      });
+
+      if (counter) {
+        counter.textContent = `STEP 0${activeIndex + 1} / 0${beats.length}`;
+      }
+      if (prevBtn) {
+        prevBtn.disabled = activeIndex === 0;
+      }
+      if (nextBtn) {
+        const label = beats[activeIndex].getAttribute('data-next-label') || 'Next step →';
+        nextBtn.textContent = label;
+      }
+      if (focusBeat) {
+        beats[activeIndex].focus();
+      }
+    };
+
+    beats.forEach((beat, idx) => {
+      beat.addEventListener('click', () => activateBeat(idx));
+      beat.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          activateBeat((idx + 1) % beats.length, true);
+        } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          activateBeat((idx - 1 + beats.length) % beats.length, true);
+        }
+      });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+      if (activeIndex > 0) activateBeat(activeIndex - 1);
+    });
+
+    nextBtn?.addEventListener('click', () => {
+      if (activeIndex < beats.length - 1) {
+        activateBeat(activeIndex + 1);
+      } else {
+        const nextSection = document.getElementById('architecture');
+        if (nextSection) {
+          if (lenis) {
+            lenis.scrollTo(nextSection, { offset: -72 });
+          } else {
+            nextSection.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+      }
     });
   });
 
@@ -766,7 +837,6 @@ function initContactForm() {
   const areaEl = document.getElementById('contact-area') as HTMLSelectElement | null;
   const subjectEl = document.getElementById('contact-subject') as HTMLInputElement | null;
   const bodyEl = document.getElementById('contact-body') as HTMLTextAreaElement | null;
-  const copyBtn = document.getElementById('contact-copy-btn') as HTMLButtonElement | null;
   const toastEl = document.getElementById('copy-toast');
 
   const presets: Record<string, { kind: string; area: string; subject: string; placeholder: string }> = {
@@ -819,26 +889,6 @@ function initContactForm() {
     });
   });
 
-  const buildPayload = () => {
-    const name = (nameEl?.value || '').trim();
-    const email = (emailEl?.value || '').trim();
-    const kind = (kindEl?.value || 'Contribution request').trim();
-    const area = (areaEl?.value || '').trim();
-    const subject = (subjectEl?.value || `[Glide] ${kind}`).trim();
-    const message = (bodyEl?.value || '').trim();
-
-    const lines = [
-      `Name: ${name || '(not provided)'}`,
-      `Email: ${email || '(not provided)'}`,
-      `Request type: ${kind}`,
-    ];
-    if (area && area !== 'Not applicable') {
-      lines.push(`Contribution area: ${area}`);
-    }
-    lines.push('', message);
-    return { subject, body: lines.join('\n') };
-  };
-
   const notify = (msg: string) => {
     if (!toastEl) return;
     toastEl.textContent = msg;
@@ -846,38 +896,560 @@ function initContactForm() {
     window.setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
   };
 
-  form.addEventListener('submit', (event) => {
+  const submitBtn = document.getElementById('contact-submit-btn') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('contact-status') as HTMLElement | null;
+  const websiteEl = document.getElementById('contact-website') as HTMLInputElement | null;
+
+  const setStatus = (state: 'sending' | 'success' | 'error' | null, message = '') => {
+    if (!statusEl) return;
+    if (!state) {
+      statusEl.hidden = true;
+      statusEl.removeAttribute('data-state');
+      statusEl.textContent = '';
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.setAttribute('data-state', state);
+    statusEl.textContent = message;
+  };
+
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const { subject, body } = buildPayload();
-    const mailto = `mailto:srivarsankannan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    notify('Opening mail app for srivarsankannan@gmail.com');
-    hopMascot('#contact-mascot');
-    window.location.href = mailto;
-  });
 
-  copyBtn?.addEventListener('click', async () => {
-    const { subject, body } = buildPayload();
-    const formatted = `To: srivarsankannan@gmail.com\nSubject: ${subject}\n\n${body}`;
-    const ok = await copyToClipboard(formatted);
-    if (!ok) return;
-    const original = copyBtn.textContent;
-    copyBtn.textContent = 'Copied';
-    copyBtn.classList.add('is-copied');
-    notify('Copied email draft for srivarsankannan@gmail.com');
-    hopMascot('#contact-mascot');
-    window.setTimeout(() => {
-      copyBtn.textContent = original;
-      copyBtn.classList.remove('is-copied');
-    }, 1600);
+    const payload = {
+      name: (nameEl?.value || '').trim(),
+      email: (emailEl?.value || '').trim(),
+      kind: (kindEl?.value || 'Contribution request').trim(),
+      area: (areaEl?.value || '').trim(),
+      subject: (subjectEl?.value || '').trim(),
+      body: (bodyEl?.value || '').trim(),
+      website: (websiteEl?.value || '').trim(),
+    };
+
+    const originalLabel = submitBtn?.textContent?.trim() || 'Send message';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    setStatus('sending', 'Sending message via SMTP to srivarsankannan@gmail.com...');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        dryRun?: boolean;
+        error?: string;
+        code?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        const msg =
+          data.error ||
+          'Failed to send email. Please try again or email srivarsankannan@gmail.com directly.';
+        setStatus('error', msg);
+        notify('Could not send message');
+        return;
+      }
+
+      const successMsg = data.dryRun
+        ? 'Dry-run verified: formatted email template ready for srivarsankannan@gmail.com.'
+        : 'Message delivered to srivarsankannan@gmail.com. Thanks for reaching out.';
+      setStatus('success', successMsg);
+      notify('Message sent to srivarsankannan@gmail.com');
+      hopMascot('#contact-mascot');
+      if (bodyEl) bodyEl.value = '';
+    } catch {
+      setStatus(
+        'error',
+        'Network error while sending message. Please retry or email srivarsankannan@gmail.com directly.'
+      );
+      notify('Network error sending message');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
+    }
   });
 }
 
+/* --------------------------------------------------------------------------
+ * 8. Realistic atmospheric cloud parallax (GSAP ScrollTrigger + damped pointer wind)
+ *    Guided by impeccable/animate & interface-kit/animation-playbook:
+ *    - Transform-only GPU compositor layers
+ *    - Depth-scaled scroll inertia (scrub: 1.35)
+ *    - Pointer-gated damped mouse wind shear (quickTo power3.out)
+ *    - Full prefers-reduced-motion respect
+ * -------------------------------------------------------------------------- */
+function initAtmosphericClouds() {
+  if (prefersReduced()) return;
+
+  // 1. Depth-scaled scroll parallax across every sky section
+  document.querySelectorAll<HTMLElement>('.sky-decor').forEach((sky) => {
+    const parent = sky.parentElement;
+    if (!parent) return;
+    sky.querySelectorAll<HTMLElement>('.sky-cloud-parallax[data-cloud-depth]').forEach((layer) => {
+      const depth = Number(layer.getAttribute('data-cloud-depth') || '0.5');
+      const travelY = Math.round(depth * 52);
+      gsap.fromTo(
+        layer,
+        { y: -travelY * 0.45 },
+        {
+          y: travelY,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: parent,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.35,
+          },
+        }
+      );
+    });
+  });
+
+  // 2. Subtle damped mouse wind-shear in hero sky (fine-pointer desktops only)
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const heroSky = document.querySelector<HTMLElement>('.sky-decor--hero');
+  if (!finePointer || !heroSky) return;
+
+  const windRig = Array.from(
+    heroSky.querySelectorAll<HTMLElement>('.sky-cloud-parallax[data-cloud-depth]')
+  )
+    .map((layer) => {
+      const windEl = layer.querySelector<HTMLElement>('.sky-cloud-wind');
+      const depth = Number(layer.getAttribute('data-cloud-depth') || '0.5');
+      if (!windEl) return null;
+      return {
+        depth,
+        setX: gsap.quickTo(windEl, 'x', { duration: 1.6, ease: 'power3.out' }),
+        setY: gsap.quickTo(windEl, 'y', { duration: 1.6, ease: 'power3.out' }),
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+
+  if (!windRig.length) return;
+
+  window.addEventListener(
+    'pointermove',
+    (event) => {
+      const nx = (event.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+      const ny = (event.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      for (const item of windRig) {
+        item.setX(-nx * 20 * item.depth);
+        item.setY(-ny * 9 * item.depth);
+      }
+    },
+    { passive: true }
+  );
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Multi-plane GPU scroll parallax for every section across /, /docs, /contact
+ *    - Transform-only (y / x / subtle scale), zero layout properties animated
+ *    - Sticky columns (.faq-aside, .docs-sidebar) remain untouched so sticky stays crisp
+ *    - Scaled depth on desktop (>= 64rem) vs gentler depth on mobile (< 64rem)
+ *    - Automatically disabled under prefers-reduced-motion: reduce
+ * -------------------------------------------------------------------------- */
+function initSectionParallax() {
+  const mm = gsap.matchMedia();
+
+  const attachParallax = (scale: number) => {
+    const scrubRange = (
+      trigger: Element | null,
+      target: gsap.TweenTarget,
+      fromVars: gsap.TweenVars,
+      toVars: gsap.TweenVars,
+      opts: { start?: string; end?: string; scrub?: number } = {}
+    ) => {
+      if (!trigger) return;
+      const targets = gsap.utils.toArray(target);
+      if (!targets.length) return;
+      gsap.fromTo(targets, fromVars, {
+        ...toVars,
+        ease: 'none',
+        scrollTrigger: {
+          trigger,
+          start: opts.start ?? 'top bottom',
+          end: opts.end ?? 'bottom top',
+          scrub: opts.scrub ?? 1.15,
+        },
+      });
+    };
+
+    // 1. Hero band: Bayer dither, starfield, masthead & differential video/diff panes
+    const heroBand = document.querySelector('.hero-sky-band');
+    if (heroBand) {
+      scrubRange(heroBand, '.hero-sky-band .sky-dither', { y: 0 }, { y: 54 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.25 });
+      scrubRange(heroBand, '.sky-decor--hero .px-star, .sky-decor--hero .px-sparkle', { y: 0 }, { y: 34 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.3 });
+      scrubRange(heroBand, '.hero .mast-head', { y: 0 }, { y: -24 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.05 });
+      scrubRange(heroBand, '.hero-workbench > .stage-shell', { y: 0 }, { y: -14 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.1 });
+      scrubRange(heroBand, '.hero-workbench > .diff-pane', { y: 0 }, { y: -38 * scale }, { start: 'top top', end: 'bottom top', scrub: 1.15 });
+    }
+
+    // Stepped pixel cloud horizon transitions (3-layer side-scrolling mountain ridge parallax)
+    document.querySelectorAll<HTMLElement>('.cloud-horizon').forEach((horizon) => {
+      const paths = horizon.querySelectorAll<SVGPathElement>('svg path');
+      if (paths[0]) {
+        scrubRange(horizon, paths[0], { x: -28 * scale }, { x: 28 * scale }, { scrub: 1.1 });
+      }
+      if (paths[1]) {
+        scrubRange(horizon, paths[1], { x: 36 * scale }, { x: -36 * scale }, { scrub: 1.2 });
+      }
+    });
+
+    // 2. Section: #safe-edits (Daylight ash band — Watch edits)
+    const safeEdits = document.getElementById('safe-edits');
+    if (safeEdits) {
+      scrubRange(safeEdits, '#safe-edits .sky-decor--ice .px-sparkle, #safe-edits .sky-decor--ice .px-star', { y: -26 * scale }, { y: 34 * scale }, { scrub: 1.3 });
+      scrubRange(safeEdits, '#safe-edits .section-heading', { y: 18 * scale }, { y: -14 * scale });
+      scrubRange(safeEdits, '#safe-edits .section-intro', { y: 30 * scale }, { y: -22 * scale });
+      scrubRange(safeEdits, '#safe-edits .watch-workbench > .stage-shell', { y: 24 * scale }, { y: -24 * scale });
+      scrubRange(safeEdits, '#safe-edits .watch-right', { y: 46 * scale }, { y: -36 * scale });
+    }
+
+    // 3. Section: #workspace (4-beat interactive story: left rail vs right spotlight stage)
+    const workspace = document.getElementById('workspace');
+    if (workspace) {
+      scrubRange(workspace, '#workspace .section-heading', { y: 18 * scale }, { y: -14 * scale });
+      scrubRange(workspace, '#workspace .story-rail', { y: 20 * scale }, { y: -18 * scale });
+      scrubRange(workspace, '#workspace .story-stage', { y: 42 * scale, scale: 0.99 }, { y: -34 * scale, scale: 1 }, { scrub: 1.2 });
+    }
+
+    // 4. Section: #architecture (Unified rigid console parallax — never shears internal gate borders)
+    const arch = document.getElementById('architecture');
+    if (arch) {
+      scrubRange(arch, '#architecture .section-heading', { y: 16 * scale }, { y: -12 * scale });
+      scrubRange(arch, '#architecture .safety-console', { y: 30 * scale }, { y: -24 * scale }, { scrub: 1.15 });
+    }
+
+    // 5. Section: #agents (MCP & Skills two-column differential plane)
+    const agents = document.getElementById('agents');
+    if (agents) {
+      scrubRange(agents, '#agents .split-agents > :first-child', { y: 20 * scale }, { y: -18 * scale });
+      scrubRange(agents, '#agents .agent-workbench', { y: 48 * scale }, { y: -40 * scale });
+    }
+
+    // 6. Section: #install (Conversion climax — attach Glide to Vite or Next.js)
+    const install = document.getElementById('install');
+    if (install) {
+      scrubRange(install, '#install .section-heading', { y: 18 * scale }, { y: -14 * scale });
+      scrubRange(install, '#install .tablist', { y: 28 * scale }, { y: -20 * scale });
+      scrubRange(install, '#install .install-grid > :first-child', { y: 22 * scale }, { y: -20 * scale });
+      scrubRange(install, '#install .install-grid > :last-child', { y: 46 * scale }, { y: -38 * scale });
+    }
+
+    // 7. Section: #faq (Keep sticky .faq-aside anchored while .faq-list glides smoothly past)
+    const faq = document.getElementById('faq');
+    if (faq) {
+      scrubRange(faq, '#faq .faq-list', { y: 34 * scale }, { y: -26 * scale });
+    }
+
+    // 8. Section: .band-close (Closing CTA night sky & staggered brand/actions lift)
+    const closeBand = document.querySelector('.band-close');
+    if (closeBand) {
+      scrubRange(closeBand, '.band-close .sky-decor--night .px-star, .band-close .sky-decor--night .px-sparkle', { y: -24 * scale }, { y: 28 * scale }, { scrub: 1.3 });
+      scrubRange(closeBand, '.band-close .close-brand', { y: 28 * scale }, { y: -16 * scale });
+      scrubRange(closeBand, '.band-close .close-actions', { y: 46 * scale }, { y: -24 * scale });
+    }
+
+    // 9. /docs page sections (preserve sticky .docs-sidebar; parallax hero, sections & cards)
+    const docsHero = document.querySelector('.docs-hero');
+    if (docsHero) {
+      scrubRange(docsHero, '.docs-hero .sky-decor .px-star, .docs-hero .sky-decor .px-sparkle', { y: 0 }, { y: 26 * scale }, { start: 'top top', end: 'bottom top' });
+      scrubRange(docsHero, '.docs-hero__title, .docs-hero__lede', { y: 0 }, { y: -18 * scale }, { start: 'top top', end: 'bottom top' });
+    }
+    document.querySelectorAll<HTMLElement>('.docs-section').forEach((sec) => {
+      const heading = sec.querySelector('.docs-section__title');
+      if (heading) scrubRange(sec, heading, { y: 14 * scale }, { y: -12 * scale });
+      const cards = sec.querySelectorAll<HTMLElement>('.docs-card, .docs-flow-step');
+      cards.forEach((card, idx) => {
+        const odd = idx % 2 === 0;
+        scrubRange(sec, card, { y: (odd ? 14 : 28) * scale }, { y: (odd ? -12 : -22) * scale });
+      });
+    });
+
+    // 10. /contact page hero & symmetric grid parallax (keeps left form and right cards locked level)
+    const contactHero = document.querySelector('.contact-hero');
+    if (contactHero) {
+      scrubRange(contactHero, '.contact-hero .sky-decor .px-star, .contact-hero .sky-decor .px-sparkle', { y: 0 }, { y: 26 * scale }, { start: 'top top', end: 'bottom top' });
+      scrubRange(contactHero, '.contact-hero__title, .contact-hero__lede', { y: 0 }, { y: -18 * scale }, { start: 'top top', end: 'bottom top' });
+    }
+    const contactGrid = document.querySelector('.contact-grid');
+    if (contactGrid) {
+      scrubRange(contactGrid, '.contact-grid', { y: 20 * scale }, { y: -16 * scale });
+    }
+  };
+
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 64rem)', () => {
+    attachParallax(1);
+  });
+
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 63.9375rem)', () => {
+    attachParallax(0.45);
+  });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+}
+
+/* --------------------------------------------------------------------------
+ * 10. Interactive AST Write-Guard Simulator (#architecture)
+ *     - Live cancellable GSAP timeline per scenario (no border shear, no race conditions)
+ *     - Plays once on scroll-in, replays on button click or scenario switch
+ *     - Snaps immediately under prefers-reduced-motion: reduce
+ * -------------------------------------------------------------------------- */
+function initSafetySimulator() {
+  const root = document.querySelector<HTMLElement>('[data-safety-sim]');
+  if (!root) return;
+
+  const dataScript = root.querySelector<HTMLScriptElement>('[data-safety-data]');
+  if (!dataScript?.textContent) return;
+
+  type Gate = { step: string; label: string; spec: string; result: 'pass' | 'refuse' | 'skip'; detail: string };
+  type OutputLine = { kind: 'ctx' | 'del' | 'add' | 'note' | 'err'; text: string };
+  type Scenario = {
+    id: string;
+    label: string;
+    outcome: 'commit' | 'refuse';
+    action: string;
+    file: string;
+    verdictCode: string;
+    verdictMeta: string;
+    sourceLines: { text: string; highlight?: 'safe' | 'warn' }[];
+    gates: Gate[];
+    outputLines: OutputLine[];
+  };
+
+  let scenarios: Scenario[] = [];
+  try {
+    scenarios = JSON.parse(dataScript.textContent) as Scenario[];
+  } catch {
+    return;
+  }
+  if (!scenarios.length) return;
+
+  const pills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-safety-scenario]'));
+  const replayBtn = root.querySelector<HTMLButtonElement>('[data-safety-replay]');
+  const nodes = Array.from(root.querySelectorAll<HTMLElement>('[data-gate-node]'));
+  const wires = Array.from(root.querySelectorAll<HTMLElement>('[data-gate-wire]'));
+  const fileEl = root.querySelector<HTMLElement>('[data-sim-file]');
+  const actionEl = root.querySelector<HTMLElement>('[data-sim-action]');
+  const sourceEl = root.querySelector<HTMLElement>('[data-sim-source]');
+  const verdictPane = root.querySelector<HTMLElement>('[data-sim-verdict-pane]');
+  const verdictEl = root.querySelector<HTMLElement>('[data-sim-verdict]');
+  const metaEl = root.querySelector<HTMLElement>('[data-sim-meta]');
+  const outputEl = root.querySelector<HTMLElement>('[data-sim-output]');
+
+  let activeId = scenarios[0].id;
+  let activeTl: gsap.core.Timeline | null = null;
+
+  const badgeText = (state: string) => {
+    if (state === 'checking') return 'CHECK';
+    if (state === 'pass') return 'PASS';
+    if (state === 'refuse') return 'REFUSED';
+    if (state === 'skip') return 'HALTED';
+    return 'WAIT';
+  };
+
+  const renderLines = (
+    host: HTMLElement | null,
+    lines: { text: string; cls?: string }[]
+  ) => {
+    if (!host) return;
+    const code = document.createElement('code');
+    for (const item of lines) {
+      const span = document.createElement('span');
+      span.className = item.cls ? `safety-code__line ${item.cls}` : 'safety-code__line';
+      span.textContent = item.text;
+      code.appendChild(span);
+    }
+    host.replaceChildren(code);
+  };
+
+  const applyStaticContent = (sc: Scenario) => {
+    if (fileEl) fileEl.textContent = sc.file;
+    if (actionEl) actionEl.textContent = sc.action;
+    renderLines(
+      sourceEl,
+      sc.sourceLines.map((l) => ({
+        text: l.text,
+        cls: l.highlight ? `safety-code__line--${l.highlight}` : undefined,
+      }))
+    );
+    nodes.forEach((node, idx) => {
+      const g = sc.gates[idx];
+      if (!g) return;
+      const lbl = node.querySelector<HTMLElement>('[data-gate-label]');
+      const spec = node.querySelector<HTMLElement>('[data-gate-spec]');
+      const det = node.querySelector<HTMLElement>('[data-gate-detail]');
+      if (lbl) lbl.textContent = g.label;
+      if (spec) spec.textContent = g.spec;
+      if (det) det.textContent = g.detail;
+    });
+  };
+
+  const setNodeState = (idx: number, state: 'idle' | 'checking' | 'pass' | 'refuse' | 'skip') => {
+    const node = nodes[idx];
+    if (!node) return;
+    node.setAttribute('data-state', state);
+    const badge = node.querySelector<HTMLElement>('[data-gate-badge]');
+    if (badge) badge.textContent = badgeText(state);
+  };
+
+  const applyFinalVerdict = (sc: Scenario) => {
+    verdictPane?.setAttribute('data-outcome', sc.outcome);
+    if (verdictEl) verdictEl.textContent = sc.verdictCode;
+    if (metaEl) metaEl.textContent = sc.verdictMeta;
+    renderLines(
+      outputEl,
+      sc.outputLines.map((l) => ({ text: l.text, cls: `safety-code__line--${l.kind}` }))
+    );
+  };
+
+  const runScenario = (id: string, animate = true) => {
+    const sc = scenarios.find((s) => s.id === id) ?? scenarios[0];
+    activeId = sc.id;
+
+    if (activeTl) {
+      activeTl.kill();
+      activeTl = null;
+    }
+
+    pills.forEach((p) => {
+      const selected = p.dataset.safetyScenario === sc.id;
+      p.classList.toggle('is-active', selected);
+      p.setAttribute('aria-selected', selected ? 'true' : 'false');
+      p.setAttribute('tabindex', selected ? '0' : '-1');
+    });
+
+    applyStaticContent(sc);
+    applyFinalVerdict(sc);
+
+    // Reset wire fills & pulses cleanly
+    wires.forEach((w) => {
+      const fill = w.querySelector<HTMLElement>('.safety-wire__fill');
+      const pulse = w.querySelector<HTMLElement>('.safety-wire__pulse');
+      w.setAttribute('data-state', 'idle');
+      if (fill) gsap.set(fill, { scaleX: 0 });
+      if (pulse) gsap.set(pulse, { opacity: 0, xPercent: 0, left: '0%' });
+    });
+
+    if (!animate || prefersReduced()) {
+      sc.gates.forEach((g, idx) => {
+        setNodeState(idx, g.result);
+        const w = wires[idx];
+        if (w) {
+          w.setAttribute('data-state', g.result);
+          const fill = w.querySelector<HTMLElement>('.safety-wire__fill');
+          if (fill) gsap.set(fill, { scaleX: g.result === 'pass' ? 1 : 0 });
+        }
+      });
+      if (verdictPane) gsap.set(verdictPane, { opacity: 1, y: 0 });
+      return;
+    }
+
+    nodes.forEach((_, idx) => setNodeState(idx, 'idle'));
+    if (verdictPane) gsap.set(verdictPane, { opacity: 0.35 });
+
+    const tl = gsap.timeline();
+    activeTl = tl;
+
+    let halted = false;
+    sc.gates.forEach((g, idx) => {
+      if (halted) return;
+
+      tl.call(() => setNodeState(idx, 'checking'));
+      tl.to({}, { duration: 0.17 });
+
+      if (g.result === 'pass') {
+        tl.call(() => setNodeState(idx, 'pass'));
+        const w = wires[idx];
+        if (w) {
+          const fill = w.querySelector<HTMLElement>('.safety-wire__fill');
+          const pulse = w.querySelector<HTMLElement>('.safety-wire__pulse');
+          tl.call(() => w.setAttribute('data-state', 'pass'));
+          if (fill) {
+            tl.to(fill, { scaleX: 1, duration: 0.2, ease: 'power2.out' }, '<');
+          }
+          if (pulse) {
+            tl.fromTo(
+              pulse,
+              { opacity: 1, left: '0%' },
+              { left: '100%', opacity: 0, duration: 0.22, ease: 'power2.inOut' },
+              '<'
+            );
+          }
+        }
+      } else if (g.result === 'refuse') {
+        halted = true;
+        tl.call(() => {
+          setNodeState(idx, 'refuse');
+          for (let k = idx + 1; k < sc.gates.length; k++) {
+            setNodeState(k, 'skip');
+          }
+        });
+        if (nodes[idx]) {
+          tl.fromTo(
+            nodes[idx],
+            { x: -4 },
+            { x: 0, duration: 0.24, ease: 'elastic.out(1.2, 0.35)', clearProps: 'transform' }
+          );
+        }
+      }
+    });
+
+    if (verdictPane) {
+      tl.to(verdictPane, { opacity: 1, duration: 0.24, ease: 'power2.out' });
+    }
+  };
+
+  pills.forEach((pill, index) => {
+    pill.addEventListener('click', () => {
+      const id = pill.dataset.safetyScenario;
+      if (id) runScenario(id, true);
+    });
+    pill.addEventListener('keydown', (event) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      let next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % pills.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + pills.length) % pills.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = pills.length - 1;
+      pills[next].focus();
+      const id = pills[next].dataset.safetyScenario;
+      if (id) runScenario(id, true);
+    });
+  });
+
+  replayBtn?.addEventListener('click', () => runScenario(activeId, true));
+
+  // Auto-play live packet trace once when section scrolls into view
+  if (!prefersReduced()) {
+    ScrollTrigger.create({
+      trigger: root,
+      start: 'top 78%',
+      once: true,
+      onEnter: () => runScenario(activeId, true),
+    });
+  } else {
+    runScenario(activeId, false);
+  }
+}
+
 // Boot once DOM is ready
-initSmoothScroll();
+const lenisInstance = initSmoothScroll();
 initScrollChoreography();
+initAtmosphericClouds();
+initSectionParallax();
+initSafetySimulator();
 initVideoPlayers();
-initInteractions();
+initInteractions(lenisInstance);
 initDocsNavigation();
 initHeaderAndStars();
 initContactForm();
