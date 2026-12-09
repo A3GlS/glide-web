@@ -4,19 +4,20 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
 ---
 
 <DocsLayout
-  title="Visual Workspace Docs | Glide Artboards, Live Preview, Layers & Shortcuts"
-  description="Glide visual workspace: frozen artboards, Live Preview, layers, CSS animations, effects, the Assets board, the Code panel and every keyboard shortcut."
+  title="Visual Workspace Docs | Glide Hybrid Studio, Live Preview, WATCH AST & Shortcuts"
+  description="Glide v3.1 Hybrid Studio workspace: 40px topbar with 55 Figma frame presets and Light/Dark theme toggle, 42px 8-bit icon rail with 24x24 SVGs, frozen artboards, Live Preview, Design/Code/Tokens tabs, WATCH AST diff drawer, Changelog footer, and shortcuts."
   heading="Visual workspace"
-  lede="Frozen artboards, Live Preview, layers, animations, assets, the code panel and the shortcuts that tie them together."
+  lede="Hybrid Studio chrome: 40px topbar, 42px 8-bit icon rail, frozen artboards, Live Preview, Design/Code/Tokens tabs, WATCH AST diffs, Changelog/Updater footer, and every shortcut."
   page="/docs/workspace"
 >
-      <!-- 4b. Visual Workspace: Artboards, Live Preview & Layers -->
+      <!-- 4b. Visual Workspace: Studio Chrome, Artboards & Live Preview -->
       <section class="docs-section" id="canvas-artboards" aria-labelledby="h-canvas-artboards">
-        <h2 class="docs-section__title" id="h-canvas-artboards">Artboards, Live Preview &amp; Layers</h2>
+        <h2 class="docs-section__title" id="h-canvas-artboards">Studio Chrome, Artboards &amp; Live Preview</h2>
         <p class="docs-prose">
-          Glide v3.1 separates calm visual editing from live app execution. Every canvas artboard
-          freezes once settled so selection handles, drag snapping, and agent screenshots stay steady,
-          while a dedicated Live Preview panel runs the real interactive app beside it.
+          Glide v3.1 pairs calm visual editing with a single-row 40px Hybrid Studio topbar and 42px
+          8-bit icon rail. Every canvas artboard freezes once settled so selection handles, drag
+          snapping, and agent screenshots stay steady, while a dedicated Live Preview panel runs the
+          real interactive app beside it.
         </p>
 
         <div class="stage-shell">
@@ -29,7 +30,7 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
                 height="1540"
                 loading="lazy"
                 decoding="async"
-                alt="Annotated map of every bar, panel, and tool in Glide v3.1"
+                alt="Annotated 17-callout map of Glide v3.1 Hybrid Studio: 40px topbar with 55 Figma frame presets and theme toggle, 42px 8-bit icon rail with 24x24 SVGs, Design/Code/Tokens inspector, 13-tool bar, WATCH AST diff drawer, and Changelog/npm updater footer"
                 style="object-fit: contain; background: #0E0F12;"
               />
             </picture>
@@ -37,24 +38,44 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
         </div>
 
         <ul class="docs-list">
+          <li><strong>40px Hybrid Studio topbar:</strong> Houses the active file &amp; Git branch/PR popover, dev server port pill, route switcher, quick <code>1440 / 768 / 390</code> buttons + searchable <strong>55-preset Figma frame picker</strong> (with custom <code>W × H</code> and swap), <strong>Breakpoints</strong>, <strong>Guides</strong> popover (rulers, 8px grid, object/pixel snap, Git mode), <strong>Instant / Staged</strong> toggle, <strong>Live</strong> preview button, <code>- / % / + / Fit</code> zoom controls, pasteboard detach, and <strong>Carbon Obsidian Dark / Daylight Ash Light</strong> theme toggle.</li>
+          <li><strong>42px 8-bit icon rail:</strong> Crisp <strong>24×24 pixel-stepped SVGs</strong> switch the left workspace cleanly between <strong>Layers</strong>, <strong>Pages &amp; Routes</strong>, <strong>Assets Board</strong> (<code>Ctrl+Alt+A</code>), <strong>History</strong> (<code>Ctrl+Alt+H</code>), <strong>MCP Agent Hub</strong>, <strong>Code Panel</strong> (<code>Ctrl+Alt+C</code>), and <strong>Keyboard Shortcuts</strong> (<code>?</code>).</li>
           <li><strong>Static frozen artboards:</strong> Entrance animations finish at their resting state (<code>opacity: 1</code>) while looping keyframes, media playback, scroll-driven animations, and repeating timers pause. Vite HMR and the Glide bridge stay live.</li>
           <li><strong>Multi-artboard routes &amp; breakpoints:</strong> Add route artboards from Pages or toggle <strong>Breakpoints</strong> to edit Desktop, tablet, and mobile side by side with per-artboard size and isolated light/dark color scheme. Drag artboards by title with both-axis snapping; layout persists per project in editor <code>localStorage</code>.</li>
-          <li><strong>Live Preview panel &amp; pop-out:</strong> Click <strong>Live Preview</strong> to open an always-interactive side panel or <code>noopener,noreferrer</code> pop-out window where CSS/JS animations, scroll parallax, links, and popovers run freely. Reloads automatically after source writes and never participates in editor message trust.</li>
+          <li><strong>Live Preview panel &amp; pop-out:</strong> Click <strong>Live</strong> in the topbar to open an always-interactive side panel or <code>noopener,noreferrer</code> pop-out window where CSS/JS animations, scroll parallax, links, and popovers run freely. Reloads automatically after source writes and never participates in editor message trust.</li>
           <li><strong>Artboard-grouped Layers:</strong> Layers group under each canvas artboard with workspace-only <strong>Lock</strong> (click-through) and canvas-only <strong>Hide</strong> (never writes to source, stays visible in Live Preview). Use <code>Ctrl+click</code> (<code>⌘+click</code>) to cycle through stacked elements behind the top layer.</li>
         </ul>
       </section>
 
-      <!-- 4c. Animations, Effects, Assets, Code Panel, Theme & Branch Publish -->
+      <!-- 4c. Inspector Tabs, WATCH AST, Animations, Assets & Updater -->
       <section class="docs-section" id="canvas-tools" aria-labelledby="h-canvas-tools">
-        <h2 class="docs-section__title" id="h-canvas-tools">Animations, Effects, Assets &amp; Code</h2>
+        <h2 class="docs-section__title" id="h-canvas-tools">Inspector Tabs, WATCH AST, Assets &amp; Updater</h2>
 
         <div class="docs-two-col">
           <div class="docs-card">
+            <h3>Design, Code &amp; Tokens Inspector</h3>
+            <p>
+              Switch the right sidebar across three tabs: <strong>Design</strong> for visual styles, authored props,
+              layout, interactions, and effects; read-only <strong>Code</strong> (<code>Ctrl+Alt+C</code>) scrolled to the
+              exact selected span with Copy and Open in editor; and <strong>Tokens</strong> for Tailwind v3/v4{' '}
+              <code>@theme</code> colors, fonts, palette swatches, and shadcn CSS variables. Commit and open a PR from Branch mode.
+            </p>
+          </div>
+          <div class="docs-card">
+            <h3>WATCH AST Diff Drawer &amp; 13-Tool Bar</h3>
+            <p>
+              The floating 13-tool canvas bar integrates an <code>AST DIFF</code> status pill showing live{' '}
+              <code>+</code> / <code>-</code> line counts. Toggle the collapsible <strong>WATCH AST</strong> drawer
+              with <code>D</code> (or click the pill) to review every disk write line-by-line with one-click{' '}
+              <strong>Undo</strong> and <strong>Copy</strong>.
+            </p>
+          </div>
+          <div class="docs-card">
             <h3>CSS Animation Layer</h3>
             <p>
-              Author <code>enter</code>, <code>in-view</code> (<code>@supports (animation-timeline: view())</code>
-              with visible fallback), and <code>loop</code> presets (fade, slide, scale, blur) into Tailwind v4
-              <code>@theme</code>, Tailwind v3 <code>tailwind.config</code>, or plain CSS with mandatory
+              Author <code>enter</code>, <code>in-view</code> (<code>@supports (animation-timeline: view())</code>{' '}
+              with visible fallback), and <code>loop</code> presets (fade, slide, scale, blur) into Tailwind v4{' '}
+              <code>@theme</code>, Tailwind v3 <code>tailwind.config</code>, or plain CSS with mandatory{' '}
               <code>prefers-reduced-motion</code> and atomic multi-file undo. JS-driven elements (Framer Motion,
               GSAP, AOS, Svelte transitions, Vue <code>v-motion</code>) are detected and left read-only.
             </p>
@@ -71,17 +92,18 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
           <div class="docs-card">
             <h3>Assets Board (Ctrl Alt A)</h3>
             <p>
-              Browse <code>public/</code>, <code>static/</code>, and <code>src/assets/</code> with image dimensions,
-              Used-In counts, sandboxed previews, multi-file upload, click-to-insert/replace <code>&lt;img&gt;</code>,
-              and drag-and-drop onto any artboard.
+              Open from the 42px 8-bit icon rail to browse <code>public/</code>, <code>static/</code>, and{' '}
+              <code>src/assets/</code> with image dimensions, live <code>Used in</code> counts, sandboxed previews,
+              multi-file upload, click-to-insert/replace <code>&lt;img&gt;</code>, and drag-and-drop onto any artboard.
             </p>
           </div>
           <div class="docs-card">
-            <h3>Code Panel (Ctrl Alt C), Theme &amp; PRs</h3>
+            <h3>Changelog &amp; npm Multi-Release Updater</h3>
             <p>
-              Switch the right sidebar between <strong>Design</strong> and read-only <strong>Code</strong> scrolled
-              to the exact selected source span with Copy and Open in editor. Edit Tailwind v3/v4 &amp; shadcn CSS
-              variables in <strong>Theme</strong>, or commit, push, and open a pull request directly from Branch mode.
+              The footer status bar displays live WebSocket/AST telemetry, active source coordinates, a filterable{' '}
+              <strong>Release Changelog</strong> dialog (All, Added, Fixed, Breaking), and a server-backed{' '}
+              <strong>npm Updater</strong> (<code>Check updates</code>) that shows pending releases and upgrades{' '}
+              <code>@srivarsank/glide</code> in place.
             </p>
           </div>
         </div>
@@ -91,7 +113,7 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
       <section class="docs-section" id="shortcuts" aria-labelledby="h-shortcuts">
         <h2 class="docs-section__title" id="h-shortcuts">Keyboard shortcuts</h2>
         <p class="docs-prose">
-          On macOS, substitute <code>⌘</code> for <code>Ctrl</code>. When an element is selected,
+          On macOS, substitute <code>⌘</code> for <code>Ctrl</code>. When an element is selected,{' '}
           <code>[</code> and <code>]</code> arrange z-order; with nothing selected, they toggle panels.
         </p>
 

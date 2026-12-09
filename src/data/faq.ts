@@ -171,7 +171,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'multiple-pages',
         q: 'Can I see more than one page at once?',
-        a: 'Yes. Add any route from the Pages panel as its own artboard, each with its own size and light or dark color scheme, and arrange them on the canvas. The arrangement is remembered per project and never written to your source.',
+        a: 'Yes. Open Pages from the 42px 8-bit icon rail (or use the route switcher in the 40px topbar) to add any route as its own artboard, each with its own preset size and light or dark color scheme. The arrangement is remembered per project and never written to your source.',
       },
       {
         id: 'states',
@@ -186,17 +186,17 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'theme',
         q: 'Can I change design tokens?',
-        a: 'Yes. The Theme panel edits Tailwind v3 and v4 theme values and shadcn CSS variables.',
+        a: 'Yes. Switch to the Tokens tab in the right inspector (Design | Code | Tokens) to edit Tailwind v3 and v4 @theme values, fonts, and shadcn CSS variables.',
       },
       {
         id: 'assets',
         q: 'How do I add images and icons?',
-        a: 'Open the Assets board (Ctrl Alt A) to browse public/, static/ and src/assets/, upload files, and insert, replace or drag an image onto any artboard. You can also paste images, SVG and JSX straight from your clipboard.',
+        a: 'Open the Assets board from the 42px 8-bit rail (or Ctrl Alt A) to browse public/, static/ and src/assets/, check Used-In badges, upload files, and insert, replace or drag an image onto any artboard. You can also paste images, SVG and JSX straight from your clipboard.',
       },
       {
         id: 'see-code',
         q: 'Can I see the code for what I selected?',
-        a: 'Yes. The Code panel (Ctrl Alt C) shows the selected element’s exact source span, read-only, with Copy and Open in editor.',
+        a: 'Yes. Switch to the Code tab in the inspector (Ctrl Alt C or the Code icon on the left rail) to view the selected element’s exact source span, read-only, with Copy and Open in editor, or press D to toggle the WATCH AST diff drawer.',
       },
       {
         id: 'export',
@@ -206,7 +206,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'shortcuts',
         q: 'Are there keyboard shortcuts?',
-        a: 'Plenty. V selects, H pans, F draws a frame, T adds text, P draws a pen path, arrows nudge by 1 px (10 px with Shift), Ctrl G groups and Ctrl 0 fits the canvas to the screen.',
+        a: 'Plenty. V selects, H pans, F draws a frame, T adds text, P draws a pen path, D toggles the WATCH AST diff drawer, arrows nudge by 1 px (10 px with Shift), Ctrl G groups, Ctrl 0 fits the canvas to the screen, and ? opens the shortcuts dialog.',
         link: { href: '/docs/workspace#shortcuts', label: 'Every shortcut' },
       },
     ],
@@ -330,7 +330,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'changelog',
         q: 'Where can I see what changed between versions?',
-        a: 'Each version has release notes on GitHub Releases, and the repository keeps a CHANGELOG.md.',
+        a: 'Each version has release notes on GitHub Releases, the repository keeps a CHANGELOG.md, and the editor footer includes a filterable Release Changelog dialog plus an npm Updater.',
         link: { href: 'https://github.com/SrivarsanK/Glide/releases', label: 'GitHub Releases' },
       },
     ],

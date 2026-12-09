@@ -25,11 +25,11 @@ export const DOCS_NAV: DocsNavGroup[] = [
   {
     group: 'Visual workspace',
     href: '/docs/workspace',
-    blurb: 'Frozen artboards, Live Preview, layers, animations, assets, the code panel and shortcuts.',
+    blurb: '40px topbar, 42px 8-bit rail, frozen artboards, Live Preview, Design/Code/Tokens tabs, WATCH AST drawer, Changelog & shortcuts.',
     tile: 'target',
     items: [
-      { id: 'canvas-artboards', label: 'Artboards, Live Preview & Layers' },
-      { id: 'canvas-tools', label: 'Animations, Effects, Assets & Code' },
+      { id: 'canvas-artboards', label: 'Studio Chrome, Artboards & Live Preview' },
+      { id: 'canvas-tools', label: 'Inspector Tabs, WATCH AST, Assets & Updater' },
       { id: 'shortcuts', label: 'Keyboard shortcuts' },
     ],
   },
@@ -137,7 +137,7 @@ export const ARCHITECTURE_PARTS = [
   },
   {
     part: 'Editor',
-    role: 'Canvas UI (artboards, Live Preview panel, Layers, Assets board, Design/Code tabs) served on 127.0.0.1',
+    role: 'Hybrid Studio UI (40px topbar with 55 Figma presets & Light/Dark toggle, 42px 8-bit icon rail with 24x24 pixel-stepped SVGs, artboards, Live Preview, Layers, Assets, Design/Code/Tokens tabs, WATCH AST drawer, Changelog & npm Updater) on 127.0.0.1',
     location: 'packages/overlay',
   },
   {
@@ -234,16 +234,19 @@ export const SHORTCUT_GROUPS = [
   {
     title: 'View & panels',
     rows: [
-      ['Ctrl 0', 'Fit to screen'],
+      ['Ctrl 0 / Shift 1', 'Fit frame to screen'],
+      ['Shift 2', 'Fit selection'],
       ['Ctrl 1', 'Zoom to 100%'],
       ['[ / ]', 'Toggle left / right panel'],
       ['\\', 'Toggle both panels'],
+      ['D', 'Toggle WATCH AST diff drawer'],
       ['Shift G', 'Toggle grid overlay'],
       ['Ctrl ;', 'Toggle rulers & guides'],
       ['Ctrl Alt H', 'History panel'],
       ['Ctrl Alt A', 'Asset board'],
       ['Ctrl Alt C', 'Read-only Code panel'],
       ['Ctrl E', 'Export PNG / JPG'],
+      ['?', 'Keyboard shortcuts dialog'],
       ['Esc', 'Cancel or deselect'],
     ],
   },
@@ -316,7 +319,7 @@ export const TROUBLESHOOTING_ROWS = [
   {
     code: 'Animations look paused on canvas',
     cause: 'Design mode intentionally freezes settled artboards (entrances finish at opacity: 1; loops and timers pause) for crisp selection and screenshots.',
-    fix: 'Click Live Preview in the top bar (or Pop out, or Play in the Animation section) to watch live motion, scroll parallax, and interactions.',
+    fix: 'Click Live in the 40px topbar (or Pop out, or Play in the Animation section) to watch live motion, scroll parallax, and interactions.',
   },
   {
     code: 'No [Glide] Editor: line',

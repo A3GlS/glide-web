@@ -8,7 +8,7 @@ export const GET: APIRoute = () => {
     type: 'link',
     title: 'Glide: Visual Editor for React, Vue, Svelte, Astro & Next.js',
     description:
-      'Open-source local visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML). Frozen artboards, Live Preview, atomic AST diffs, and 18 MCP tools.',
+      'Open-source local Hybrid Studio visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML). Frozen artboards, Live Preview, Design/Code/Tokens tabs, WATCH AST diff drawer, atomic AST diffs, and 18 MCP tools.',
     author_name: 'Srivarsan Kannan',
     author_url: 'https://srivarsank.github.io/',
     provider_name: 'Glide',

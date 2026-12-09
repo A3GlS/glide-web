@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     '# Glide (@srivarsank/glide v3.1.0): Complete Technical Reference',
     '',
     'Glide is an Apache 2.0 open-source, local, code-native visual editor for Vite 6–8 projects and Next.js dev servers (Node.js >= 22.22.0).',
-    'Highlights in v3.1.0: static frozen artboards, separate always-interactive Live Preview panel & pop-out, artboard-grouped Layers (workspace lock/hide, Ctrl+click select-behind), CSS Animation layer (enter/in-view/loop with prefers-reduced-motion), Assets board (Ctrl+Alt+A), read-only Code panel (Ctrl+Alt+C), Effects (shadows, blurs, rotation, inside/outside strokes), System clipboard (JSX-only), SVG shapes & Pen tool, Theme tokens panel, Branch PR publish, Next.js React owner-stack support, and 18 MCP tools.',
+    'Highlights in v3.1.0: Hybrid Studio 40px topbar (55 Figma frame presets, -/+ zoom, Carbon Obsidian Dark & Daylight Ash Light theme toggle), 42px 8-bit icon rail with 24x24 pixel-stepped SVGs, static frozen artboards, separate always-interactive Live Preview panel & pop-out, artboard-grouped Layers (workspace lock/hide, Ctrl+click select-behind), CSS Animation layer (enter/in-view/loop with prefers-reduced-motion), Assets board (Ctrl+Alt+A), Design/Code/Tokens inspector tabs (read-only Code Ctrl+Alt+C + Tailwind/shadcn Tokens), collapsible WATCH AST diff drawer (D), Effects (shadows, blurs, rotation, inside/outside strokes), System clipboard (JSX-only), SVG shapes & Pen tool, footer Release Changelog & npm multi-release Updater, Branch PR publish, Next.js React owner-stack support, and 18 MCP tools.',
     'Website: https://www.glidesrc.com',
     'Repository: https://github.com/SrivarsanK/Glide',
     'npm: https://www.npmjs.com/package/@srivarsank/glide',

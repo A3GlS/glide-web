@@ -114,7 +114,7 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     label: 'Freeze & click',
     headline: 'Hold the animation still. Click the real <h1>.',
     story:
-      'Entrances and hover states refuse to sit still on a live site. Glide freezes the desktop artboard on the left so you select Hero.tsx:32 cleanly — while Live Preview on the right keeps running real scroll and clicks.',
+      'Entrances and hover states refuse to sit still on a live site. Toggle Live in the 40px topbar to run real scroll, hover, and clicks in the Live Preview panel on the right — while the frozen Hero.tsx:32 artboard stays steady on the left.',
     outcome: 'Hero.tsx:32 locked · Live Preview running',
     nextLabel: 'Next: Check 4 breakpoints →',
     webp: '/assets/story-01-live-preview.webp',
@@ -122,7 +122,7 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     width: 1920,
     height: 1200,
     caption: '01 · Frozen Hero.tsx artboard beside unfrozen Live Preview.',
-    alt: 'Glide v3.1 editor with outburst callouts highlighting the frozen Hero.tsx:32 artboard selection and the unfrozen Live Preview panel',
+    alt: 'Glide v3.1 Hybrid Studio with outburst callouts highlighting the frozen Hero.tsx:32 artboard selection beside the unfrozen Live Preview panel, 40px topbar, 42px 8-bit icon rail, and Design/Code/Tokens inspector',
   },
   {
     id: 'breakpoints',
@@ -130,7 +130,7 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     label: '4 breakpoints',
     headline: 'Fix mobile without breaking desktop.',
     story:
-      'Open Desktop, base, sm, and md artboards side by side. Selection outlines stay synced across all four viewports, so adjusting type or spacing writes exact responsive Tailwind prefixes straight to source.',
+      'Choose from 55 Figma frame presets in the 40px topbar or toggle Breakpoints to inspect Desktop (1440px), base, sm, and md artboards side by side. Edits sync across viewports and write exact responsive Tailwind prefixes straight to source.',
     outcome: '4 viewports synced · exact md: prefix written',
     nextLabel: 'Next: Drop assets & verify code →',
     webp: '/assets/story-02-breakpoints.webp',
@@ -138,7 +138,7 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     width: 1920,
     height: 1200,
     caption: '02 · Desktop, base, sm, and md artboards synced side by side.',
-    alt: 'Glide v3.1 editor with outburst callouts magnifying the 1440px Desktop primary selection and synced base, sm, and md breakpoint artboards',
+    alt: 'Glide v3.1 Hybrid Studio with outburst callouts magnifying the 1440px Desktop primary selection and synced base, sm, and md breakpoint artboards under the 40px topbar',
   },
   {
     id: 'code-assets',
@@ -146,15 +146,15 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     label: 'Assets & code',
     headline: 'Drop the asset. Inspect the exact AST lines.',
     story:
-      'Drag fernway-mark.svg straight from the Assets Board (Ctrl Alt A) with live Used-In tracking on the left, while the Code tab (Ctrl Alt C) jumps directly to src/Hero.tsx L32–34 so you verify every edit as it lands.',
+      'Open the Assets Board from the 42px 8-bit icon rail (Ctrl Alt A) to drag fernway-mark.svg with live Used-In tracking on the left, while the Code tab in the Design/Code/Tokens inspector (Ctrl Alt C) jumps straight to src/Hero.tsx L32–34.',
     outcome: 'src/Hero.tsx L32–34 · formatting untouched',
     nextLabel: 'Next: Stage diffs & ship →',
     webp: '/assets/story-03-code-assets.webp',
     png: '/assets/story-03-code-assets.png',
     width: 1920,
     height: 1200,
-    caption: '03 · Assets Board with Used-In badges + Code panel on L32–34.',
-    alt: 'Glide v3.1 editor with outburst callouts magnifying the Assets Board Used in 1 badge on the left and the Code tab highlighting Hero.tsx lines 32 to 34 on the right',
+    caption: '03 · Assets Board with Used-In badges + Code tab on L32–34.',
+    alt: 'Glide v3.1 Hybrid Studio with outburst callouts magnifying the Assets Board Used in 1 badge on the 42px 8-bit rail and the Code tab highlighting Hero.tsx lines 32 to 34 in the Design/Code/Tokens inspector',
   },
   {
     id: 'editor-map',
@@ -162,15 +162,15 @@ export const WORKSPACE_CAPTURES: WorkspaceCapture[] = [
     label: 'Stage & ship',
     headline: 'Review Staged diffs, open a PR, or hand off to AI.',
     story:
-      'Switch between Instant writes and Staged Before/After review, inspect Theme tokens and Animations, commit straight to a Git branch, or hand your live selection to Claude or Cursor over 18 MCP tools.',
-    outcome: 'Staged diff reviewed · 0 export files',
+      'Switch between Instant writes and Staged Before/After review, edit Tailwind @theme tokens in the Tokens tab, inspect live disk diffs in the WATCH AST drawer (D), commit to a Git branch PR, or hand selections to 18 MCP tools.',
+    outcome: 'Staged diff & WATCH AST · 0 export files',
     nextLabel: 'See how it stays safe ↓',
     webp: '/assets/story-04-stage-ship.webp',
     png: '/assets/story-04-stage-ship.png',
     width: 1920,
     height: 1200,
-    caption: '04 · Instant/Staged writes, Git branch publish, Theme tokens, and 13-tool bar.',
-    alt: 'Glide v3.1 editor with outburst callouts magnifying Staged writes and Git branch controls, Tailwind Theme tokens, and the 13-tool canvas bar',
+    caption: '04 · Staged diffs, Tokens tab, 13-tool bar, and WATCH AST drawer.',
+    alt: 'Glide v3.1 Hybrid Studio with callouts magnifying Staged Before/After controls, the Tokens tab, the 13-tool bar with AST DIFF toggle, and the WATCH AST diff drawer',
   },
 ];
 
@@ -581,7 +581,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'frozen-live-preview',
     question: 'Why are animations paused on canvas artboards? How do I preview motion and scroll?',
     answer:
-      'In Design mode, settled artboards freeze so entrance animations rest at opacity: 1 and loops, media, and repeating timers pause. That keeps selection, resizing, and agent screenshots deterministic. Open the separate Live Preview panel or pop-out window (or click Play in the Animation section) to run animations, scroll parallax, and click interactions live while artboards stay still.',
+      'In Design mode, settled artboards freeze so entrance animations rest at opacity: 1 and loops, media, and repeating timers pause. That keeps selection, resizing, and agent screenshots deterministic. Toggle Live in the topbar to open the separate Live Preview panel or pop-out window (or click Play in the Animation section) to run animations, scroll parallax, and click interactions live while artboards stay still.',
   },
   {
     id: 'formatting',
