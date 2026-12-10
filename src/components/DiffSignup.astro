@@ -1,0 +1,54 @@
+---
+interface Props {
+  idPrefix?: string;
+  source?: string;
+  variant?: 'card' | 'bar';
+}
+
+const { idPrefix = 'diff', source = 'glidesrc.com', variant = 'card' } = Astro.props;
+const inputId = `${idPrefix}-email`;
+const honeypotId = `${idPrefix}-website`;
+const statusId = `${idPrefix}-status`;
+---
+
+<div class:list={['diff-signup', variant === 'card' ? 'hook-card diff-signup--card' : 'diff-signup--bar']}>
+  <div class="diff-signup__copy">
+    <div class="hook-kicker-row">
+      <span class="hook-kicker">RELEASE DISPATCH</span>
+      <span class="hook-tag">1× / MO</span>
+    </div>
+    <p class="diff-signup__lede">
+      Monthly Glide diff — releases, AST/MCP tips, zero spam.
+    </p>
+  </div>
+
+  <form
+    class="diff-signup__form"
+    action="/api/subscribe"
+    method="POST"
+    data-diff-signup
+    data-diff-source={source}
+  >
+    <div class="sr-honeypot" aria-hidden="true">
+      <label for={honeypotId}>Website</label>
+      <input id={honeypotId} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <div class="diff-signup__row">
+      <label class="visually-hidden" for={inputId}>Email address for Monthly Glide diff</label>
+      <input
+        class="diff-signup__input"
+        id={inputId}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        inputmode="email"
+        placeholder="you@domain.com"
+      />
+      <button class="btn diff-signup__btn" type="submit" data-diff-submit>
+        Subscribe
+      </button>
+    </div>
+    <p class="diff-signup__status" id={statusId} data-diff-status role="status" aria-live="polite" hidden></p>
+  </form>
+</div>
