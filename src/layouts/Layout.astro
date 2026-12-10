@@ -7,6 +7,7 @@ import '@fontsource/silkscreen/400.css';
 import '@fontsource/silkscreen/700.css';
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/page.css';
 // Latin files of the faces every page shows in its first viewport (nav, headings, body). Vite emits the same
 // hashed file the @font-face rules use, so the preload is reused instead of fetched twice.
@@ -145,5 +146,6 @@ const serializedJsonLd = jsonLd
         else i.addEventListener('error', () => i.remove(), { once: true });
       });
     </script>
+    <Analytics />
   </body>
 </html>
