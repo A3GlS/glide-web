@@ -1,6 +1,6 @@
 ---
 import Mascot from './Mascot.astro';
-import type { PixelBubbleName } from './PixelBubble.astro';
+import { PIXEL_BUBBLE_SIZES, type PixelBubbleName } from '../data/pixel-bubbles';
 
 interface Props {
   id: string;
@@ -21,6 +21,7 @@ const {
   bubbles,
   class: className,
 } = Astro.props;
+const [bubbleWidth, bubbleHeight] = PIXEL_BUBBLE_SIZES[bubble];
 ---
 
 <div class:list={['section-mascot-deck', className]}>
@@ -42,6 +43,8 @@ const {
         class="px-bubble section-mascot-rig__bubble"
         data-mascot-bubble
         src={`/assets/pixel/bubbles/${bubble}.svg`}
+        width={bubbleWidth}
+        height={bubbleHeight}
         alt=""
         aria-hidden="true"
         decoding="async"

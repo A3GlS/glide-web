@@ -1,0 +1,27 @@
+export const PIXEL_BUBBLE_SIZES = {
+  'atomic-rename': [96, 19],
+  boom: [37, 19],
+  bye: [30, 19],
+  cool: [37, 19],
+  hello: [44, 19],
+  hi: [21, 19],
+  live: [35, 19],
+  lol: [30, 19],
+  'mcp-ready': [70, 19],
+  no: [23, 19],
+  ok: [23, 19],
+  omg: [30, 19],
+  'one-click': [54, 19],
+  oops: [37, 19],
+  refused: [58, 19],
+  saved: [44, 19],
+  'ship-it': [52, 19],
+  snap: [37, 19],
+  'thank-you': [70, 19],
+  thanks: [51, 19],
+  wow: [30, 19],
+  yes: [30, 19],
+  'zero-reformats': [84, 19],
+} as const satisfies Record<string, readonly [number, number]>;
+
+export type PixelBubbleName = keyof typeof PIXEL_BUBBLE_SIZES;

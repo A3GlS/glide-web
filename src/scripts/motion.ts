@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { mountPixelTrail } from './pixel-trail';
+import { PIXEL_BUBBLE_SIZES, type PixelBubbleName } from '../data/pixel-bubbles';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -160,6 +161,11 @@ function setMascotBubble(mascotId: string, bubbleName: string, hop = true) {
     const targetSrc = `/assets/pixel/bubbles/${bubbleName}.svg`;
     if (bubbleEl.getAttribute('src') !== targetSrc) {
       bubbleEl.setAttribute('src', targetSrc);
+      const dims = PIXEL_BUBBLE_SIZES[bubbleName as PixelBubbleName];
+      if (dims) {
+        bubbleEl.setAttribute('width', String(dims[0]));
+        bubbleEl.setAttribute('height', String(dims[1]));
+      }
       changed = true;
     }
   }
@@ -1434,10 +1440,25 @@ function initContactForm() {
     });
   });
 
-  const initialTopic = new URLSearchParams(window.location.search).get('topic')?.trim().toLowerCase();
-  if (initialTopic && presets[initialTopic]) {
+  const resolvePresetFromUrl = () => {
+    const hashKey = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+    if (hashKey && presets[hashKey]) return hashKey;
+    const queryKey = new URLSearchParams(window.location.search).get('topic')?.trim().toLowerCase();
+    if (queryKey && presets[queryKey]) return queryKey;
+    return null;
+  };
+
+  const initialTopic = resolvePresetFromUrl();
+  if (initialTopic) {
     applyPreset(initialTopic, false);
   }
+
+  window.addEventListener('hashchange', () => {
+    const hashKey = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+    if (hashKey && presets[hashKey]) {
+      applyPreset(hashKey, true);
+    }
+  });
 
   const notify = (msg: string) => {
     if (!toastEl) return;
