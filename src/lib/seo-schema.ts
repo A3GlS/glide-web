@@ -143,6 +143,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
         height: 512,
       },
       image: `${origin}/assets/social-preview.png`,
+      email: 'mailto:hello@glidesrc.com',
       founder: { '@id': ids.author },
       sameAs: [
         'https://github.com/SrivarsanK/Glide',
@@ -157,7 +158,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       '@id': ids.author,
       name: 'Srivarsan Kannan',
       url: 'https://srivarsank.github.io/',
-      email: 'mailto:srivarsankannan@gmail.com',
+      email: 'mailto:hello@glidesrc.com',
       jobTitle: 'Creator & Maintainer of Glide',
       sameAs: [
         'https://github.com/SrivarsanK',

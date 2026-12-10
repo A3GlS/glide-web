@@ -89,8 +89,8 @@ export const POST: APIRoute = async ({ request }) => {
     html: mail.html,
     attachments: mail.attachments,
     notConfiguredMessage:
-      'Email delivery is not enabled yet. Please email srivarsankannan@gmail.com directly.',
+      'Email delivery is not enabled yet. Please email hello@glidesrc.com directly.',
     sendFailedMessage:
-      'Could not deliver message right now. Please try again or email srivarsankannan@gmail.com directly.',
+      'Could not deliver message right now. Please try again or email hello@glidesrc.com directly.',
   });
 };

@@ -65,6 +65,7 @@ export const GET: APIRoute = () => {
 - GitHub Discussions: https://github.com/SrivarsanK/Glide/discussions
 - npm Package: https://www.npmjs.com/package/@srivarsank/glide
 - YouTube Walkthrough (2:22): https://www.youtube.com/watch?v=itpLGY9rQKU
+- Contact: hello@glidesrc.com (${SITE}/contact)
 - Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan)
 `;
 

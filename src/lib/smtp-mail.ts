@@ -1,6 +1,7 @@
 import nodemailer from 'nodemailer';
 import type { ContactMailAttachment } from './contact-mail-template';
 
+export const PUBLIC_CONTACT_EMAIL = 'hello@glidesrc.com';
 export const DEFAULT_RECIPIENT = 'srivarsankannan@gmail.com';
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -58,20 +59,21 @@ export interface SendSmtpMailOptions {
 }
 
 export async function sendSmtpMail(options: SendSmtpMailOptions): Promise<Response> {
-  const recipient = getEnv('CONTACT_TO') || DEFAULT_RECIPIENT;
+  // Match portfolio Vercel env vars (SMTP_USERNAME / SMTP_PASSWORD) with SMTP_USER / SMTP_PASS fallback
+  const smtpUser = getEnv('SMTP_USERNAME') || getEnv('SMTP_USER');
+  // Deliver directly to CONTACT_TO or SMTP_USERNAME (Gmail) to avoid circular forwarding loops via Cloudflare Routing
+  const recipient = getEnv('CONTACT_TO') || smtpUser || DEFAULT_RECIPIENT;
 
   // Optional local dry-run verification without live SMTP credentials
   if (getEnv('SMTP_DRY_RUN') === 'true') {
     return jsonResponse(200, {
       ok: true,
       dryRun: true,
-      to: recipient,
+      to: PUBLIC_CONTACT_EMAIL,
       subject: options.subject,
     });
   }
 
-  // Match portfolio Vercel env vars (SMTP_USERNAME / SMTP_PASSWORD) with SMTP_USER / SMTP_PASS fallback
-  const smtpUser = getEnv('SMTP_USERNAME') || getEnv('SMTP_USER');
   const smtpPassRaw = getEnv('SMTP_PASSWORD') || getEnv('SMTP_PASS');
   const smtpPass = smtpPassRaw.replace(/\s+/g, '');
   if (!smtpUser || !smtpPass) {
@@ -115,7 +117,7 @@ export async function sendSmtpMail(options: SendSmtpMailOptions): Promise<Respon
     return jsonResponse(200, {
       ok: true,
       messageId: info.messageId,
-      to: recipient,
+      to: PUBLIC_CONTACT_EMAIL,
     });
   } catch (err) {
     console.error(`${options.logPrefix} SMTP send failed:`, err);

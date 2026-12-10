@@ -1482,7 +1482,7 @@ function initContactForm() {
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending...';
     }
-    setStatus('sending', 'Sending message via SMTP to srivarsankannan@gmail.com...');
+    setStatus('sending', 'Sending message via SMTP to hello@glidesrc.com...');
 
     try {
       const res = await fetch('/api/contact', {
@@ -1500,23 +1500,23 @@ function initContactForm() {
       if (!res.ok || !data.ok) {
         const msg =
           data.error ||
-          'Failed to send email. Please try again or email srivarsankannan@gmail.com directly.';
+          'Failed to send email. Please try again or email hello@glidesrc.com directly.';
         setStatus('error', msg);
         notify('Could not send message');
         return;
       }
 
       const successMsg = data.dryRun
-        ? 'Dry-run verified: formatted email template ready for srivarsankannan@gmail.com.'
-        : 'Message delivered to srivarsankannan@gmail.com. Thanks for reaching out.';
+        ? 'Dry-run verified: formatted email template ready for hello@glidesrc.com.'
+        : 'Message delivered to hello@glidesrc.com. Thanks for reaching out.';
       setStatus('success', successMsg);
-      notify('Message sent to srivarsankannan@gmail.com');
+      notify('Message sent to hello@glidesrc.com');
       hopMascot('#contact-mascot');
       if (bodyEl) bodyEl.value = '';
     } catch {
       setStatus(
         'error',
-        'Network error while sending message. Please retry or email srivarsankannan@gmail.com directly.'
+        'Network error while sending message. Please retry or email hello@glidesrc.com directly.'
       );
       notify('Network error sending message');
     } finally {

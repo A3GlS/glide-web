@@ -74,8 +74,8 @@ export const POST: APIRoute = async ({ request }) => {
     html: mail.html,
     attachments: mail.attachments,
     notConfiguredMessage:
-      'Signups are temporarily unavailable. Email srivarsankannan@gmail.com to join the Monthly Glide diff.',
+      'Signups are temporarily unavailable. Email hello@glidesrc.com to join the Monthly Glide diff.',
     sendFailedMessage:
-      'Could not save your signup right now. Try again or email srivarsankannan@gmail.com directly.',
+      'Could not save your signup right now. Try again or email hello@glidesrc.com directly.',
   });
 };
