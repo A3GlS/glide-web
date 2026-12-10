@@ -103,6 +103,14 @@ const CONTACT_GRAPH = [
           <button
             class="preset-btn"
             type="button"
+            data-contact-preset="sprint"
+            aria-pressed="false"
+          >
+            Creator sprint (2 slots/mo)
+          </button>
+          <button
+            class="preset-btn"
+            type="button"
             data-contact-preset="general"
             aria-pressed="false"
           >
@@ -150,6 +158,7 @@ const CONTACT_GRAPH = [
                 <option value="AST / Tailwind bug fix">AST / Tailwind bug fix</option>
                 <option value="Bug report">Bug report</option>
                 <option value="Feature proposal">Feature proposal</option>
+                <option value="Setup & UI polish sprint (creator)">Setup &amp; UI polish sprint (creator)</option>
                 <option value="General inquiry">General inquiry</option>
               </select>
             </div>
@@ -162,6 +171,7 @@ const CONTACT_GRAPH = [
                 <option value="Canvas editor UI & snapping">Canvas editor UI &amp; snapping</option>
                 <option value="MCP server & AI agent skills">MCP server &amp; AI agent skills</option>
                 <option value="Docs, examples & tests">Docs, examples &amp; tests</option>
+                <option value="Glide setup & UI polish sprint">Glide setup &amp; UI polish sprint</option>
                 <option value="Not applicable">Not applicable</option>
               </select>
             </div>
@@ -296,6 +306,28 @@ const CONTACT_GRAPH = [
           </div>
         </section>
 
+        <section class="info-card info-card--sprint" id="sprint" aria-labelledby="sprint-heading">
+          <div class="info-card__head">
+            <h2 class="info-card__title" id="sprint-heading">Work with the creator</h2>
+            <span class="hook-slots">
+              <span class="hook-slots__dot" aria-hidden="true"></span>2 SLOTS / MO
+            </span>
+          </div>
+          <p class="info-card__desc">
+            Need Glide configured on a Vite or Next.js codebase, custom framework/token wiring, or a
+            focused UI polish sprint? Limited to two direct engagements per month with Srivarsan.
+          </p>
+          <div class="contrib-links">
+            <button
+              class="btn btn--quiet"
+              type="button"
+              data-select-contact-preset="sprint"
+            >
+              Prefill sprint inquiry →
+            </button>
+          </div>
+        </section>
+
         <section class="info-card" id="contribute" aria-labelledby="contribute-heading">
           <h2 class="info-card__title" id="contribute-heading">Contribute to Glide (Open Source)</h2>
           <p class="info-card__desc">
@@ -327,6 +359,14 @@ const CONTACT_GRAPH = [
           <div class="contrib-links">
             <a
               class="btn btn--quiet"
+              href="https://github.com/SrivarsanK/Glide/discussions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Discussions ↗
+            </a>
+            <a
+              class="btn btn--quiet"
               href="https://github.com/SrivarsanK/Glide/blob/main/CONTRIBUTING.md"
               target="_blank"
               rel="noopener noreferrer"
@@ -347,7 +387,7 @@ const CONTACT_GRAPH = [
     </div>
   </main>
 
-  <SiteFooter />
+  <SiteFooter showDiffBar={false} />
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </Layout>

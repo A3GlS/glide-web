@@ -1386,6 +1386,13 @@ function initContactForm() {
       placeholder:
         'Share steps to reproduce, framework + Vite version, and any refusal code (e.g. STALE_DIGEST, UNSUPPORTED_OPERATION).',
     },
+    sprint: {
+      kind: 'Setup & UI polish sprint (creator)',
+      area: 'Glide setup & UI polish sprint',
+      subject: '[Glide Sprint] ',
+      placeholder:
+        'Share your stack (Vite/Next.js, React/Vue/Svelte/Astro), what you want set up or polished, timeline, and repo or live URL.',
+    },
     general: {
       kind: 'General inquiry',
       area: 'Not applicable',
@@ -1395,24 +1402,42 @@ function initContactForm() {
   };
 
   const presetButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-contact-preset]'));
+  const applyPreset = (key: string, hop = true) => {
+    const preset = presets[key];
+    if (!preset) return;
+    presetButtons.forEach((b) =>
+      b.setAttribute('aria-pressed', b.dataset.contactPreset === key ? 'true' : 'false')
+    );
+    if (kindEl) kindEl.value = preset.kind;
+    if (areaEl) areaEl.value = preset.area;
+    if (subjectEl) {
+      const cur = subjectEl.value.trim();
+      if (!cur || cur.startsWith('[Glide')) {
+        subjectEl.value = preset.subject;
+      }
+    }
+    if (bodyEl) bodyEl.placeholder = preset.placeholder;
+    if (hop) hopMascot('#contact-mascot');
+  };
+
   presetButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.contactPreset || 'contribution';
-      const preset = presets[key];
-      if (!preset) return;
-      presetButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      if (kindEl) kindEl.value = preset.kind;
-      if (areaEl) areaEl.value = preset.area;
-      if (subjectEl) {
-        const cur = subjectEl.value.trim();
-        if (!cur || cur.startsWith('[Glide')) {
-          subjectEl.value = preset.subject;
-        }
-      }
-      if (bodyEl) bodyEl.placeholder = preset.placeholder;
-      hopMascot('#contact-mascot');
+      applyPreset(btn.dataset.contactPreset || 'contribution', true);
     });
   });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-select-contact-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.selectContactPreset || 'sprint';
+      applyPreset(key, true);
+      nameEl?.focus();
+    });
+  });
+
+  const initialTopic = new URLSearchParams(window.location.search).get('topic')?.trim().toLowerCase();
+  if (initialTopic && presets[initialTopic]) {
+    applyPreset(initialTopic, false);
+  }
 
   const notify = (msg: string) => {
     if (!toastEl) return;
@@ -1500,6 +1525,90 @@ function initContactForm() {
         submitBtn.textContent = originalLabel;
       }
     }
+  });
+}
+
+function initDiffSignup() {
+  const forms = Array.from(document.querySelectorAll<HTMLFormElement>('form[data-diff-signup]'));
+  if (!forms.length) return;
+
+  const toastEl = document.getElementById('copy-toast');
+  const notify = (msg: string) => {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    window.setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+  };
+
+  forms.forEach((form) => {
+    const emailEl = form.querySelector<HTMLInputElement>('input[name="email"]');
+    const websiteEl = form.querySelector<HTMLInputElement>('input[name="website"]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-diff-submit]');
+    const statusEl = form.querySelector<HTMLElement>('[data-diff-status]');
+
+    const setStatus = (state: 'sending' | 'success' | 'error' | null, message = '') => {
+      if (!statusEl) return;
+      if (!state) {
+        statusEl.hidden = true;
+        statusEl.removeAttribute('data-state');
+        statusEl.textContent = '';
+        return;
+      }
+      statusEl.hidden = false;
+      statusEl.setAttribute('data-state', state);
+      statusEl.textContent = message;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const email = (emailEl?.value || '').trim();
+      const website = (websiteEl?.value || '').trim();
+      const source = form.dataset.diffSource || 'glidesrc.com';
+      const originalLabel = submitBtn?.textContent?.trim() || 'Subscribe';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+      }
+      setStatus('sending', 'Adding your email to Monthly Glide diff...');
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, website, source }),
+        });
+        const data = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          dryRun?: boolean;
+          error?: string;
+        };
+
+        if (!res.ok || !data.ok) {
+          setStatus('error', data.error || 'Could not subscribe right now. Please try again.');
+          notify('Could not save signup');
+          return;
+        }
+
+        const successMsg = data.dryRun
+          ? 'Dry-run verified: Monthly Glide diff signup ready.'
+          : 'You are on the Monthly Glide diff list. Zero spam.';
+        setStatus('success', successMsg);
+        notify('Subscribed to Monthly Glide diff');
+        hopMascot('#close-mascot');
+        if (emailEl) emailEl.value = '';
+      } catch {
+        setStatus('error', 'Network error while subscribing. Please try again.');
+        notify('Network error while subscribing');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
+      }
+    });
   });
 }
 
@@ -1755,6 +1864,7 @@ function initSectionParallax() {
     if (closeBand) {
       scrubRange(closeBand, '.band-close .close-brand', { y: 28 * scale }, { y: -16 * scale });
       scrubRange(closeBand, '.band-close .close-actions', { y: 46 * scale }, { y: -24 * scale });
+      scrubRange(closeBand, '.band-close .close-hooks', { y: 24 * scale }, { y: -10 * scale });
     }
 
     // 9. /docs page sections (preserve sticky .docs-sidebar; parallax hero, sections & cards)
@@ -2085,7 +2195,7 @@ const SELECTABLE_CARDS = [
   '.safety-node', '.safety-pane', '.faq-item',
   '.cmd-copy-row', '.cmd-chip', '.code-panel', '.diff-pane',
   '.docs-card', '.docs-step', '.docs-flow-step', '.docs-shortcut-card', '.info-card', '.social-card',
-  '.next-card', '.docs-topic', '.docs-pager__link', '.story-card', '.story-chapter',
+  '.next-card', '.docs-topic', '.docs-pager__link', '.story-card', '.story-chapter', '.hook-card',
 ].join(', ');
 
 // 8-bit pixel trail: each lit cell takes the colour of the page beneath it, posterized and low-toned.
@@ -2228,5 +2338,6 @@ initSectionMascots();
 initDocsNavigation();
 initHeaderAndStars();
 initContactForm();
+initDiffSignup();
 initCursorTrail();
 initCardSelection();

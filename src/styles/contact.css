@@ -248,6 +248,14 @@
   gap: var(--space-md);
 }
 
+.info-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
 .info-card__title {
   font-family: var(--font-body);
   font-size: var(--text-md);

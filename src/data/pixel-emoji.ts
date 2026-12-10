@@ -189,6 +189,32 @@ export const PIXEL_EMOJI = {
       '................',
     ],
   },
+  discussions: {
+    palette: {
+      o: '#09090B',
+      h: '#ECFDF5',
+      g: '#34D399',
+      s: '#059669',
+      d: '#0F172A',
+    },
+    rows: [
+      '................',
+      '..oooooooooooo..',
+      '.ohhhhhhhhhhhgo.',
+      'ohggggggggggggso',
+      'ogggggggggggggso',
+      'ogggdggdggdgggso',
+      'ogggggggggggggso',
+      'ogggggggggggggso',
+      'ogssssssssssssso',
+      '.ooooogsssooooo.',
+      '.....ogssso.....',
+      '....ogssso......',
+      '...ogsso........',
+      '...oooo.........',
+      '................',
+    ],
+  },
   menu: {
     palette: {
       o: '#09090B',

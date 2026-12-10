@@ -10,6 +10,7 @@ import CloudHorizon from '../components/CloudHorizon.astro';
 import CopyIcon from '../components/CopyIcon.astro';
 import SectionTrail, { type SectionStop } from '../components/SectionTrail.astro';
 import SectionMascot from '../components/SectionMascot.astro';
+import DiffSignup from '../components/DiffSignup.astro';
 import {
   WORKSPACE_CAPTURES,
   WATCH_CODE_CHAPTERS,
@@ -909,6 +910,14 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           />
           <div class="faq-actions">
             <a class="btn btn--quiet" href="/docs">Read full docs</a>
+            <a
+              class="btn btn--quiet"
+              href="https://github.com/SrivarsanK/Glide/discussions"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Discussions
+            </a>
             <a class="btn btn--quiet" href="/contact">Ask or contribute</a>
           </div>
         </div>
@@ -946,52 +955,85 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
 
     <section class="band-close" id="ship" aria-labelledby="close-heading">
       <PixelSkyDecor variant="night" />
-      <div class="container close-row">
-        <div class="close-brand">
-          <SectionMascot
-            id="close-mascot"
-            bubble="ship-it"
-            bubbles={['ship-it', 'saved', 'boom']}
-            say="Ship real source edits"
-            tone="night"
-            size={40}
-          />
-          <div class="close-copy">
-            <h2 class="section-heading" id="close-heading">Your source files are the design.</h2>
-            <p class="close-lede">
-              Open source under Apache 2.0. Try Glide on a local branch in thirty seconds, star the repo, or open a PR.
-            </p>
+      <div class="container">
+        <div class="close-row">
+          <div class="close-brand">
+            <SectionMascot
+              id="close-mascot"
+              bubble="ship-it"
+              bubbles={['ship-it', 'saved', 'boom']}
+              say="Ship real source edits"
+              tone="night"
+              size={40}
+            />
+            <div class="close-copy">
+              <h2 class="section-heading" id="close-heading">Your source files are the design.</h2>
+              <p class="close-lede">
+                Open source under Apache 2.0. Try Glide on a local branch in thirty seconds, star the repo, or open a PR.
+              </p>
+            </div>
+          </div>
+          <div class="close-actions">
+            <button
+              class="cmd-chip"
+              type="button"
+              data-copy="npm install -D @srivarsank/glide"
+              data-copy-label="npm install -D @srivarsank/glide"
+              aria-label="Copy npm install -D @srivarsank/glide"
+            >
+              <span class="cmd-chip__text">npm install -D @srivarsank/glide</span>
+              <span class="cmd-chip__tag" data-copy-state><CopyIcon /></span>
+            </button>
+            <a class="btn btn--quiet" href="/contact">
+              Contribute / Contact
+            </a>
+            <a
+              class="btn btn--quiet btn--starred"
+              href="https://github.com/SrivarsanK/Glide"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Star on GitHub
+              <PixelEmoji name="star" size={30} class="btn__sticker" />
+            </a>
           </div>
         </div>
-        <div class="close-actions">
-          <button
-            class="cmd-chip"
-            type="button"
-            data-copy="npm install -D @srivarsank/glide"
-            data-copy-label="npm install -D @srivarsank/glide"
-            aria-label="Copy npm install -D @srivarsank/glide"
-          >
-            <span class="cmd-chip__text">npm install -D @srivarsank/glide</span>
-            <span class="cmd-chip__tag" data-copy-state><CopyIcon /></span>
-          </button>
-          <a class="btn btn--quiet" href="/contact">
-            Contribute / Contact
-          </a>
-          <a
-            class="btn btn--quiet btn--starred"
-            href="https://github.com/SrivarsanK/Glide"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Star on GitHub
-            <PixelEmoji name="star" size={30} class="btn__sticker" />
-          </a>
+
+        <div class="close-hooks" aria-label="Newsletter, community discussions, and creator sprints">
+          <DiffSignup idPrefix="home-diff" source="Home bottom CTA" variant="card" />
+
+          <div class="hook-card hook-card--community">
+            <div class="hook-kicker-row">
+              <span class="hook-kicker">COMMUNITY &amp; CREATOR</span>
+              <span class="hook-slots">
+                <span class="hook-slots__dot" aria-hidden="true"></span>2 SLOTS / MO
+              </span>
+            </div>
+            <p class="hook-card__lede">
+              Show what you edited or request a framework adapter in GitHub Discussions — or book a
+              focused Glide setup &amp; UI polish sprint directly with Srivarsan.
+            </p>
+            <div class="hook-card__actions">
+              <a class="btn btn--quiet" href="/contact?topic=sprint">
+                Work with the creator (2 slots/mo) →
+              </a>
+              <a
+                class="btn btn--quiet"
+                href="https://github.com/SrivarsanK/Glide/discussions"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <PixelTile name="github" size={18} />
+                <span>GitHub Discussions ↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <SiteFooter />
+  <SiteFooter showDiffBar={false} />
 
   <dialog class="demo-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
     <div class="demo-dialog__bar">

@@ -1,7 +1,19 @@
 ---
+import DiffSignup from './DiffSignup.astro';
+
+interface Props {
+  showDiffBar?: boolean;
+}
+
+const { showDiffBar = true } = Astro.props;
 ---
 
 <footer class="site-footer">
+  {showDiffBar && (
+    <div class="container footer-diff-wrap">
+      <DiffSignup idPrefix="footer-diff" source="Site footer" variant="bar" />
+    </div>
+  )}
   <div class="container footer-row">
     <div class="footer-meta">
       <a class="brand brand--wordmark" href="/" aria-label="Glide" title="Glide">
@@ -25,8 +37,10 @@
       <li><a href="/install">Install</a></li>
       <li><a href="/docs">Docs</a></li>
       <li><a href="/faq">FAQ</a></li>
-      <li><a href="/contact">Contact & Contribute</a></li>
+      <li><a href="/contact">Contact &amp; Contribute</a></li>
+      <li><a href="/contact?topic=sprint">Work with the creator (2 slots/mo)</a></li>
       <li><a href="https://github.com/SrivarsanK/Glide" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://github.com/SrivarsanK/Glide/discussions" target="_blank" rel="noopener noreferrer">Discussions</a></li>
       <li><a href="https://www.npmjs.com/package/@srivarsank/glide" target="_blank" rel="noopener noreferrer">npm</a></li>
       <li><a href="https://www.linkedin.com/in/ksrivarsan/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       <li><a href="https://x.com/KSrivarsan" target="_blank" rel="noopener noreferrer">X</a></li>

@@ -50,6 +50,17 @@ const NAV: ReadonlyArray<{ key: Props['active']; href: string; label: string; em
           </a>
         </li>
       ))}
+      <li>
+        <a
+          href="https://github.com/SrivarsanK/Glide/discussions"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub Discussions"
+        >
+          <PixelEmoji name="discussions" size={17} class="nav-link-emoji" />
+          <span>Discussions</span>
+        </a>
+      </li>
     </ul>
 
     <div class="nav-actions">
@@ -105,6 +116,14 @@ const NAV: ReadonlyArray<{ key: Props['active']; href: string; label: string; em
               <span>{item.label}</span>
             </a>
           ))}
+          <a
+            href="https://github.com/SrivarsanK/Glide/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <PixelEmoji name="discussions" size={18} class="nav-link-emoji" />
+            <span>Discussions</span>
+          </a>
           <div class="nav-mobile-divider" aria-hidden="true"></div>
           <a href="https://www.linkedin.com/in/ksrivarsan/" target="_blank" rel="noopener noreferrer">
             <PixelTile name="linkedin" size={18} mode="color" />
