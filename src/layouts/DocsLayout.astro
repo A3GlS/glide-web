@@ -5,6 +5,13 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Mascot from '../components/Mascot.astro';
 import PixelSkyDecor from '../components/PixelSkyDecor.astro';
 import { DOCS_NAV } from '../data/docs';
+import {
+  SITE,
+  createBreadcrumbNode,
+  createTechArticleNode,
+  getBaseEntityIds,
+  type JsonLdNode,
+} from '../lib/seo-schema';
 import '../styles/docs.css';
 
 interface Props {
@@ -14,11 +21,33 @@ interface Props {
   lede: string;
   /** Matches a DOCS_NAV group href, or '/docs' for the docs landing. */
   page: string;
-  jsonLd?: Record<string, unknown>[];
+  datePublished?: string;
+  dateModified?: string;
+  dependencies?: string;
+  jsonLd?: JsonLdNode[];
 }
 
-const { title, description, heading, lede, page, jsonLd = [] } = Astro.props;
-const SITE = 'https://www.glidesrc.com';
+const DOC_DATES: Record<string, { published: string; modified: string }> = {
+  '/install': { published: '2026-12-08', modified: '2026-12-08' },
+  '/docs': { published: '2026-12-08', modified: '2026-12-08' },
+  '/docs/workspace': { published: '2026-12-08', modified: '2026-12-09' },
+  '/docs/editing': { published: '2026-12-08', modified: '2026-12-08' },
+  '/docs/agents': { published: '2026-12-08', modified: '2026-12-08' },
+  '/docs/configuration': { published: '2026-12-08', modified: '2026-12-08' },
+  '/docs/troubleshooting': { published: '2026-12-08', modified: '2026-12-08' },
+};
+
+const {
+  title,
+  description,
+  heading,
+  lede,
+  page,
+  datePublished = DOC_DATES[page]?.published ?? '2026-12-08',
+  dateModified = DOC_DATES[page]?.modified ?? '2026-12-08',
+  dependencies = 'Node.js >= 22.22.0; Vite 6–8 or Next.js dev server',
+  jsonLd = [],
+} = Astro.props;
 
 const current = DOCS_NAV.find((g) => g.href === page);
 const order = DOCS_NAV.map((g) => g.href);
@@ -28,21 +57,60 @@ const prev = idx > 0 ? DOCS_NAV[idx - 1] : undefined;
 const next = idx >= 0 ? DOCS_NAV[idx + 1] : DOCS_NAV[0];
 const itemHref = (href: string, id: string) => (href === page ? `#${id}` : `${href}#${id}`);
 
+const canonicalUrl = `${SITE}${page}`;
+const ids = getBaseEntityIds(SITE);
 const crumbs = [
   { name: 'Glide', item: `${SITE}/` },
   ...(page === '/install' ? [] : [{ name: 'Documentation', item: `${SITE}/docs` }]),
-  ...(current ? [{ name: current.group, item: `${SITE}${page}` }] : []),
+  ...(current ? [{ name: current.group, item: canonicalUrl }] : []),
 ];
-const graph = [
-  ...jsonLd,
-  {
-    '@type': 'BreadcrumbList',
-    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })),
-  },
+
+const hasTechArticle = jsonLd.some((node) => node['@type'] === 'TechArticle');
+const normalizedExtra: JsonLdNode[] = jsonLd.map((node) =>
+  node['@type'] === 'TechArticle'
+    ? {
+        ...node,
+        description: node.description ?? description,
+        datePublished: node.datePublished ?? datePublished,
+        dateModified: node.dateModified ?? dateModified,
+        dependencies: node.dependencies ?? dependencies,
+        author: { '@id': ids.author },
+        publisher: { '@id': ids.org },
+        about: { '@id': ids.software },
+        isPartOf: { '@id': ids.website },
+        mainEntityOfPage: node.mainEntityOfPage ?? canonicalUrl,
+        image: node.image ?? `${SITE}/assets/social-preview.png`,
+      }
+    : node
+);
+
+const graph: JsonLdNode[] = [
+  ...(hasTechArticle
+    ? normalizedExtra
+    : [
+        createTechArticleNode({
+          siteOrigin: SITE,
+          pathname: page,
+          headline: title,
+          description,
+          datePublished,
+          dateModified,
+          dependencies,
+        }),
+        ...normalizedExtra,
+      ]),
+  createBreadcrumbNode(canonicalUrl, crumbs),
 ];
 ---
 
-<Layout title={title} description={description} ogType="article" jsonLd={graph}>
+<Layout
+  title={title}
+  description={description}
+  ogType="article"
+  datePublished={datePublished}
+  dateModified={dateModified}
+  jsonLd={graph}
+>
   <SiteHeader active={page === '/install' ? 'install' : 'docs'} />
 
   <main id="main" class="container docs-shell">

@@ -5,34 +5,67 @@ const SITE = 'https://www.glidesrc.com';
 export const GET: APIRoute = () => {
   const body = `# Glide (@srivarsank/glide v3.1.0)
 
-> Open-source (Apache 2.0) code-native Hybrid Studio visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte, Astro, plain HTML) and Next.js dev servers (Node.js >= 22.22.0). 40px topbar with 55 Figma frame presets & Light/Dark themes, 42px 8-bit icon rail with 24x24 pixel-stepped SVGs, frozen artboards, separate Live Preview panel, CSS animations, Assets board, Design/Code/Tokens inspector, WATCH AST diff drawer, Changelog/npm Updater footer, atomic AST diffs, and 18 MCP tools.
+> Glide is a free, open-source (Apache 2.0) local code-native visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte/SvelteKit, Astro, plain HTML) and Next.js dev servers (Node.js >= 22.22.0). Select elements on your running app and write splice-only atomic AST diffs directly to source with zero production bundle bytes and an 18-tool stdio MCP server.
+
+## Licensing & Pricing
+- Cost: $0 (free and open source under Apache License 2.0; commercial use allowed)
+- Runtime model: Local-only inside your dev server (127.0.0.1); no accounts, no cloud sync, no telemetry, no built-in LLM or API key required
+- Production impact: 0 bytes shipped to production builds (\`glideSourceStamping()\` is a dev-only no-op; Next.js owner stacks are dev-only)
 
 ## Quick Install
 - Install devDependency: \`npm install -D @srivarsank/glide\`
-- Vite plugin export: \`import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';\`
+- Vite / Astro plugin export: \`import { glideSourceStamping } from '@srivarsank/glide/vite-plugin';\`
 - Editor URL (Vite): \`http://127.0.0.1:5173/__glide/\` (loopback origin isolation)
-- Next.js dev server (no Vite plugin needed): \`npx @srivarsank/glide 3000\`
-- Agent skills: \`npx -y @srivarsank/glide install-skills --agent all\`
-- MCP server install: \`npx -y @srivarsank/glide mcp install --agent all\`
+- Next.js dev server (plugin-free via React owner stacks): \`npx @srivarsank/glide 3000\`
+- Install 3 bundled agent skills: \`npx -y @srivarsank/glide install-skills --agent all\`
+- Register 18-tool MCP server (Claude Code, Cursor, VS Code): \`npx -y @srivarsank/glide mcp install --agent all\`
+- Register MCP server (OpenAI Codex CLI): \`codex mcp add glide -- npx -y @srivarsank/glide mcp\`
 
-## Key Pages
-- [Home](${SITE}/): Live video demos, v3.1 Hybrid Studio captures (Live Preview, Breakpoints, Code & Assets, Staged & WATCH AST), interactive Tailwind AST diff preview, and FAQ
-- [About](${SITE}/about): What Glide is in plain language, the idea behind it, the release timeline, and who builds it
-- [Install](${SITE}/install): npm/pnpm/yarn/bun, Vite, Astro and Next.js setup, agent skills, MCP setup for Claude Code, Cursor and Codex, AI setup prompts, standalone proxy and GitHub Packages
-- [FAQ](${SITE}/faq): Answers on setup, framework support, how edits reach source, security and privacy, AI agents over MCP, and troubleshooting
-- [Documentation](${SITE}/docs): Topic index for the docs pages below
-- [Visual workspace](${SITE}/docs/workspace): Hybrid Studio 40px topbar, 55 Figma frame presets, 42px 8-bit rail, frozen artboards, Live Preview, layers, animations, effects, assets, Design/Code/Tokens tabs, WATCH AST drawer, Changelog/Updater footer, keyboard shortcuts
-- [Editing & safety](${SITE}/docs/editing): AST write loop, framework adapter matrix, Tailwind rewriting, staged edits
-- [AI agents & MCP](${SITE}/docs/agents): Agent skills, MCP server and 18 tools, component registry
-- [Configuration](${SITE}/docs/configuration): glide.config and remoteAccess
-- [Troubleshooting](${SITE}/docs/troubleshooting): Error codes and fixes
-- [Contact & Contribute](${SITE}/contact): Open-source contribution guide, mailto composer, and maintainer links
-- [Full LLM Documentation](${SITE}/llms-full.txt): Complete single-file technical reference and AI installation prompts
+## Verified Engineering & Safety Guarantees
+- **ADR-001 (Source as single record):** No separate design file and no sidecar position JSON; workspace artboard layout and Layers lock/hide live strictly in editor \`localStorage\`.
+- **ADR-002 (Splice-only AST writes):** Replaces only the targeted token (\`spliceChanges\`, not full file reprints), producing 0 reformats while preserving quotes, comments, and Tailwind \`md:\` / \`hover:\` variants. Package size reduced from 33 MB to 3.3 MB.
+- **ADR-003 (Transactional SHA-256 writes):** Every transaction verifies file SHA-256 \`expectedDigest\` and JSX node hash (\`STALE_DIGEST\`, \`STALE_NODE\`), writes via temp file + atomic rename, and supports multi-file undo/rollback.
+- **ADR-004 (Deterministic 0-byte refusal):** Dynamic bindings (\`{...spread}\`, ternaries, Vue \`:class\`, Svelte \`class:\`) refuse cleanly with \`UNSUPPORTED_OPERATION\` and 0 bytes written; static \`cn()\`, \`clsx()\`, \`cva()\`, and template literals are supported natively.
+- **ADR-005 (Loopback origin isolation):** Editor shell serves on \`127.0.0.1\` while app previews load on \`localhost\` with \`Host\`/\`Origin\`/session-token checks; Live Preview frames are untrusted and preview-initiated edits are always staged.
+- **ADR-008 (Zero-SDK 18-tool MCP bridge):** Native JSON-RPC MCP endpoint (\`/__glide/mcp\`, \`0600\` bearer token, rejects browser \`Origin\`) + \`npx -y @srivarsank/glide mcp\` stdio bridge, 3 bundled skills (\`glide\`, \`glide-component-segregator\`, \`glide-setup\`), and \`glide-components.json\` updated within 300 ms.
+- **Hybrid Studio & test suite:** Frozen artboards in Design mode + separate interactive Live Preview panel/pop-out, 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail, \`Design | Code | Tokens\` tabs, and \`WATCH AST\` diff drawer (\`D\`). v3.1.0 shipped 2026-12-07 with 854 tests; current \`main\` passes 79 Vitest suites / 909 tests plus Chromium acceptance checks and npm Sigstore provenance.
 
-## Links
-- GitHub: https://github.com/SrivarsanK/Glide
-- npm: https://www.npmjs.com/package/@srivarsank/glide
-- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan)
+## Problem-to-Solution Routing
+- Visually edit live React, Vue, Svelte, Astro, HTML, or Next.js Tailwind UI without DevTools refresh loss or file reformatting -> ${SITE}/ and ${SITE}/docs/editing
+- Compare Glide against Onlook, Figma handoff, and prompt-first AI builders -> ${SITE}/vs
+- Decide between Glide (local Vite/Next.js devDependency + splice-only AST + BYO MCP) and Onlook -> ${SITE}/vs/onlook
+- Eliminate Figma-to-code handoff rebuild drift on an existing app -> ${SITE}/vs/figma
+- Make 1-line deterministic Tailwind/AST edits on an existing codebase instead of full-file AI rewrites (v0, Lovable, Bolt) -> ${SITE}/vs/ai-builders
+- Connect Claude Code, Cursor, Codex, or Antigravity to live canvas selection, 1568px screenshots, and atomic MCP source edits -> ${SITE}/for/claude-code-mcp and ${SITE}/docs/agents
+
+## Comparisons & Workflows
+- [Glide vs Onlook, Figma & AI Builders](${SITE}/vs): Side-by-side comparison hub of Glide's local splice-only AST visual editor and 18-tool MCP bridge against Onlook, Figma handoff, and v0, Lovable, and Bolt, including when each tool fits better
+- [Glide vs Onlook](${SITE}/vs/onlook): Architectural comparison of Glide and Onlook covering Vite /__glide/ devDependency, React/Vue/Svelte/Astro/HTML + Next.js, splice-only AST diffs, STALE_DIGEST safety, and 18 stdio MCP tools
+- [Glide vs Figma Handoff](${SITE}/vs/figma): Compare separate Figma vector handoff against editing your running Vite or Next.js app directly with 55 frame presets, synced breakpoints, Tokens tab, and atomic Tailwind diffs
+- [Glide vs v0, Lovable & Bolt](${SITE}/vs/ai-builders): Compare prompt-first AI UI builders against Glide's deterministic zero-token visual edits and 18-tool MCP bridge on existing React, Vue, Svelte, Astro, and Next.js repos
+- [Glide for Claude Code, Cursor & Codex (MCP)](${SITE}/for/claude-code-mcp): Give AI coding agents eyes on your live UI with frozen artboards, element-pinned requests, 1568px resting screenshots, and SHA-256 verified AST writes over 18 MCP tools
+
+## Documentation & Core Pages
+- [Home](${SITE}/): Live video demos, v3.1 Hybrid Studio captures, interactive Tailwind AST diff preview, safety pipeline simulator, and FAQ
+- [Install](${SITE}/install): npm/pnpm/yarn/bun, Vite, Astro, and plugin-free Next.js setup, agent skills, MCP setup for Claude Code, Cursor, VS Code, and Codex, AI setup prompts, standalone proxy, and GitHub Packages
+- [Documentation](${SITE}/docs): Topic index across workspace, editing and safety, AI agents and MCP, configuration, and troubleshooting
+- [Visual Workspace](${SITE}/docs/workspace): Hybrid Studio 40px topbar, 55 Figma frame presets, 42px 8-bit icon rail, frozen artboards, Live Preview, layers, CSS animations, effects, Assets board, Design/Code/Tokens tabs, WATCH AST drawer, Changelog/Updater footer, and shortcuts
+- [Editing & Safety](${SITE}/docs/editing): AST write loop, SHA-256 digest & node hash gates, framework adapter refusal matrix, surgical Tailwind rewriting, and Staged vs Instant mode
+- [AI Agents & MCP](${SITE}/docs/agents): 3 bundled skills, full catalog of 18 MCP tools, and the 300ms \`glide-components.json\` component registry
+- [Configuration](${SITE}/docs/configuration): \`glide.config.json\` options and \`remoteAccess\` host/origin allowlists
+- [Troubleshooting](${SITE}/docs/troubleshooting): Complete error code reference (\`STALE_DIGEST\`, \`STALE_NODE\`, \`UNMAPPED_SOURCE\`, \`UNSUPPORTED_OPERATION\`) and fixes
+- [FAQ](${SITE}/faq): Comprehensive Q&A on setup, frameworks, source integrity, security, MCP agents, and troubleshooting
+- [About](${SITE}/about): Plain-language explanation of Glide, release timeline from first commit to v3.1, and creator background
+- [Contact & Contribute](${SITE}/contact): Open-source contribution guide, creator setup & UI polish sprints, and maintainer links
+- [Full LLM Technical Reference](${SITE}/llms-full.txt): Single-file technical reference with framework configs, adapter matrix, all 18 MCP tools, error codes, AI setup prompts, and complete FAQ
+
+## Canonical Links
+- Website: ${SITE}/
+- GitHub Repository: https://github.com/SrivarsanK/Glide
+- GitHub Discussions: https://github.com/SrivarsanK/Glide/discussions
+- npm Package: https://www.npmjs.com/package/@srivarsank/glide
+- YouTube Walkthrough (2:22): https://www.youtube.com/watch?v=itpLGY9rQKU
+- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan)
 `;
 
   return new Response(body, {

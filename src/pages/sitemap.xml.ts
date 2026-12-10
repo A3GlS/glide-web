@@ -1,20 +1,31 @@
 import type { APIRoute } from 'astro';
 
 const SITE = 'https://www.glidesrc.com';
-const LASTMOD = new Date().toISOString().split('T')[0];
 
-const URLS = [
-  { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/about', changefreq: 'monthly', priority: '0.8' },
-  { path: '/install', changefreq: 'weekly', priority: '0.9' },
-  { path: '/docs', changefreq: 'weekly', priority: '0.9' },
-  { path: '/faq', changefreq: 'monthly', priority: '0.8' },
-  ...['workspace', 'editing', 'agents', 'configuration', 'troubleshooting'].map((p) => ({
-    path: `/docs/${p}`,
-    changefreq: 'weekly',
-    priority: '0.8',
-  })),
-  { path: '/contact', changefreq: 'monthly', priority: '0.7' },
+interface SitemapEntry {
+  path: string;
+  lastmod: string;
+  changefreq: 'weekly' | 'monthly';
+  priority: string;
+}
+
+const URLS: SitemapEntry[] = [
+  { path: '/', lastmod: '2026-12-10', changefreq: 'weekly', priority: '1.0' },
+  { path: '/install', lastmod: '2026-12-08', changefreq: 'weekly', priority: '0.9' },
+  { path: '/docs', lastmod: '2026-12-08', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs', lastmod: '2026-12-10', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs/onlook', lastmod: '2026-12-10', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs/figma', lastmod: '2026-12-10', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs/ai-builders', lastmod: '2026-12-10', changefreq: 'weekly', priority: '0.9' },
+  { path: '/for/claude-code-mcp', lastmod: '2026-12-10', changefreq: 'weekly', priority: '0.9' },
+  { path: '/docs/workspace', lastmod: '2026-12-09', changefreq: 'weekly', priority: '0.8' },
+  { path: '/docs/editing', lastmod: '2026-12-08', changefreq: 'weekly', priority: '0.8' },
+  { path: '/docs/agents', lastmod: '2026-12-08', changefreq: 'weekly', priority: '0.8' },
+  { path: '/docs/configuration', lastmod: '2026-12-08', changefreq: 'monthly', priority: '0.8' },
+  { path: '/docs/troubleshooting', lastmod: '2026-12-08', changefreq: 'monthly', priority: '0.8' },
+  { path: '/faq', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: '2026-12-09', changefreq: 'monthly', priority: '0.8' },
+  { path: '/contact', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.7' },
 ];
 
 export const GET: APIRoute = () => {
@@ -23,7 +34,7 @@ export const GET: APIRoute = () => {
 ${URLS.map(
   (u) => `  <url>
     <loc>${SITE}${u.path}</loc>
-    <lastmod>${LASTMOD}</lastmod>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`
