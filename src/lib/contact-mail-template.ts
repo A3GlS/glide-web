@@ -11,6 +11,8 @@ export interface ContactMailPayload {
   subject: string;
   body: string;
   submittedAtIso?: string;
+  areaLabel?: string;
+  footerPath?: string;
 }
 
 export interface ContactMailAttachment {
@@ -68,7 +70,15 @@ function badgeTheme(kind: string): {
       pillText: '#075985',
     };
   }
-  if (lower.includes('contribution')) {
+  if (lower.includes('sprint')) {
+    return {
+      accent: '#d97706',
+      pillBg: '#fffbeb',
+      pillBorder: '#d97706',
+      pillText: '#92400e',
+    };
+  }
+  if (lower.includes('contribution') || lower.includes('diff') || lower.includes('subscribe')) {
     return {
       accent: '#059669',
       pillBg: '#ecfdf5',
@@ -103,6 +113,10 @@ export function buildContactEmail(payload: ContactMailPayload): {
   const safeEmail = escapeHtml(payload.email);
   const safeKind = escapeHtml(payload.kind);
   const safeArea = areaLine ? escapeHtml(areaLine) : null;
+  const safeAreaLabel = escapeHtml(payload.areaLabel || 'Contribution Area');
+  const footerPath = payload.footerPath || '/contact';
+  const safeFooterHref = `https://www.glidesrc.com${footerPath === '/' ? '' : footerPath}`;
+  const safeFooterText = `glidesrc&#8203;.com${footerPath === '/' ? '' : escapeHtml(footerPath)}`;
   const safeSubject = escapeHtml(payload.subject);
   const initial = escapeHtml((payload.name.trim()[0] || 'G').toUpperCase());
   const replySubject = encodeURIComponent(
@@ -220,7 +234,7 @@ export function buildContactEmail(payload: ContactMailPayload): {
                             safeArea
                               ? `<td width="4%" style="font-size:0;line-height:0;">&nbsp;</td>
                           <td width="48%" valign="top">
-                            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Contribution Area</div>
+                            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">${safeAreaLabel}</div>
                             <div style="font-size:13px;font-weight:600;color:#0e0f12;">${safeArea}</div>
                           </td>`
                               : ''
@@ -289,7 +303,7 @@ export function buildContactEmail(payload: ContactMailPayload): {
                 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                   <tr>
                     <td align="left" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#8f96a6;">
-                      Sent via <a href="https://www.glidesrc.com/contact" style="color:#d1d5db;text-decoration:none;">glidesrc&#8203;.com/contact</a>
+                      Sent via <a href="${safeFooterHref}" style="color:#d1d5db;text-decoration:none;">${safeFooterText}</a>
                     </td>
                     <td align="right" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:#8f96a6;">
                       Reply-To: <span style="color:#d1d5db;">${preventAutoLink(payload.email)}</span>
