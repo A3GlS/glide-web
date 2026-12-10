@@ -1,0 +1,299 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PixelSkyDecor from '../../components/PixelSkyDecor.astro';
+import CloudHorizon from '../../components/CloudHorizon.astro';
+import PixelTile from '../../components/PixelTile.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../../components/SectionTrail.astro';
+import {
+  UPDATED_DATE,
+  HUB_ANSWER_FIRST,
+  COMPARISON_HUB_CARDS,
+  HUB_MATRIX_ROWS,
+  HUB_PROOFS,
+  HUB_FAQS,
+  splitInlineCode,
+} from '../../data/comparisons';
+import '../../styles/compare.css';
+
+const SITE = 'https://www.glidesrc.com';
+const PAGE_URL = `${SITE}/vs`;
+const TITLE = 'Glide vs Onlook, Figma & AI Builders | Visual Editor Comparison';
+const DESCRIPTION =
+  'Compare Glide’s local splice-only AST visual editor and 18-tool MCP bridge against Onlook, Figma handoff, and v0, Lovable, and Bolt. Verified workflow tables and when each tool fits better.';
+
+const SECTIONS: SectionStop[] = [
+  { id: 'overview', num: '01', label: 'Summary', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
+  { id: 'guides', num: '02', label: 'Guides', icon: 'target', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'matrix', num: '03', label: 'Matrix', icon: 'splice', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'faq', num: '04', label: 'FAQ', icon: 'braces', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'try', num: '05', label: 'Install', icon: 'npm', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+];
+
+const HUB_GRAPH = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${PAGE_URL}#page`,
+    url: PAGE_URL,
+    name: TITLE,
+    description: DESCRIPTION,
+    inLanguage: 'en-US',
+    datePublished: UPDATED_DATE,
+    dateModified: UPDATED_DATE,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#software` },
+    author: { '@id': `${SITE}/#author` },
+  },
+  {
+    '@type': 'ItemList',
+    '@id': `${PAGE_URL}#comparisons`,
+    name: 'Glide visual editor comparisons and agent workflows',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: COMPARISON_HUB_CARDS.length,
+    itemListElement: COMPARISON_HUB_CARDS.map((card, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: card.title,
+      url: `${SITE}${card.href}`,
+      description: card.summary,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    url: PAGE_URL,
+    mainEntity: HUB_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${PAGE_URL}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: PAGE_URL },
+    ],
+  },
+];
+---
+
+<Layout title={TITLE} description={DESCRIPTION} ogType="article" jsonLd={HUB_GRAPH}>
+  <SiteHeader active={'' as never} />
+
+  <main id="main">
+    <SectionTrail items={SECTIONS} />
+
+    <!-- Hero + Answer-First GEO summary -->
+    <section class="band-night cmp-hero" id="overview" aria-labelledby="vs-hub-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <nav class="cmp-crumb" aria-label="Breadcrumb">
+          <a href="/">Glide</a>
+          <span class="cmp-crumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Compare</span>
+        </nav>
+
+        <div class="cmp-hero__eyebrow">
+          <span class="cmp-kicker">CODE-NATIVE COMPARISONS</span>
+          <span class="cmp-meta-stamp">Updated {UPDATED_DATE} · By Srivarsan Kannan</span>
+        </div>
+
+        <h1 class="cmp-hero__title" id="vs-hub-heading">Glide vs Onlook, Figma &amp; AI Builders.</h1>
+
+        <div class="cmp-answer" role="region" aria-label="Direct comparison summary">
+          <div class="cmp-answer__label">
+            <span class="cmp-answer__dot" aria-hidden="true"></span>
+            <span>Direct answer</span>
+          </div>
+          <p class="cmp-answer__text">{HUB_ANSWER_FIRST}</p>
+        </div>
+
+        <p class="cmp-methodology">
+          Maintained by Srivarsan Kannan (creator of Glide). Every comparison below contrasts verified architectural
+          and workflow trade-offs—including where the other tool is the better choice—with zero guessed pricing or
+          unverified competitor specs.
+        </p>
+
+        <div class="cmp-hero__actions">
+          <a class="btn" href="/install">Install Glide (30s)</a>
+          <a class="btn btn--quiet" href="/for/claude-code-mcp">Claude Code &amp; MCP bridge</a>
+          <a class="btn btn--quiet" href="/docs/editing">AST write-loop docs</a>
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <!-- 4 Comparison & Agent Deep-Dive Cards -->
+    <section class="band-ice" id="guides" aria-labelledby="vs-guides-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="vs-guides-heading">Pick the workflow you are comparing.</h2>
+          <p class="section-intro">
+            Each guide maps exact architectural differences, code diff behavior, refusal gates, and honest guidance on
+            when to use the alternative instead.
+          </p>
+        </div>
+
+        <ul class="cmp-hub-grid">
+          {COMPARISON_HUB_CARDS.map((card) => (
+            <li>
+              <a class="cmp-hub-card" href={card.href}>
+                <div class="cmp-hub-card__head">
+                  <span class="cmp-hub-card__kicker">{card.kicker}</span>
+                  <PixelTile name={card.tile} size={24} />
+                </div>
+                <h3 class="cmp-hub-card__title">{card.title}</h3>
+                <p class="cmp-hub-card__body">{card.summary}</p>
+                <span class="cmp-hub-card__chip">{card.keyContrast}</span>
+                <span class="cmp-hub-card__cta">{card.cta} →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" />
+
+    <!-- Side-by-side Architectural Matrix + Quotable Proof Strip -->
+    <section class="band-night" id="matrix" aria-labelledby="vs-matrix-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="vs-matrix-heading">Workflow architecture at a glance.</h2>
+          <p class="section-intro">
+            Four distinct categories of UI tools: local AST visual editing, dedicated React design studio, cloud vector
+            design handoff, and prompt-first AI generation.
+          </p>
+        </div>
+
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <caption>Architectural comparison of Glide, Onlook, Figma handoff, and v0/Lovable/Bolt</caption>
+            <thead>
+              <tr>
+                <th scope="col">Workflow axis</th>
+                <th scope="col" class="is-glide">Glide v3.1</th>
+                <th scope="col">Onlook</th>
+                <th scope="col">Figma handoff</th>
+                <th scope="col">v0 / Lovable / Bolt</th>
+              </tr>
+            </thead>
+            <tbody>
+              {HUB_MATRIX_ROWS.map((row) => (
+                <tr>
+                  <th scope="row">{row.axis}</th>
+                  <td class="is-glide" data-label="Glide v3.1">
+                    {splitInlineCode(row.glide).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                  <td data-label="Onlook">
+                    {splitInlineCode(row.onlook).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                  <td data-label="Figma handoff">
+                    {splitInlineCode(row.figma).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                  <td data-label="v0 / Lovable / Bolt">
+                    {splitInlineCode(row.aiBuilders).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cmp-proof-grid" aria-label="Verified Glide architectural guarantees">
+          {HUB_PROOFS.map((p) => (
+            <article class:list={['cmp-proof', p.tone && p.tone !== 'neutral' && `cmp-proof--${p.tone}`]}>
+              <span class="cmp-proof__code">{p.code}</span>
+              <strong class="cmp-proof__metric">{p.metric}</strong>
+              <span class="cmp-proof__label">{p.label}</span>
+              <p class="cmp-proof__detail">{p.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" mirror />
+
+    <!-- Page-specific FAQ (matches FAQPage JSON-LD 1:1) -->
+    <section class="band-ice" id="faq" aria-labelledby="vs-faq-heading">
+      <PixelSkyDecor variant="ice" mirror />
+      <div class="container cmp-faq-wrap">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="vs-faq-heading">Comparison questions, answered.</h2>
+          <p class="section-intro">
+            Direct answers on how Glide fits alongside design tools, coding agents, and multi-framework repositories.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          {HUB_FAQS.map((item) => (
+            <details class="faq-item" id={item.id}>
+              <summary class="faq-item__q">
+                <span>{item.q}</span>
+                <span class="faq-item__icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-item__a">
+                <p>{item.a}</p>
+                {item.cmd && (
+                  <button class="cmd-copy-row" type="button" data-copy={item.cmd} data-copy-label={item.cmd}>
+                    <span class="cmd-copy-row__code">{item.cmd}</span>
+                    <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+                  </button>
+                )}
+                {item.link && (
+                  <a class="faq-item__link" href={item.link.href}>
+                    {item.link.label} →
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" mirror />
+
+    <!-- Closing CTA Band -->
+    <section class="band-close" id="try" aria-labelledby="vs-close-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="vs-close-heading">Test Glide on your real app in 30 seconds.</h2>
+          <p class="close-lede">
+            Apache-2.0, local on 127.0.0.1, zero production bundle bytes. Need help wiring a custom repo? Book one of
+            two monthly creator sprints.
+          </p>
+        </div>
+        <div class="close-actions">
+          <a class="btn" href="/install">Install Glide</a>
+          <a class="btn btn--quiet" href="/docs/agents">18 MCP tools</a>
+          <a
+            class="btn btn--quiet"
+            href="https://github.com/SrivarsanK/Glide/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Discussions
+          </a>
+          <a class="btn btn--quiet" href="/contact?topic=sprint">Creator sprint</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</Layout>

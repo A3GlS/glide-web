@@ -43,6 +43,19 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'vs-design-tools',
         q: 'How is Glide different from a design tool like Figma?',
         a: 'Design tools keep their own copy of your product, and someone later rebuilds it in code. Glide has no copy: it edits the code you already ship, so the canvas shows your real app and nothing has to be handed off or translated.',
+        link: { href: '/vs/figma', label: 'Compare Glide vs Figma handoff' },
+      },
+      {
+        id: 'vs-onlook',
+        q: 'How is Glide different from Onlook?',
+        a: 'Glide runs as a zero-account Apache-2.0 devDependency hosted inside your own Vite 6–8 server at /__glide/ (or plugin-free on Next.js), supports five Vite frameworks (React, Vue, Svelte, Astro, HTML) plus Next.js, uses splice-only AST diffs with SHA-256 STALE_DIGEST guards, and connects your own coding agent via 18 stdio MCP tools rather than a built-in AI chat studio.',
+        link: { href: '/vs/onlook', label: 'Read Glide vs Onlook' },
+      },
+      {
+        id: 'vs-ai-builders',
+        q: 'How is Glide different from v0, Lovable, or Bolt?',
+        a: 'Prompt-first AI builders scaffold 0-to-1 prototypes by regenerating code from chat prompts. Glide edits existing local Vite and Next.js repositories deterministically with zero LLM tokens: dragging, resizing, or swapping a color splices only the targeted token while preserving formatting, comments, and Tailwind variants.',
+        link: { href: '/vs/ai-builders', label: 'Compare Glide vs v0, Lovable & Bolt' },
       },
       {
         id: 'need-ai',
@@ -89,6 +102,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'tailwind',
         q: 'Do I need Tailwind CSS?',
         a: 'No. With Tailwind v3 or v4, Glide writes utility classes and keeps your variants and theme tokens. Without Tailwind, style edits are written as inline styles. Glide does not rewrite rules inside CSS Modules or CSS-in-JS.',
+      },
+      {
+        id: 'tailwind-v4-shadcn-cva',
+        q: 'Does Glide work with Tailwind v4 @theme, shadcn/ui CSS variables, cn(), and cva()?',
+        a: 'Yes. In JSX, Glide edits classes natively inside cn(...), clsx(...), cva(...) variants, and static template literals, letting you choose single usage, component definition, or a specific cva variant. The right inspector Tokens tab edits Tailwind v3/v4 @theme tokens, font families, and shadcn CSS variables directly on disk.',
+        link: { href: '/docs/editing#tailwind', label: 'Read Tailwind rewriting rules' },
       },
       {
         id: 'custom-port',
@@ -239,6 +258,13 @@ export const FAQ_GROUPS: FaqGroup[] = [
         a: 'Yes. Agent edits made through Glide go through the same transaction server as canvas edits: the file fingerprint is checked, unsafe edits are refused, and every write joins the canvas undo history.',
       },
       {
+        id: 'claude-code-mcp-workflow',
+        q: 'How does Claude Code or Cursor see what I selected in Glide on localhost?',
+        a: 'Run npx -y @srivarsank/glide mcp install --agent all from your project root to register the 18-tool stdio MCP server. Select an element on a frozen artboard or press C to pin a request; your agent calls get_selection, get_requests, inspect_element, and capture_screenshot (1568px resting-state PNG), then writes SHA-256 verified edits that join your canvas Ctrl Z undo stack.',
+        cmd: 'npx -y @srivarsank/glide mcp install --agent all',
+        link: { href: '/for/claude-code-mcp', label: 'Open the Claude Code & MCP guide' },
+      },
+      {
         id: 'skills',
         q: 'What do the bundled agent skills do?',
         a: 'glide teaches agents to find stamped elements and edit without breaking canvas editability, glide-component-segregator looks components up by name in glide-components.json, and glide-setup installs Glide, verifies the setup and troubleshoots disconnects. They are opt-in.',
@@ -314,7 +340,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'maintained',
         q: 'Is Glide actively maintained?',
-        a: 'Yes. v3.1 shipped on 7 December 2026, five months after the first commit, and every release must pass the full test suite (854 tests for v3.1) before it is published to npm with Sigstore provenance.',
+        a: 'Yes. v3.1.0 shipped on 7 December 2026, five months after the first commit, with 854 tests; current main passes 79 suites (909 Vitest tests) plus Chromium acceptance checks, and every release is published to npm with Sigstore provenance.',
       },
       {
         id: 'commercial-use',

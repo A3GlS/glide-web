@@ -1,0 +1,308 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PixelSkyDecor from '../../components/PixelSkyDecor.astro';
+import CloudHorizon from '../../components/CloudHorizon.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../../components/SectionTrail.astro';
+import { VS_AI_BUILDERS, splitInlineCode } from '../../data/comparisons';
+import '../../styles/compare.css';
+
+const SITE = 'https://www.glidesrc.com';
+const data = VS_AI_BUILDERS;
+const PAGE_URL = `${SITE}${data.slug}`;
+
+const SECTIONS: SectionStop[] = [
+  { id: 'overview', num: '01', label: 'Summary', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
+  { id: 'compare', num: '02', label: 'Table', icon: 'shield', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  { id: 'fit', num: '03', label: 'Fit', icon: 'splice', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'details', num: '04', label: 'Details', icon: 'target', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'faq', num: '05', label: 'FAQ', icon: 'braces', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'try', num: '06', label: 'Try', icon: 'npm', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+];
+
+const GRAPH = [
+  {
+    '@type': 'TechArticle',
+    '@id': `${PAGE_URL}#page`,
+    headline: data.title,
+    description: data.description,
+    url: PAGE_URL,
+    inLanguage: 'en-US',
+    datePublished: data.updated,
+    dateModified: data.updated,
+    author: { '@id': `${SITE}/#author` },
+    publisher: { '@id': `${SITE}/#org` },
+    about: { '@id': `${SITE}/#software` },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    url: PAGE_URL,
+    mainEntity: data.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${PAGE_URL}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE}/vs` },
+      { '@type': 'ListItem', position: 3, name: data.crumbLabel, item: PAGE_URL },
+    ],
+  },
+];
+---
+
+<Layout title={data.title} description={data.description} ogType="article" jsonLd={GRAPH}>
+  <SiteHeader active={'' as never} />
+
+  <main id="main">
+    <SectionTrail items={SECTIONS} />
+
+    <section class="band-night cmp-hero" id="overview" aria-labelledby="cmp-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <nav class="cmp-crumb" aria-label="Breadcrumb">
+          <a href="/">Glide</a>
+          <span class="cmp-crumb__sep" aria-hidden="true">/</span>
+          <a href="/vs">Compare</a>
+          <span class="cmp-crumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">{data.crumbLabel}</span>
+        </nav>
+
+        <div class="cmp-hero__eyebrow">
+          <span class="cmp-kicker">{data.kicker}</span>
+          <span class="cmp-meta-stamp">Updated {data.updated} · By Srivarsan Kannan</span>
+        </div>
+
+        <h1 class="cmp-hero__title" id="cmp-heading">{data.h1}</h1>
+
+        <div class="cmp-answer" role="region" aria-label="Direct comparison summary">
+          <div class="cmp-answer__label">
+            <span class="cmp-answer__dot" aria-hidden="true"></span>
+            <span>Direct answer</span>
+          </div>
+          <p class="cmp-answer__text">{data.answerFirst}</p>
+        </div>
+
+        <p class="cmp-methodology">{data.methodology}</p>
+
+        <div class="cmp-hero__actions">
+          <a class="btn" href="/install">Install Glide</a>
+          <a class="btn btn--quiet" href="/for/claude-code-mcp">Pair with Claude Code &amp; Cursor</a>
+          <a class="btn btn--quiet" href="/docs/editing">Read AST write guard</a>
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <section class="band-ice" id="compare" aria-labelledby="cmp-table-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="cmp-table-heading">Surgical AST splices vs prompt regeneration.</h2>
+          <p class="section-intro">
+            Why direct visual editing on your local repository solves the exact edits where chat re-prompting breaks
+            down.
+          </p>
+        </div>
+
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <caption>{data.tableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Criterion</th>
+                <th scope="col" class="is-glide">{data.glideLabel}</th>
+                <th scope="col">{data.otherLabel}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.criterion}</th>
+                  <td class="is-glide" data-label={data.glideLabel}>
+                    {splitInlineCode(row.glide).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                  <td data-label={data.otherLabel}>
+                    {splitInlineCode(row.other).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cmp-proof-grid" aria-label="Verified Glide proof points">
+          {data.proofs.map((p) => (
+            <article class:list={['cmp-proof', p.tone && p.tone !== 'neutral' && `cmp-proof--${p.tone}`]}>
+              <span class="cmp-proof__code">{p.code}</span>
+              <strong class="cmp-proof__metric">{p.metric}</strong>
+              <span class="cmp-proof__label">{p.label}</span>
+              <p class="cmp-proof__detail">{p.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" />
+
+    <section class="band-night" id="fit" aria-labelledby="cmp-fit-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="cmp-fit-heading">0-to-1 generation vs 1-to-100 polish.</h2>
+          <p class="section-intro">
+            Prompt-first builders and deterministic AST visual editors sit at different points in the same lifecycle.
+          </p>
+        </div>
+
+        <div class="cmp-fit-grid">
+          <article class="cmp-fit-card cmp-fit-card--glide">
+            <span class="cmp-fit-card__badge">EXISTING CODEBASE · 1 TO 100</span>
+            <h3 class="cmp-fit-card__title">{data.whenGlideFits.heading}</h3>
+            <p class="cmp-fit-card__intro">{data.whenGlideFits.intro}</p>
+            <ul class="cmp-fit-list">
+              {data.whenGlideFits.points.map((pt) => (
+                <li>{splitInlineCode(pt).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="cmp-fit-card cmp-fit-card--other">
+            <span class="cmp-fit-card__badge">BLANK CANVAS · 0 TO 1</span>
+            <h3 class="cmp-fit-card__title">{data.whenOtherFits.heading}</h3>
+            <p class="cmp-fit-card__intro">{data.whenOtherFits.intro}</p>
+            <ul class="cmp-fit-list">
+              {data.whenOtherFits.points.map((pt) => (
+                <li>{splitInlineCode(pt).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" mirror />
+
+    <section class="band-ice" id="details" aria-labelledby="cmp-details-heading">
+      <PixelSkyDecor variant="ice" mirror />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="cmp-details-heading">Why deterministic AST beats prompt loops for polish.</h2>
+        </div>
+
+        <div class="cmp-fanout-stack">
+          {data.fanOut.map((item) => (
+            <article class:list={['cmp-fanout', !item.codeBlock && 'cmp-fanout--single']} id={item.id}>
+              <div class="cmp-fanout__copy">
+                <h3 class="cmp-fanout__title">{item.question}</h3>
+                <p class="cmp-fanout__summary">
+                  {splitInlineCode(item.summary).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                </p>
+                <ul class="cmp-fanout__bullets">
+                  {item.bullets.map((b) => (
+                    <li>{splitInlineCode(b).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+                  ))}
+                </ul>
+              </div>
+              {item.codeBlock && (
+                <div class="cmp-diff" aria-label={item.codeBlock.filename}>
+                  <div class="cmp-diff__bar">{item.codeBlock.filename}</div>
+                  <pre class="cmp-diff__code"><code>{item.codeBlock.lines.map((line) => (
+                    <span class={`cmp-diff__line cmp-diff__line--${line.kind}`}>{line.text}</span>
+                  ))}</code></pre>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" mirror />
+
+    <section class="band-night" id="faq" aria-labelledby="cmp-faq-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <div class="cmp-faq-wrap">
+          <div class="cmp-section-head">
+            <h2 class="section-heading" id="cmp-faq-heading">Glide vs AI UI builders FAQ.</h2>
+          </div>
+          <div class="faq-list">
+            {data.faqs.map((item) => (
+              <details class="faq-item" id={item.id}>
+                <summary class="faq-item__q">
+                  <span>{item.q}</span>
+                  <span class="faq-item__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="faq-item__a">
+                  <p>{item.a}</p>
+                  {item.cmd && (
+                    <button class="cmd-copy-row" type="button" data-copy={item.cmd} data-copy-label={item.cmd}>
+                      <span class="cmd-copy-row__code">{item.cmd}</span>
+                      <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+                    </button>
+                  )}
+                  {item.link && (
+                    <a class="faq-item__link" href={item.link.href}>
+                      {item.link.label} →
+                    </a>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <ul class="cmp-related-grid" aria-label="Related comparisons and guides">
+          {data.relatedLinks.map((rel) => (
+            <li>
+              <a class="cmp-related-card" href={rel.href}>
+                <span class="cmp-related-card__title">{rel.label}</span>
+                <span class="cmp-related-card__note">{rel.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band-close" id="try" aria-labelledby="cmp-close-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="cmp-close-heading">Finish the last 10% in seconds, not prompts.</h2>
+          <p class="close-lede">Zero tokens for visual tweaks; connect your coding agent over 18 MCP tools whenever you need AI.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn" href="/install">Install Glide</a>
+          <a class="btn btn--quiet" href="/for/claude-code-mcp">Claude Code &amp; MCP</a>
+          <a
+            class="btn btn--quiet"
+            href="https://github.com/SrivarsanK/Glide/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Discussions
+          </a>
+          <a class="btn btn--quiet" href="/contact?topic=sprint">Creator sprint</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</Layout>

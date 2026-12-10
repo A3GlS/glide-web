@@ -1,0 +1,385 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PixelSkyDecor from '../../components/PixelSkyDecor.astro';
+import CloudHorizon from '../../components/CloudHorizon.astro';
+import CopyIcon from '../../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../../components/SectionTrail.astro';
+import {
+  FOR_CLAUDE_CODE_MCP,
+  MCP_INSTALL_STEPS,
+  MCP_TOOL_GROUPS,
+  splitInlineCode,
+} from '../../data/comparisons';
+import '../../styles/compare.css';
+
+const SITE = 'https://www.glidesrc.com';
+const data = FOR_CLAUDE_CODE_MCP;
+const PAGE_URL = `${SITE}${data.slug}`;
+
+const SECTIONS: SectionStop[] = [
+  { id: 'overview', num: '01', label: 'Summary', icon: 'mcp', hi: '#fb7185', mid: '#e11d48', lo: '#9f1239' },
+  { id: 'setup', num: '02', label: 'Setup', icon: 'npm', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'compare', num: '03', label: 'Workflow', icon: 'splice', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'tools', num: '04', label: '18 Tools', icon: 'braces', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'details', num: '05', label: 'Deep Dive', icon: 'shield', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  { id: 'faq', num: '06', label: 'FAQ', icon: 'target', hi: '#2dd4bf', mid: '#0d9488', lo: '#115e59' },
+];
+
+const GRAPH = [
+  {
+    '@type': 'TechArticle',
+    '@id': `${PAGE_URL}#page`,
+    headline: data.title,
+    description: data.description,
+    url: PAGE_URL,
+    inLanguage: 'en-US',
+    datePublished: data.updated,
+    dateModified: data.updated,
+    author: { '@id': `${SITE}/#author` },
+    publisher: { '@id': `${SITE}/#org` },
+    about: { '@id': `${SITE}/#software` },
+  },
+  {
+    '@type': 'HowTo',
+    '@id': `${PAGE_URL}#howto`,
+    name: 'Connect Claude Code, Cursor, Codex, or Antigravity to Glide MCP',
+    description:
+      'Install @srivarsank/glide, copy the three bundled agent skills, register the 18-tool local stdio MCP server, and verify your setup.',
+    step: MCP_INSTALL_STEPS.map((s, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: s.label,
+      text: `${s.label}: run ${s.cmd}.`,
+    })),
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': `${PAGE_URL}#faq`,
+    url: PAGE_URL,
+    mainEntity: data.faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    '@id': `${PAGE_URL}#breadcrumb`,
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Glide', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 2, name: 'AI Agents & MCP', item: `${SITE}/docs/agents` },
+      { '@type': 'ListItem', position: 3, name: data.crumbLabel, item: PAGE_URL },
+    ],
+  },
+];
+---
+
+<Layout title={data.title} description={data.description} ogType="article" jsonLd={GRAPH}>
+  <SiteHeader active={'' as never} />
+
+  <main id="main">
+    <SectionTrail items={SECTIONS} />
+
+    <!-- Hero + Answer-First GEO Block -->
+    <section class="band-night cmp-hero" id="overview" aria-labelledby="mcp-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <nav class="cmp-crumb" aria-label="Breadcrumb">
+          <a href="/">Glide</a>
+          <span class="cmp-crumb__sep" aria-hidden="true">/</span>
+          <a href="/docs/agents">AI Agents &amp; MCP</a>
+          <span class="cmp-crumb__sep" aria-hidden="true">/</span>
+          <span aria-current="page">{data.crumbLabel}</span>
+        </nav>
+
+        <div class="cmp-hero__eyebrow">
+          <span class="cmp-kicker">{data.kicker}</span>
+          <span class="cmp-meta-stamp">Updated {data.updated} · By Srivarsan Kannan</span>
+        </div>
+
+        <h1 class="cmp-hero__title" id="mcp-heading">{data.h1}</h1>
+
+        <div class="cmp-answer" role="region" aria-label="Direct MCP summary">
+          <div class="cmp-answer__label">
+            <span class="cmp-answer__dot" aria-hidden="true"></span>
+            <span>Direct answer</span>
+          </div>
+          <p class="cmp-answer__text">{data.answerFirst}</p>
+        </div>
+
+        <p class="cmp-methodology">{data.methodology}</p>
+
+        <div class="cmp-hero__actions">
+          <a class="btn" href="#setup">Copy MCP setup commands</a>
+          <a class="btn btn--quiet" href="/docs/agents">Full 18-tool reference</a>
+          <a class="btn btn--quiet" href="/install#ai-prompts">Copy AI setup prompt</a>
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <!-- One-Command Setup for Claude Code, Cursor, Codex & Antigravity -->
+    <section class="band-ice" id="setup" aria-labelledby="mcp-setup-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="mcp-setup-heading">Wire Glide MCP in five copy-on-click commands.</h2>
+          <p class="section-intro">
+            Every command runs locally on Node.js 22.22+. Zero API keys, zero external SDKs, and clean boot even when
+            your dev server is stopped.
+          </p>
+        </div>
+
+        <ol class="cmp-setup-list">
+          {MCP_INSTALL_STEPS.map((item) => (
+            <li class="cmp-setup-item">
+              <div class="cmp-setup-item__head">
+                <span class="cmp-setup-item__num">{item.step}</span>
+                <span class="cmp-setup-item__label">{item.label}</span>
+              </div>
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy={item.cmd}
+                data-copy-label={item.cmd}
+                aria-label={`Copy ${item.label}: ${item.cmd}`}
+              >
+                <span class="cmd-copy-row__code">{item.cmd}</span>
+                <span class="cmd-copy-row__tag" data-copy-state>{item.tag}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div class="cmp-proof-grid" aria-label="Verified Glide MCP guarantees">
+          {data.proofs.map((p) => (
+            <article class:list={['cmp-proof', p.tone && p.tone !== 'neutral' && `cmp-proof--${p.tone}`]}>
+              <span class="cmp-proof__code">{p.code}</span>
+              <strong class="cmp-proof__metric">{p.metric}</strong>
+              <span class="cmp-proof__label">{p.label}</span>
+              <p class="cmp-proof__detail">{p.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" />
+
+    <!-- Workflow Table + Honest When-To-Skip Split -->
+    <section class="band-night" id="compare" aria-labelledby="mcp-compare-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="mcp-compare-heading">Visual canvas + MCP vs prose-only UI prompting.</h2>
+          <p class="section-intro">
+            How pointing at a frozen artboard and pinning a request changes every UI iteration with Claude Code,
+            Cursor, Codex, or Antigravity.
+          </p>
+        </div>
+
+        <div class="cmp-table-wrap">
+          <table class="cmp-table">
+            <caption>{data.tableCaption}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Step</th>
+                <th scope="col" class="is-glide">{data.glideLabel}</th>
+                <th scope="col">{data.otherLabel}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.rows.map((row) => (
+                <tr>
+                  <th scope="row">{row.criterion}</th>
+                  <td class="is-glide" data-label={data.glideLabel}>
+                    {splitInlineCode(row.glide).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                  <td data-label={data.otherLabel}>
+                    {splitInlineCode(row.other).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cmp-fit-grid" style="margin-top: var(--space-2xl);">
+          <article class="cmp-fit-card cmp-fit-card--glide">
+            <span class="cmp-fit-card__badge">USE GLIDE MCP</span>
+            <h3 class="cmp-fit-card__title">{data.whenGlideFits.heading}</h3>
+            <p class="cmp-fit-card__intro">{data.whenGlideFits.intro}</p>
+            <ul class="cmp-fit-list">
+              {data.whenGlideFits.points.map((pt) => (
+                <li>{splitInlineCode(pt).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+              ))}
+            </ul>
+          </article>
+
+          <article class="cmp-fit-card cmp-fit-card--other">
+            <span class="cmp-fit-card__badge">STAY IN YOUR IDE</span>
+            <h3 class="cmp-fit-card__title">{data.whenOtherFits.heading}</h3>
+            <p class="cmp-fit-card__intro">{data.whenOtherFits.intro}</p>
+            <ul class="cmp-fit-list">
+              {data.whenOtherFits.points.map((pt) => (
+                <li>{splitInlineCode(pt).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" mirror />
+
+    <!-- All 18 MCP Tools Grouped -->
+    <section class="band-ice" id="tools" aria-labelledby="mcp-tools-heading">
+      <PixelSkyDecor variant="ice" mirror />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="mcp-tools-heading">All 18 native MCP tools at a glance.</h2>
+          <p class="section-intro">
+            Every edit and structure tool validates SHA-256 file digests, preserves Tailwind variants, and joins the
+            canvas undo stack. Full parameter schemas live in <a href="/docs/agents#mcp-server">AI Agents &amp; MCP docs</a>.
+          </p>
+        </div>
+
+        <div class="cmp-tool-groups">
+          {MCP_TOOL_GROUPS.map((grp) => (
+            <article class:list={['cmp-tool-card', grp.tone !== 'neutral' && `cmp-tool-card--${grp.tone}`]}>
+              <h3 class="cmp-tool-card__title">{grp.group}</h3>
+              <ul class="cmp-tool-list">
+                {grp.tools.map((t) => (
+                  <li>
+                    <code>{t.name}</code>
+                    <span>{t.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" mirror />
+
+    <!-- Query Fan-Out Deep Dives -->
+    <section class="band-night" id="details" aria-labelledby="mcp-details-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container">
+        <div class="cmp-section-head">
+          <h2 class="section-heading" id="mcp-details-heading">Under the hood of the MCP bridge.</h2>
+        </div>
+
+        <div class="cmp-fanout-stack">
+          {data.fanOut.map((item) => (
+            <article class:list={['cmp-fanout', !item.codeBlock && 'cmp-fanout--single']} id={item.id}>
+              <div class="cmp-fanout__copy">
+                <h3 class="cmp-fanout__title">{item.question}</h3>
+                <p class="cmp-fanout__summary">
+                  {splitInlineCode(item.summary).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
+                </p>
+                <ul class="cmp-fanout__bullets">
+                  {item.bullets.map((b) => (
+                    <li>{splitInlineCode(b).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}</li>
+                  ))}
+                </ul>
+              </div>
+              {item.codeBlock && (
+                <div class="cmp-diff" aria-label={item.codeBlock.filename}>
+                  <div class="cmp-diff__bar">{item.codeBlock.filename}</div>
+                  <pre class="cmp-diff__code"><code>{item.codeBlock.lines.map((line) => (
+                    <span class={`cmp-diff__line cmp-diff__line--${line.kind}`}>{line.text}</span>
+                  ))}</code></pre>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <!-- FAQ + Related Links -->
+    <section class="band-ice" id="faq" aria-labelledby="mcp-faq-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="cmp-faq-wrap">
+          <div class="cmp-section-head">
+            <h2 class="section-heading" id="mcp-faq-heading">Claude Code, Cursor &amp; MCP FAQ.</h2>
+          </div>
+          <div class="faq-list">
+            {data.faqs.map((item) => (
+              <details class="faq-item" id={item.id}>
+                <summary class="faq-item__q">
+                  <span>{item.q}</span>
+                  <span class="faq-item__icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="faq-item__a">
+                  <p>{item.a}</p>
+                  {item.cmd && (
+                    <button class="cmd-copy-row" type="button" data-copy={item.cmd} data-copy-label={item.cmd}>
+                      <span class="cmd-copy-row__code">{item.cmd}</span>
+                      <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+                    </button>
+                  )}
+                  {item.link && (
+                    <a class="faq-item__link" href={item.link.href}>
+                      {item.link.label} →
+                    </a>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <ul class="cmp-related-grid" aria-label="Related guides and comparisons">
+          {data.relatedLinks.map((rel) => (
+            <li>
+              <a class="cmp-related-card" href={rel.href}>
+                <span class="cmp-related-card__title">{rel.label}</span>
+                <span class="cmp-related-card__note">{rel.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="band-close" id="try" aria-labelledby="mcp-close-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="mcp-close-heading">Give your coding agent eyes on the live page.</h2>
+          <p class="close-lede">18 zero-SDK MCP tools, 3 bundled skills, 0600 bearer auth, and shared canvas undo.</p>
+        </div>
+        <div class="close-actions">
+          <a class="btn" href="/install#agent-setup">Install Skills &amp; MCP</a>
+          <a class="btn btn--quiet" href="/vs">Compare Glide</a>
+          <a
+            class="btn btn--quiet"
+            href="https://github.com/SrivarsanK/Glide/discussions"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub Discussions
+          </a>
+          <a class="btn btn--quiet" href="/contact?topic=sprint">Creator sprint</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</Layout>
