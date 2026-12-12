@@ -41,23 +41,15 @@ const { name, size = 20, mode = 'hover-color', class: className } = Astro.props;
   aria-hidden="true"
 >
   {mode !== 'color' && (
-    <img
+    <span
       class="px-tile__img px-tile__img--mono"
-      src={`/assets/pixel/mono/${name}.svg`}
-      width={size}
-      height={size}
-      alt=""
-      decoding="async"
+      style={`background-image:url('/assets/pixel/mono/${name}.svg')`}
     />
   )}
   {mode !== 'mono' && (
-    <img
+    <span
       class="px-tile__img px-tile__img--color"
-      src={`/assets/pixel/color/${name}.svg`}
-      width={size}
-      height={size}
-      alt=""
-      decoding="async"
+      style={`background-image:url('/assets/pixel/color/${name}.svg')`}
     />
   )}
 </span>

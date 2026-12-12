@@ -6,42 +6,6 @@ interface Props {
 }
 
 const { id = 'glide-mascot', size = 42, label = '' } = Astro.props;
-
-// Exact 14x13 Glide pixel cursor-tip mascot grid from glide-intro/mascot.js,
-// merged into 3 crisp SVG path layers (body, shade, eyes) for lean DOM & crisp edges.
-const map = new Map<string, 1 | 2 | 3>();
-const put = (c: number, r: number, v: 1 | 2 | 3 = 1) => map.set(`${c},${r}`, v);
-
-for (let r = 0; r < 3; r++) {
-  for (let c = 2; c <= 3 + r; c++) put(c, r, 1);
-}
-for (let r = 3; r <= 10; r++) {
-  for (let c = 2; c <= 11; c++) {
-    if (!(r === 3 && c === 11)) put(c, r, r === 10 ? 3 : 1);
-  }
-}
-for (const [c, r] of [
-  [0, 7], [1, 7], [0, 8], [1, 8],
-  [13, 3], [13, 4], [12, 5], [12, 6],
-]) put(c, r, 1);
-for (const [c, h] of [[4, 2], [5, 2], [8, 2], [9, 2]]) {
-  for (let r = 11; r < 11 + h; r++) put(c, r, 1);
-}
-for (const [c, r] of [[5, 5], [5, 6], [8, 5], [8, 6]]) put(c, r, 2);
-
-const pathFor = (kind: 1 | 2 | 3) => {
-  const segs: string[] = [];
-  for (const [k, v] of map.entries()) {
-    if (v !== kind) continue;
-    const [c, r] = k.split(',').map(Number);
-    segs.push(`M${c} ${r}h1.03v1.03h-1.03Z`);
-  }
-  return segs.join('');
-};
-
-const bodyPath = pathFor(1);
-const shadePath = pathFor(3);
-const eyePath = pathFor(2);
 const height = Math.round((size * 13) / 14);
 ---
 
@@ -53,40 +17,13 @@ const height = Math.round((size * 13) / 14);
   role={label ? 'img' : undefined}
   aria-label={label || undefined}
 >
-  <svg
-    class="mascot-ghost mascot-ghost--2"
-    viewBox="0 0 14 13"
-    width={size}
-    height={height}
-    shape-rendering="crispEdges"
-    aria-hidden="true"
-  >
-    <path d={bodyPath} fill="var(--color-mascot)" />
-    <path d={shadePath} fill="var(--color-mascot-shade)" />
-    <path d={eyePath} fill="var(--color-mascot-eye)" />
+  <svg class="mascot-ghost mascot-ghost--2" viewBox="0 0 14 13" width={size} height={height} aria-hidden="true">
+    <use href="#glide-mascot-glyph" />
   </svg>
-  <svg
-    class="mascot-ghost mascot-ghost--1"
-    viewBox="0 0 14 13"
-    width={size}
-    height={height}
-    shape-rendering="crispEdges"
-    aria-hidden="true"
-  >
-    <path d={bodyPath} fill="var(--color-mascot)" />
-    <path d={shadePath} fill="var(--color-mascot-shade)" />
-    <path d={eyePath} fill="var(--color-mascot-eye)" />
+  <svg class="mascot-ghost mascot-ghost--1" viewBox="0 0 14 13" width={size} height={height} aria-hidden="true">
+    <use href="#glide-mascot-glyph" />
   </svg>
-  <svg
-    class="mascot-sprite"
-    viewBox="0 0 14 13"
-    width={size}
-    height={height}
-    shape-rendering="crispEdges"
-    aria-hidden="true"
-  >
-    <path d={bodyPath} fill="var(--color-mascot)" />
-    <path d={shadePath} fill="var(--color-mascot-shade)" />
-    <path d={eyePath} fill="var(--color-mascot-eye)" />
+  <svg class="mascot-sprite" viewBox="0 0 14 13" width={size} height={height} aria-hidden="true">
+    <use href="#glide-mascot-glyph" />
   </svg>
 </span>

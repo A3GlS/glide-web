@@ -674,6 +674,16 @@ pre {
   animation: mast-resize-cycle 6.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+.mast-title__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
 .mast-title__line {
   display: inline-block;
   width: fit-content;
@@ -805,8 +815,9 @@ pre {
 .mast-title__cursor {
   display: block;
   width: 22px;
-  height: auto;
+  aspect-ratio: 22 / 37;
   max-width: none;
+  background: url('/assets/glide-cursor-lg.png') center / contain no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(-2px 3px 0 rgba(5, 5, 8, 0.85));
@@ -1104,10 +1115,21 @@ pre {
 
 .sky-cloud-img {
   display: block;
-  height: auto;
+  aspect-ratio: 16 / 10;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   user-select: none;
+}
+
+.sky-cloud-img--dark {
+  background-image: url('/assets/pixel-cloud.svg');
+}
+
+.sky-cloud-img--light {
+  background-image: url('/assets/pixel-cloud-light.svg');
 }
 
 .sky-cloud-img--flip {
@@ -1424,6 +1446,7 @@ pre {
   bottom: -14px;
   width: 12px;
   height: 20px;
+  background: url('/assets/glide-cursor-lg.png') center / contain no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(-2px 3px 0 rgba(5, 5, 8, 0.85));
@@ -4511,6 +4534,9 @@ pre {
   display: block;
   width: 100%;
   height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }

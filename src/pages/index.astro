@@ -124,7 +124,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
       </div>
 
       <div class="mast-head">
-        <h1 class="mast-title" id="hero-heading">
+        <div class="mast-title">
           <span class="mast-resize-wrap">
             <span class="mast-select-hover" aria-hidden="true"></span>
             <span class="mast-select-frame" aria-hidden="true">
@@ -138,16 +138,18 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 <span class="mast-select-dim__val mast-select-dim__val--resized">91% · 4PX</span>
               </span>
             </span>
-            <span class="mast-title__line">EDIT LIVE PAGES.</span>
-            <span class="mast-title__line--cursor">
-              <span class="mast-title__line">SHIP REAL SOURC</span><span class="mast-title__e-anchor"><span class="mast-title__line">E</span></span><span class="mast-title__line">.</span>
-            </span>
+            <h1 class="mast-title__heading" id="hero-heading">
+              <span class="mast-title__line">EDIT LIVE PAGES.</span>
+              <span class="mast-title__line--cursor">
+                <span class="mast-title__line">SHIP REAL SOURC</span><span class="mast-title__e-anchor"><span class="mast-title__line">E</span></span><span class="mast-title__line">.</span>
+              </span>
+            </h1>
             <span class="mast-cursor-rig" aria-hidden="true">
               <span class="mast-click-sparks"><i></i><i></i><i></i></span>
-              <img class="mast-title__cursor" src="/assets/glide-cursor-lg.png" width="22" height="37" alt="" decoding="async" />
+              <span class="mast-title__cursor"></span>
             </span>
           </span>
-        </h1>
+        </div>
         <div class="hero-side">
           <p class="hero-lede">
             Select any element on your running Vite or Next.js app, adjust layout, type, or tokens visually, and land one atomic AST diff straight in code.
@@ -332,15 +334,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               <span class="hero-snap-handle hero-snap-handle--br"></span>
               <span class="hero-snap-redline"><span>24px</span></span>
               Notes your whole team can find.
-              <img
-                class="hero-snap-cursor"
-                src="/assets/glide-cursor-lg.png"
-                width="12"
-                height="20"
-                alt=""
-                aria-hidden="true"
-                decoding="async"
-              />
+              <span class="hero-snap-cursor" aria-hidden="true"></span>
             </div>
           </div>
 
@@ -902,9 +896,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               <summary class="faq-item__q">
                 <span>{item.question}</span>
                 <span class="faq-item__icon" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24"><use href="#glide-chevron" /></svg>
                 </span>
               </summary>
               <div class="faq-item__a">

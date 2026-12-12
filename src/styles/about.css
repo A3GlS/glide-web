@@ -291,6 +291,7 @@
   bottom: -16px;
   width: 14px;
   height: 24px;
+  background: url('/assets/glide-cursor-lg.png') center / contain no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(-2px 3px 0 #050507);
@@ -304,7 +305,8 @@
   top: -32px;
   right: -8px;
   width: 64px;
-  height: auto;
+  height: 29px;
+  background: url('/assets/pixel/bubbles/oops.svg') center / contain no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(3px 3px 0 #050507);
@@ -960,7 +962,8 @@
   top: 12px;
   right: 12px;
   width: 74px;
-  height: auto;
+  height: 26px;
+  background: url('/assets/pixel/bubbles/hello.svg') center / contain no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   filter: drop-shadow(2px 2px 0 rgba(17, 18, 22, 0.16));

@@ -10,22 +10,16 @@ const { variant = 'hero', mirror = false } = Astro.props;
 
 {variant === 'hero' && (
   <div class="sky-decor sky-decor--hero" aria-hidden="true">
-    <!-- Left-edge 1-bit Bayer 4x4 monochrome silver/ash dither blend -->
     <svg class="sky-dither" width="320" height="520" viewBox="0 0 80 130" preserveAspectRatio="none" shape-rendering="crispEdges">
       <defs>
         <pattern id="glide-bayer-dense" width="4" height="4" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="1" height="1" fill="#C8CBD3" />
-          <rect x="2" y="0" width="1" height="1" fill="#9EA2AE" />
-          <rect x="1" y="1" width="1" height="1" fill="#C8CBD3" />
-          <rect x="3" y="1" width="1" height="1" fill="#7D818E" />
-          <rect x="0" y="2" width="1" height="1" fill="#9EA2AE" />
-          <rect x="2" y="2" width="1" height="1" fill="#C8CBD3" />
-          <rect x="3" y="3" width="1" height="1" fill="#7D818E" />
+          <path fill="#C8CBD3" d="M0 0h1v1H0Zm2 2h1v1H2ZM1 1h1v1H1Z" />
+          <path fill="#9EA2AE" d="M2 0h1v1H2ZM0 2h1v1H0Z" />
+          <path fill="#7D818E" d="M3 1h1v1H3Zm0 2h1v1H3Z" />
         </pattern>
         <pattern id="glide-bayer-mid" width="4" height="4" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="1" height="1" fill="#B2B6C2" />
+          <path fill="#B2B6C2" d="M0 0h1v1H0Zm1 2h1v1H1Z" />
           <rect x="2" y="1" width="1" height="1" fill="#8C909C" />
-          <rect x="1" y="2" width="1" height="1" fill="#B2B6C2" />
           <rect x="3" y="3" width="1" height="1" fill="#686C78" />
         </pattern>
         <pattern id="glide-bayer-sparse" width="4" height="4" patternUnits="userSpaceOnUse">
@@ -38,215 +32,134 @@ const { variant = 'hero', mirror = false } = Astro.props;
       <rect x="48" y="0" width="32" height="130" fill="url(#glide-bayer-sparse)" opacity="0.16" />
     </svg>
 
-    <!-- Crisp monochrome pixel stars scattered across upper carbon sky -->
-    <span class="px-star" style="top: 22px; left: 6%;"></span>
-    <span class="px-star px-star--lg" style="top: 52px; left: 26%;"></span>
-    <span class="px-star" style="top: 18px; left: 43%;"></span>
-    <span class="px-star" style="top: 66px; left: 53%;"></span>
-    <span class="px-star px-star--cyan" style="top: 26px; left: 68%;"></span>
-    <span class="px-star" style="top: 44px; left: 82%;"></span>
-    <span class="px-star px-star--lg" style="top: 24px; right: 5%;"></span>
-    <span class="px-star px-star--pink" style="top: 158px; left: 4%;"></span>
-    <span class="px-star" style="top: 210px; right: 3.5%;"></span>
-    <span class="px-star px-star--cyan" style="top: 310px; left: 2.2%;"></span>
-    <span class="px-star" style="top: 350px; right: 2.4%;"></span>
+    <span class="px-star" style="top:22px;left:6%"></span>
+    <span class="px-star px-star--lg" style="top:52px;left:26%"></span>
+    <span class="px-star" style="top:18px;left:43%"></span>
+    <span class="px-star" style="top:66px;left:53%"></span>
+    <span class="px-star px-star--cyan" style="top:26px;left:68%"></span>
+    <span class="px-star" style="top:44px;left:82%"></span>
+    <span class="px-star px-star--lg" style="top:24px;right:5%"></span>
+    <span class="px-star px-star--pink" style="top:158px;left:4%"></span>
+    <span class="px-star" style="top:210px;right:3.5%"></span>
+    <span class="px-star px-star--cyan" style="top:310px;left:2.2%"></span>
+    <span class="px-star" style="top:350px;right:2.4%"></span>
 
-    <!-- 4-point Pure White & Brushed Silver pixel sparkles -->
-    <svg class="px-sparkle px-sparkle--a" style="top: 34px; right: 11%;" width="26" height="26" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#FFFFFF" />
-      <rect x="0" y="4" width="9" height="1" fill="#FFFFFF" />
-      <rect x="3" y="3" width="3" height="3" fill="#E4E6EC" />
-      <rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
+    <svg class="px-sparkle px-sparkle--a" style="top:34px;right:11%" width="26" height="26" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#FFFFFF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#E4E6EC" d="M3 3h3v3H3Z" /><rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
     </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top: 74px; right: 8.5%;" width="16" height="16" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <rect x="3" y="0" width="1" height="7" fill="#A6AAB6" />
-      <rect x="0" y="3" width="7" height="1" fill="#A6AAB6" />
-      <rect x="2" y="2" width="3" height="3" fill="#D4D7DF" />
+    <svg class="px-sparkle px-sparkle--b" style="top:74px;right:8.5%" width="16" height="16" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#A6AAB6" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top: 112px; left: 2.2%;" width="24" height="24" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#E4E6EC" />
-      <rect x="0" y="4" width="9" height="1" fill="#E4E6EC" />
-      <rect x="3" y="3" width="3" height="3" fill="#B8BCC8" />
-      <rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
+    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:112px;left:2.2%" width="24" height="24" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#E4E6EC" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#B8BCC8" d="M3 3h3v3H3Z" /><rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
     </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top: 34px; left: 48%;" width="20" height="20" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#D4D7DF" />
-      <rect x="0" y="4" width="9" height="1" fill="#D4D7DF" />
-      <rect x="3" y="3" width="3" height="3" fill="#FFFFFF" />
+    <svg class="px-sparkle px-sparkle--b" style="top:34px;left:48%" width="20" height="20" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#D4D7DF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#FFFFFF" d="M3 3h3v3H3Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--a" style="top: 256px; right: 3%;" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#C8CBD3" />
-      <rect x="0" y="4" width="9" height="1" fill="#C8CBD3" />
-      <rect x="3" y="3" width="3" height="3" fill="#FFFFFF" />
+    <svg class="px-sparkle px-sparkle--a" style="top:256px;right:3%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#C8CBD3" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#FFFFFF" d="M3 3h3v3H3Z" />
     </svg>
 
-    <!-- Multi-plane realistic pixel clouds (3 depth layers: far / mid / near) -->
-    <!-- Far altitude plane: soft misty clouds drifting behind headline lane (high text contrast preserved) -->
-    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.22" style="top: 118px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 94s; --drift-delay: -26s;">
-          <div class="sky-cloud-body" style="--bob-dur: 17s; --bob-delay: -3s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud.svg" width="98" height="62" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.22" style="top:118px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:94s;--drift-delay:-26s"><div class="sky-cloud-body" style="--bob-dur:17s;--bob-delay:-3s">
+        <span class="sky-cloud-img sky-cloud-img--dark sky-cloud-img--flip" style="width:98px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.28" style="top: 238px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 82s; --drift-delay: -62s;">
-          <div class="sky-cloud-body" style="--bob-dur: 19s; --bob-delay: -7s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="110" height="69" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.28" style="top:238px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:82s;--drift-delay:-62s"><div class="sky-cloud-body" style="--bob-dur:19s;--bob-delay:-7s">
+        <span class="sky-cloud-img sky-cloud-img--dark" style="width:110px"></span>
+      </div></div></div>
     </div>
-
-    <!-- Mid altitude plane: glides along upper sky & lower workbench horizon -->
-    <div class="sky-cloud-parallax sky-cloud--mid" data-cloud-depth="0.52" style="top: 38px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 58s; --drift-delay: -44s;">
-          <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -2s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="134" height="84" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--mid" data-cloud-depth="0.52" style="top:38px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:58s;--drift-delay:-44s"><div class="sky-cloud-body" style="--bob-dur:13s;--bob-delay:-2s">
+        <span class="sky-cloud-img sky-cloud-img--dark" style="width:134px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--mid sky-cloud--hide-sm" data-cloud-depth="0.58" style="top: 296px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 52s; --drift-delay: -11s;">
-          <div class="sky-cloud-body" style="--bob-dur: 15s; --bob-delay: -6s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud.svg" width="128" height="80" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--mid sky-cloud--hide-sm" data-cloud-depth="0.58" style="top:296px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:52s;--drift-delay:-11s"><div class="sky-cloud-body" style="--bob-dur:15s;--bob-delay:-6s">
+        <span class="sky-cloud-img sky-cloud-img--dark sky-cloud-img--flip" style="width:128px"></span>
+      </div></div></div>
     </div>
-
-    <!-- Near foreground plane: crisp sunlit clouds riding upper sky canopy & outer horizon -->
-    <div class="sky-cloud-parallax sky-cloud--near" data-cloud-depth="0.92" style="top: 12px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 42s; --drift-delay: -32s;">
-          <div class="sky-cloud-body" style="--bob-dur: 11s; --bob-delay: -4s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="152" height="95" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--near" data-cloud-depth="0.92" style="top:12px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:42s;--drift-delay:-32s"><div class="sky-cloud-body" style="--bob-dur:11s;--bob-delay:-4s">
+        <span class="sky-cloud-img sky-cloud-img--dark" style="width:152px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--near sky-cloud--hide-sm" data-cloud-depth="0.84" style="bottom: 36px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 46s; --drift-delay: -8s;">
-          <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -9s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud.svg" width="144" height="90" alt="" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--near sky-cloud--hide-sm" data-cloud-depth="0.84" style="bottom:36px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:46s;--drift-delay:-8s"><div class="sky-cloud-body" style="--bob-dur:13s;--bob-delay:-9s">
+        <span class="sky-cloud-img sky-cloud-img--dark sky-cloud-img--flip" style="width:144px"></span>
+      </div></div></div>
     </div>
   </div>
 )}
 
 {variant === 'ice' && (
   <div class:list={['sky-decor sky-decor--ice', { 'sky-decor--mirror': mirror }]} aria-hidden="true">
-    <svg class="px-sparkle px-sparkle--a" style="top: 42px; right: 5%;" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#16171C" />
-      <rect x="0" y="4" width="9" height="1" fill="#16171C" />
-      <rect x="3" y="3" width="3" height="3" fill="#16171C" />
+    <svg class="px-sparkle px-sparkle--a" style="top:42px;right:5%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#16171C" d="M4 0h1v9H4ZM0 4h9v1H0Zm3-1h3v3H3Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top: 22px; left: 2.2%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <rect x="3" y="0" width="1" height="7" fill="#5C606C" />
-      <rect x="0" y="3" width="7" height="1" fill="#5C606C" />
-      <rect x="2" y="2" width="3" height="3" fill="#5C606C" />
+    <svg class="px-sparkle px-sparkle--b" style="top:22px;left:2.2%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#5C606C" d="M3 0h1v7H3ZM0 3h7v1H0Zm2-1h3v3H2Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--c" style="bottom: 48px; right: 3.5%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <rect x="3" y="0" width="1" height="7" fill="#16171C" />
-      <rect x="0" y="3" width="7" height="1" fill="#16171C" />
-      <rect x="2" y="2" width="3" height="3" fill="#16171C" />
+    <svg class="px-sparkle px-sparkle--c" style="bottom:48px;right:3.5%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#16171C" d="M3 0h1v7H3ZM0 3h7v1H0Zm2-1h3v3H2Z" />
     </svg>
-    <span class="px-star px-star--indigo" style="top: 160px; right: 2.5%;"></span>
-    <span class="px-star px-star--indigo px-star--lg" style="top: 38%; left: 3%;"></span>
-    <span class="px-star px-star--indigo" style="top: 66%; right: 2.8%;"></span>
-    <span class="px-star px-star--indigo" style="bottom: 92px; left: 2.5%;"></span>
+    <span class="px-star px-star--indigo" style="top:160px;right:2.5%"></span>
+    <span class="px-star px-star--indigo px-star--lg" style="top:38%;left:3%"></span>
+    <span class="px-star px-star--indigo" style="top:66%;right:2.8%"></span>
+    <span class="px-star px-star--indigo" style="bottom:92px;left:2.5%"></span>
 
-    <!-- Daylight ash sky drifting clouds (framed above & beside content so ink stays >= 12:1 contrast) -->
-    <div class="sky-cloud-parallax sky-cloud--ice-far" data-cloud-depth="0.22" style="top: 16px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 86s; --drift-delay: -19s;">
-          <div class="sky-cloud-body" style="--bob-dur: 17s; --bob-delay: -5s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="106" height="66" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--ice-far" data-cloud-depth="0.22" style="top:16px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:86s;--drift-delay:-19s"><div class="sky-cloud-body" style="--bob-dur:17s;--bob-delay:-5s">
+        <span class="sky-cloud-img sky-cloud-img--light" style="width:106px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--ice-mid" data-cloud-depth="0.48" style="top: 44%;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 64s; --drift-delay: -44s;">
-          <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -1s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud-light.svg" width="128" height="80" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--ice-mid" data-cloud-depth="0.48" style="top:44%">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:64s;--drift-delay:-44s"><div class="sky-cloud-body" style="--bob-dur:13s;--bob-delay:-1s">
+        <span class="sky-cloud-img sky-cloud-img--light sky-cloud-img--flip" style="width:128px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--ice-far sky-cloud--hide-sm" data-cloud-depth="0.30" style="bottom: 18px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 76s; --drift-delay: -12s;">
-          <div class="sky-cloud-body" style="--bob-dur: 19s; --bob-delay: -8s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud-light.svg" width="116" height="72" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--ice-far sky-cloud--hide-sm" data-cloud-depth="0.30" style="bottom:18px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:76s;--drift-delay:-12s"><div class="sky-cloud-body" style="--bob-dur:19s;--bob-delay:-8s">
+        <span class="sky-cloud-img sky-cloud-img--light" style="width:116px"></span>
+      </div></div></div>
     </div>
   </div>
 )}
 
 {variant === 'night' && (
   <div class:list={['sky-decor sky-decor--night', { 'sky-decor--mirror': mirror }]} aria-hidden="true">
-    <span class="px-star" style="top: 18px; left: 8%;"></span>
-    <span class="px-star px-star--cyan" style="top: 28px; left: 46%;"></span>
-    <span class="px-star" style="top: 20px; right: 14%;"></span>
-    <span class="px-star px-star--lg" style="top: 42%; left: 3.2%;"></span>
-    <span class="px-star px-star--cyan" style="top: 56%; right: 4.5%;"></span>
-    <span class="px-star px-star--pink" style="bottom: 24px; left: 22%;"></span>
-    <span class="px-star" style="bottom: 22px; right: 6%;"></span>
-    <svg class="px-sparkle px-sparkle--a" style="top: 22px; right: 4.5%;" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <rect x="4" y="0" width="1" height="9" fill="#FFFFFF" />
-      <rect x="0" y="4" width="9" height="1" fill="#FFFFFF" />
-      <rect x="3" y="3" width="3" height="3" fill="#D4D7DF" />
+    <span class="px-star" style="top:18px;left:8%"></span>
+    <span class="px-star px-star--cyan" style="top:28px;left:46%"></span>
+    <span class="px-star" style="top:20px;right:14%"></span>
+    <span class="px-star px-star--lg" style="top:42%;left:3.2%"></span>
+    <span class="px-star px-star--cyan" style="top:56%;right:4.5%"></span>
+    <span class="px-star px-star--pink" style="bottom:24px;left:22%"></span>
+    <span class="px-star" style="bottom:22px;right:6%"></span>
+    <svg class="px-sparkle px-sparkle--a" style="top:22px;right:4.5%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
+      <path fill="#FFFFFF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#D4D7DF" d="M3 3h3v3H3Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top: 48%; right: 3%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <rect x="3" y="0" width="1" height="7" fill="#5AD0F0" />
-      <rect x="0" y="3" width="7" height="1" fill="#5AD0F0" />
-      <rect x="2" y="2" width="3" height="3" fill="#D4D7DF" />
+    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:48%;right:3%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#5AD0F0" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
     </svg>
-    <svg class="px-sparkle px-sparkle--b" style="bottom: 26px; left: 3.5%;" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <rect x="3" y="0" width="1" height="7" fill="#9EA2AE" />
-      <rect x="0" y="3" width="7" height="1" fill="#9EA2AE" />
-      <rect x="2" y="2" width="3" height="3" fill="#D4D7DF" />
+    <svg class="px-sparkle px-sparkle--b" style="bottom:26px;left:3.5%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#9EA2AE" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
     </svg>
 
-    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.26" style="top: 18px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 84s; --drift-delay: -52s;">
-          <div class="sky-cloud-body" style="--bob-dur: 17s; --bob-delay: -2s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="108" height="68" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.26" style="top:18px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:84s;--drift-delay:-52s"><div class="sky-cloud-body" style="--bob-dur:17s;--bob-delay:-2s">
+        <span class="sky-cloud-img sky-cloud-img--dark" style="width:108px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--mid sky-cloud--hide-sm" data-cloud-depth="0.50" style="top: 86px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 60s; --drift-delay: -16s;">
-          <div class="sky-cloud-body" style="--bob-dur: 13s; --bob-delay: -6s;">
-            <img class="sky-cloud-img sky-cloud-img--flip" src="/assets/pixel-cloud.svg" width="128" height="80" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--mid sky-cloud--hide-sm" data-cloud-depth="0.50" style="top:86px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:60s;--drift-delay:-16s"><div class="sky-cloud-body" style="--bob-dur:13s;--bob-delay:-6s">
+        <span class="sky-cloud-img sky-cloud-img--dark sky-cloud-img--flip" style="width:128px"></span>
+      </div></div></div>
     </div>
-    <div class="sky-cloud-parallax sky-cloud--far sky-cloud--hide-sm" data-cloud-depth="0.34" style="bottom: 24px;">
-      <div class="sky-cloud-wind">
-        <div class="sky-cloud-track" style="--drift-dur: 74s; --drift-delay: -28s;">
-          <div class="sky-cloud-body" style="--bob-dur: 19s; --bob-delay: -9s;">
-            <img class="sky-cloud-img" src="/assets/pixel-cloud.svg" width="98" height="62" alt="" loading="lazy" decoding="async" />
-          </div>
-        </div>
-      </div>
+    <div class="sky-cloud-parallax sky-cloud--far sky-cloud--hide-sm" data-cloud-depth="0.34" style="bottom:24px">
+      <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:74s;--drift-delay:-28s"><div class="sky-cloud-body" style="--bob-dur:19s;--bob-delay:-9s">
+        <span class="sky-cloud-img sky-cloud-img--dark" style="width:98px"></span>
+      </div></div></div>
     </div>
   </div>
 )}

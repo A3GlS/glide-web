@@ -91,7 +91,6 @@ const serializedJsonLd = serializeJsonLd(seoGraph);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Glide, visual editor, code-native visual editor, Vite visual editor, Next.js visual editor, React visual editor, Vue visual editor, Svelte, Astro, Tailwind CSS, AST, MCP server, open source" />
     <meta name="author" content="Srivarsan Kannan" />
     <meta name="robots" content={robotsContent} />
     <meta name="theme-color" content="#0E0F12" />
@@ -155,6 +154,28 @@ const serializedJsonLd = serializeJsonLd(seoGraph);
     </script>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+      <symbol id="glide-mascot-glyph" viewBox="0 0 14 13" shape-rendering="crispEdges">
+        <path fill="var(--color-mascot)" d="M2 0h2v1H2ZM2 1h3v1H2ZM2 2h4v1H2ZM2 3h9v1H2Zm11 0h1v2h-1ZM2 4h10v1H2ZM2 5h3v2H2Zm4 0h2v2H6Zm3 0h4v2H9ZM0 7h12v2H0ZM2 9h10v1H2ZM4 11h2v2H4Zm4 0h2v2H8Z" />
+        <path fill="var(--color-mascot-shade)" d="M2 10h10v1H2Z" />
+        <path fill="var(--color-mascot-eye)" d="M5 5h1v2H5Zm3 0h1v2H8Z" />
+      </symbol>
+      <symbol id="glide-cloud-horizon" viewBox="0 0 1440 48" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path fill="#454854" d="M0,16 h64 v-6 h54 v-6 h66 v6 h48 v10 h72 v-6 h62 v-8 h82 v8 h54 v8 h84 v-6 h68 v-8 h84 v8 h60 v8 h88 v-6 h74 v-8 h78 v8 h62 v8 h78 v-8 h72 v-8 h80 v8 h62 v8 h68 v24 H0 Z" />
+        <path fill="#9FA3B0" d="M0,26 h54 v-6 h48 v-6 h64 v6 h44 v12 h76 v-8 h58 v-8 h80 v8 h52 v10 h86 v-8 h66 v-8 h82 v8 h58 v10 h90 v-8 h72 v-8 h76 v8 h60 v8 h80 v-10 h70 v-8 h80 v10 h60 v8 h72 v16 H0 Z" />
+        <path fill="var(--horizon-ground)" d="M0,36 h42 v-6 h58 v-6 h58 v6 h54 v10 h70 v-6 h68 v-6 h72 v6 h56 v10 h88 v-6 h62 v-6 h76 v6 h62 v10 h84 v-6 h74 v-6 h68 v6 h62 v6 h72 v-6 h76 v-10 h72 v10 h62 v6 h76 v12 H0 Z" />
+      </symbol>
+      <symbol id="glide-copy-clip" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+        <path d="M6 1h4v1H6ZM5 2h6v2H5ZM2 3h3v1H2Zm9 0h3v1h-3ZM2 4h1v10H2Zm11 0h1v10h-1ZM2 14h12v1H2Z" />
+        <path opacity="0.6" d="M5 7h6v1H5Zm0 3h4v1H5Z" />
+      </symbol>
+      <symbol id="glide-copy-check" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+        <path d="M2 8h2v2H2Zm2 2h2v2H4Zm2 1h2v2H6Zm2-2h2v2H8Zm2-2h2v2h-2Zm2-2h2v2h-2Zm1-2h2v2h-2Z" />
+      </symbol>
+      <symbol id="glide-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9l6 6 6-6" />
+      </symbol>
+    </svg>
     <a class="skip" href="#main">Skip to content</a>
     <div class="scroll-spine" aria-hidden="true">
       <div class="scroll-spine__fill"></div>
