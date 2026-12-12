@@ -1,7 +1,7 @@
 {
   "name": "Glide: Open-Source Code-Native Visual Editor",
   "short_name": "Glide",
-  "description": "Local visual editor for React, Vue, Svelte, Astro, and HTML that writes atomic AST diffs straight back to source code.",
+  "description": "Local visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML) that writes atomic AST diffs straight back to source code.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0E0F12",

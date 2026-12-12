@@ -20,9 +20,10 @@ import '../../styles/compare.css';
 
 const SITE = 'https://www.glidesrc.com';
 const PAGE_URL = `${SITE}/vs`;
-const TITLE = 'Glide vs Onlook, Figma & AI Builders | Comparison';
+const MODIFIED_DATE = '2026-12-13';
+const TITLE = 'Glide vs Onlook, Figma & AI Builders | Code Visual Editor';
 const DESCRIPTION =
-  'Compare Glide’s local splice-only AST visual editor and 18-tool MCP bridge against Onlook, Figma handoff, and v0, Lovable, and Bolt. Verified workflow tables and when each tool fits better.';
+  'Compare Glide’s local Apache-2.0 AST visual editor and 18-tool MCP bridge against Onlook, Figma handoff, v0, Lovable, and Bolt—plus when each fits best.';
 
 const SECTIONS: SectionStop[] = [
   { id: 'overview', num: '01', label: 'Summary', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
@@ -41,7 +42,7 @@ const HUB_GRAPH = [
     description: DESCRIPTION,
     inLanguage: 'en-US',
     datePublished: UPDATED_DATE,
-    dateModified: UPDATED_DATE,
+    dateModified: MODIFIED_DATE,
     isPartOf: { '@id': `${SITE}/#website` },
     about: { '@id': `${SITE}/#software` },
     author: { '@id': `${SITE}/#author` },
@@ -81,7 +82,14 @@ const HUB_GRAPH = [
 ];
 ---
 
-<Layout title={TITLE} description={DESCRIPTION} ogType="article" jsonLd={HUB_GRAPH}>
+<Layout
+  title={TITLE}
+  description={DESCRIPTION}
+  ogType="article"
+  datePublished={UPDATED_DATE}
+  dateModified={MODIFIED_DATE}
+  jsonLd={HUB_GRAPH}
+>
   <SiteHeader active={'' as never} />
 
   <main id="main">

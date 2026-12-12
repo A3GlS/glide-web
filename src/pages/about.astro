@@ -30,7 +30,7 @@ const TIMELINE = [
   { date: '2026-10-17', when: '17 Oct 2026', name: 'v1.1.2', text: 'Every write is checked against a SHA-256 digest and saved atomically, with multi-file rollback.' },
   { date: '2026-11-21', when: '21 Nov 2026', name: 'v2.0', text: 'An architecture reset. The editor moves into your Vite dev server at /__glide/, Vue, Svelte, Astro and HTML get write-back, and the bundle shrinks from 33 MB to 3.3 MB.' },
   { date: '2026-11-28', when: '28 Nov 2026', name: 'v3.0', text: 'Layout-first inserts, an Interactions panel, a Pages panel, the MCP server for AI agents, and a hardening sweep across security, the compiler and the CLI.' },
-  { date: '2026-12-07', when: '7 Dec 2026', name: 'v3.1', text: 'Hybrid Studio canvas: 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail, frozen artboards, Live Preview, CSS animations, Assets board, Design/Code/Tokens inspector, WATCH AST diff drawer, Light & Dark themes, and Changelog/npm Updater footer. 860 commits in.' },
+  { date: '2026-12-10', when: '10 Dec 2026', name: 'v3.1.1', text: 'Hybrid Studio canvas: 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail with 84 pixel-stepped 24×24 SVGs, frozen artboards, Live Preview, CSS animations, Assets board, Design/Code/Tokens inspector, WATCH AST diff drawer, Light & Dark themes, Changelog/npm Updater, and 79 Vitest suites (909 tests).' },
 ];
 
 const PROFILES = [
@@ -61,7 +61,9 @@ const ABOUT_GRAPH = [
 
 <Layout
   title="About Glide | The Story Behind the Code-Native Visual Editor"
-  description="Why Glide exists, explained simply: change your website on screen and the edit is written straight into your source code. The idea, the five-month build, and who is making it."
+  description="Why Glide exists: edit your live Vite or Next.js page on screen and write exact AST diffs straight to source—zero design files, Apache-2.0, open source."
+  datePublished="2026-12-08"
+  dateModified="2026-12-13"
   jsonLd={ABOUT_GRAPH}
 >
   <SiteHeader active="about" />

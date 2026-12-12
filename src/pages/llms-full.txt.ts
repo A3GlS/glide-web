@@ -18,7 +18,7 @@ const SITE = 'https://www.glidesrc.com';
 
 export const GET: APIRoute = () => {
   const sections: string[] = [
-    '# Glide (@srivarsank/glide v3.1.0): Complete Technical Reference',
+    '# Glide (@srivarsank/glide v3.1.1): Complete Technical Reference',
     '',
     '> Glide is a free, open-source (Apache 2.0) local code-native visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte/SvelteKit, Astro, plain HTML) and Next.js dev servers (Node.js >= 22.22.0). Select elements on your running app and write splice-only atomic AST diffs directly to source with zero production bundle bytes and an 18-tool stdio MCP server.',
     '',
@@ -32,9 +32,10 @@ export const GET: APIRoute = () => {
     '  - GitHub: https://github.com/SrivarsanK/Glide',
     '  - Discussions: https://github.com/SrivarsanK/Glide/discussions',
     '  - npm: https://www.npmjs.com/package/@srivarsank/glide',
+    '  - Hashnode: https://glidesrc.hashnode.dev/',
     '  - Demo Video (2:22): https://www.youtube.com/watch?v=itpLGY9rQKU',
     `  - Contact: hello@glidesrc.com (${SITE}/contact)`,
-    '  - Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan)',
+    '  - Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan, https://www.youtube.com/@KSrivarsan, https://dev.to/ksrivarsan)',
     '',
     '## Verified Architecture & Engineering Guarantees (ADRs)',
     '- **ADR-001 (Source file is the only record):** Glide stores zero separate design files and zero sidecar position JSON files. Workspace-only state (artboard positions/settings, Layers lock/hide, editor theme) lives strictly in editor `localStorage` and never writes to source.',
@@ -43,8 +44,8 @@ export const GET: APIRoute = () => {
     '- **ADR-004 (Deterministic 0-byte refusal):** Dynamic bindings (`{...spread}`, conditional ternaries, Vue `:class`/`:style`, Svelte `class:`) are refused cleanly with `UNSUPPORTED_OPERATION` and 0 bytes written. Static `cn()`, `clsx()`, `cva()`, and template literals are supported natively with scope selection (instance, component definition, or `cva` variant).',
     '- **ADR-005 (Loopback origin isolation):** The editor shell serves on `127.0.0.1` while artboards render the app on `localhost`, enforcing browser cross-origin isolation plus `Host`, `Origin`, and session-token handshakes. Live Preview iframes and pop-outs are excluded from editor trust, and preview-initiated edits are always staged.',
     '- **ADR-008 (Zero-SDK 18-tool MCP server):** Glide exposes a native zero-SDK JSON-RPC MCP endpoint (`/__glide/mcp`, protected by a `0600` user-only bearer token and refusing browser `Origin` headers) plus the `npx -y @srivarsank/glide mcp` stdio bridge, 3 bundled skills (`glide`, `glide-component-segregator`, `glide-setup`), and `glide-components.json` refreshed within 300 ms.',
-    '- **ADR-009 / ADR-010 / ADR-018 (Hybrid Studio v3.1.0):** Staged mode is default on fresh installs with Before/After preview; Design mode freezes settled artboards (finite entrances rest at `opacity: 1`, loops/media/timers pause, HMR stays live) beside a separate always-interactive Live Preview panel & pop-out; 40px topbar with 55 Figma frame presets and Carbon Obsidian Dark / Daylight Ash Light themes; 42px 8-bit icon rail with 24x24 pixel-stepped SVGs; `Design | Code | Tokens` inspector tabs; collapsible `WATCH AST` diff drawer (`D`); CSS Animation layer (`prefers-reduced-motion`); Assets board (`Ctrl+Alt+A`); Git Branch PR publish; and footer Release Changelog & npm Updater.',
-    '- **Verification & Provenance:** v3.1.0 shipped 2026-12-07 with 854 tests and npm Sigstore provenance. Current `main` passes 79 Vitest test suites / 909 tests plus `test:artifact`, `test:consumer`, `test:hosted`, `test:freeze` (Chromium), and `knip`.',
+    '- **ADR-009 / ADR-010 / ADR-018 (Hybrid Studio v3.1.1):** Staged mode is default on fresh installs with Before/After preview; Design mode freezes settled artboards (finite entrances rest at `opacity: 1`, loops/media/timers pause, HMR stays live) beside a separate always-interactive Live Preview panel & pop-out; 40px topbar with 55 Figma frame presets and Carbon Obsidian Dark / Daylight Ash Light themes; 42px 8-bit icon rail with 84 pixel-stepped 24x24 SVGs; `Design | Code | Tokens` inspector tabs; collapsible `WATCH AST` diff drawer (`D`); CSS Animation layer (`prefers-reduced-motion`); Assets board (`Ctrl+Alt+A`); Git Branch PR publish; and footer Release Changelog & npm Updater.',
+    '- **Verification & Provenance:** v3.1.1 shipped 2026-12-10 passing 79 Vitest test suites / 909 tests plus `test:artifact`, `test:consumer`, `test:hosted`, `test:freeze` (Chromium), `knip`, and npm Sigstore provenance.',
     '',
     '## Quotable Verification Facts',
     '1. Glide (`@srivarsank/glide`) is an Apache-2.0, $0 local visual editor requiring Node.js >= 22.22.0 with 0 bytes shipped to production builds.',

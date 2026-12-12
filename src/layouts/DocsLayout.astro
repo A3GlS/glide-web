@@ -28,13 +28,13 @@ interface Props {
 }
 
 const DOC_DATES: Record<string, { published: string; modified: string }> = {
-  '/install': { published: '2026-12-08', modified: '2026-12-08' },
-  '/docs': { published: '2026-12-08', modified: '2026-12-08' },
-  '/docs/workspace': { published: '2026-12-08', modified: '2026-12-09' },
-  '/docs/editing': { published: '2026-12-08', modified: '2026-12-08' },
-  '/docs/agents': { published: '2026-12-08', modified: '2026-12-08' },
-  '/docs/configuration': { published: '2026-12-08', modified: '2026-12-08' },
-  '/docs/troubleshooting': { published: '2026-12-08', modified: '2026-12-08' },
+  '/install': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs/workspace': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs/editing': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs/agents': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs/configuration': { published: '2026-12-08', modified: '2026-12-13' },
+  '/docs/troubleshooting': { published: '2026-12-08', modified: '2026-12-13' },
 };
 
 const {
@@ -174,7 +174,7 @@ const graph: JsonLdNode[] = [
         <PixelSkyDecor variant="night" />
         <div class="docs-hero__meta">
           <Mascot id="docs-mascot" size={28} />
-          <span>@srivarsank/glide v3.1.0 · Node ≥ 22.22 · Vite 6–8 &amp; Next.js · Apache 2.0</span>
+          <span>@srivarsank/glide v3.1.1 · Node ≥ 22.22 · Vite 6–8 &amp; Next.js · Apache 2.0</span>
         </div>
         <h1 class="docs-hero__title">{heading}</h1>
         <p class="docs-hero__lede">{lede}</p>

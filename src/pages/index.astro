@@ -35,54 +35,8 @@ const HOME_SECTIONS: SectionStop[] = [
 
 const HOME_GRAPH = [
   {
-    '@type': 'WebSite',
-    '@id': `${SITE}/#website`,
-    url: `${SITE}/`,
-    name: 'Glide',
-    description:
-      'Open-source local code-native visual editor for Vite and Next.js: React, Vue, Svelte, Astro, and HTML.',
-    inLanguage: 'en-US',
-    publisher: { '@id': `${SITE}/#author` },
-  },
-  {
-    '@type': 'Person',
-    '@id': `${SITE}/#author`,
-    name: 'Srivarsan Kannan',
-    url: 'https://srivarsank.github.io/',
-    email: 'mailto:hello@glidesrc.com',
-    sameAs: [
-      'https://github.com/SrivarsanK',
-      'https://www.linkedin.com/in/ksrivarsan/',
-      'https://x.com/KSrivarsan',
-      'https://srivarsank.github.io/',
-    ],
-  },
-  {
-    '@type': 'SoftwareApplication',
-    '@id': `${SITE}/#software`,
-    name: 'Glide',
-    alternateName: '@srivarsank/glide',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Windows, macOS, Linux',
-    softwareVersion: '3.1.0',
-    license: 'https://www.apache.org/licenses/LICENSE-2.0',
-    isAccessibleForFree: true,
-    url: `${SITE}/`,
-    downloadUrl: 'https://www.npmjs.com/package/@srivarsank/glide',
-    codeRepository: 'https://github.com/SrivarsanK/Glide',
-    image: `${SITE}/assets/social-preview.png`,
-    screenshot: `${SITE}/assets/editor.png`,
-    description:
-      'Code-native Hybrid Studio visual editor for React, Vue, Svelte, Astro, HTML, and Next.js with a 40px topbar, 55 Figma frame presets, 42px 8-bit icon rail, frozen artboards, Live Preview, CSS animations, Assets board, Design/Code/Tokens inspector, WATCH AST diff drawer, atomic AST diffs, and 18 MCP tools.',
-    author: { '@id': `${SITE}/#author` },
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-  },
-  {
     '@type': 'VideoObject',
+    '@id': `${SITE}/#intro-video`,
     name: 'Glide: Mockup to Live Source in 10 Seconds',
     description:
       'Watch Glide edit a live Vite page visually and write atomic Tailwind and AST diffs directly into source code.',
@@ -90,9 +44,11 @@ const HOME_GRAPH = [
     contentUrl: `${SITE}/media/glide-intro.mp4`,
     uploadDate: '2026-11-28T15:08:00Z',
     duration: 'PT10S',
+    publisher: { '@id': `${SITE}/#org` },
   },
   {
     '@type': 'VideoObject',
+    '@id': `${SITE}/#watch-code-video`,
     name: 'Watch the Code Change Live with Glide',
     description:
       'Interactive demonstration of Glide rewriting Tailwind color tokens, exact classes, component scopes, and refusing unsafe edits across React, Vue, Svelte, and Astro.',
@@ -100,6 +56,20 @@ const HOME_GRAPH = [
     contentUrl: `${SITE}/media/watch-the-code.mp4`,
     uploadDate: '2026-11-28T15:08:00Z',
     duration: 'PT25S',
+    publisher: { '@id': `${SITE}/#org` },
+  },
+  {
+    '@type': 'VideoObject',
+    '@id': `${SITE}/#youtube-demo`,
+    name: 'I Built an Open-Source Visual Editor for React & Tailwind',
+    description:
+      '2:22 walkthrough of Glide (@srivarsank/glide), the open-source local visual editor for React, Tailwind, Vite, and Next.js that writes atomic AST diffs straight into source code.',
+    thumbnailUrl: 'https://i.ytimg.com/vi/itpLGY9rQKU/maxresdefault.jpg',
+    contentUrl: 'https://www.youtube.com/watch?v=itpLGY9rQKU',
+    embedUrl: 'https://www.youtube.com/embed/itpLGY9rQKU',
+    uploadDate: '2026-11-19T10:09:45-08:00',
+    duration: 'PT2M22S',
+    publisher: { '@id': `${SITE}/#org` },
   },
   {
     '@type': 'FAQPage',
@@ -119,6 +89,7 @@ const NEXT_STEPS: { href: string; tile: PixelTileName; title: string; body: stri
   { href: '/about', tile: 'spark', title: 'The story', body: 'What Glide is, explained like you are five, and why it exists.', cta: 'Read the story' },
   { href: '/install', tile: 'glide', title: 'Install', body: 'Every command: npm, Vite, Astro, Next.js, agent skills and MCP.', cta: 'Get set up' },
   { href: '/docs', tile: 'braces', title: 'Docs', body: 'Workspace, editing and safety, MCP tools, config and error codes.', cta: 'Browse the docs' },
+  { href: '/vs', tile: 'splice', title: 'Compare', body: 'Glide vs Onlook, Figma handoff, and v0, Lovable & Bolt.', cta: 'See comparisons' },
 ];
 
 const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
@@ -133,8 +104,10 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
 
 <Layout
   title="Glide: Visual Editor for React, Vue, Svelte, Astro & Next.js"
-  description="Open-source local visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML). Frozen artboards, Live Preview, atomic AST diffs, and 18 MCP tools."
+  description="Free Apache-2.0 local visual editor for Vite & Next.js (React, Vue, Svelte, Astro). Splice-only AST diffs, 0 prod bytes, frozen artboards & 18 MCP tools."
   preloadHeroPoster={true}
+  datePublished="2026-11-28"
+  dateModified="2026-12-13"
   jsonLd={HOME_GRAPH}
 >
   <SiteHeader active="home" />
@@ -814,6 +787,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           <div class="prompt-quick-row">
             <a class="btn btn--quiet" href="/install#agent-setup">Set up skills &amp; MCP</a>
             <a class="btn btn--quiet" href="/docs/agents#mcp-server">See all 18 tools</a>
+            <a class="btn btn--quiet" href="/for/claude-code-mcp">Claude Code &amp; MCP guide</a>
           </div>
           <SectionMascot
             id="agents-mascot"

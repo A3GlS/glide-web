@@ -148,9 +148,9 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       sameAs: [
         'https://github.com/SrivarsanK/Glide',
         'https://www.npmjs.com/package/@srivarsank/glide',
+        'https://glidesrc.hashnode.dev/',
         'https://x.com/KSrivarsan',
         'https://www.linkedin.com/in/ksrivarsan/',
-        'https://www.youtube.com/watch?v=itpLGY9rQKU',
       ],
     },
     {
@@ -165,6 +165,8 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
         'https://www.linkedin.com/in/ksrivarsan/',
         'https://x.com/KSrivarsan',
         'https://srivarsank.github.io/',
+        'https://www.youtube.com/@KSrivarsan',
+        'https://dev.to/ksrivarsan',
       ],
     },
     {
@@ -172,7 +174,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       '@id': ids.website,
       url: `${origin}/`,
       name: 'Glide',
-      alternateName: 'glidesrc.com',
+      alternateName: ['glidesrc.com', 'Glide Visual Editor'],
       description:
         'Open-source local code-native visual editor for Vite and Next.js: React, Vue, Svelte, Astro, and HTML.',
       inLanguage: 'en-US',
@@ -187,7 +189,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Visual Code Editor',
       operatingSystem: 'Windows, macOS, Linux',
-      softwareVersion: '3.1.0',
+      softwareVersion: '3.1.1',
       softwareRequirements: 'Node.js >= 22.22.0; Vite 6, 7, or 8, or Next.js dev server',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       isAccessibleForFree: true,
@@ -379,6 +381,11 @@ export function buildSeoGraph(options: BuildSeoGraphOptions): JsonLdNode | null 
       }
       if (options.dateModified && !node.dateModified) {
         node.dateModified = options.dateModified;
+      }
+      if (hasType(node, 'TechArticle')) {
+        if (!node.mainEntityOfPage) node.mainEntityOfPage = canonicalUrl;
+        if (!node.image) node.image = `${origin}/assets/social-preview.png`;
+        if (!node.author) node.author = { '@id': ids.author };
       }
     }
 

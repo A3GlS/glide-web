@@ -4,8 +4,8 @@ import { TROUBLESHOOTING_ROWS } from '../../data/docs';
 ---
 
 <DocsLayout
-  title="Troubleshooting Docs | Glide Error Codes & Fixes"
-  description="Every Glide error code, including STALE_DIGEST and UNSUPPORTED_OPERATION, with its cause and fix."
+  title="Glide Troubleshooting | STALE_DIGEST & Error Code Fixes"
+  description="Fix Glide error and refusal codes with causes and remedies: STALE_DIGEST, STALE_NODE, UNMAPPED_SOURCE, UNSUPPORTED_OPERATION, and loopback disconnects."
   heading="Troubleshooting"
   lede="Every error code Glide returns, what caused it, and the fix."
   page="/docs/troubleshooting"
@@ -24,8 +24,10 @@ import { TROUBLESHOOTING_ROWS } from '../../data/docs';
             </thead>
             <tbody>
               {TROUBLESHOOTING_ROWS.map((row) => (
-                <tr>
-                  <td data-label="Code / Symptom"><code>{row.code}</code></td>
+                <tr id={row.id}>
+                  <td data-label="Code / Symptom">
+                    <a class="docs-code-anchor" href={`#${row.id}`}><code>{row.code}</code></a>
+                  </td>
                   <td data-label="Cause">{row.cause}</td>
                   <td data-label="Fix">{row.fix}</td>
                 </tr>

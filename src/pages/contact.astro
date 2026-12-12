@@ -21,18 +21,7 @@ const CONTACT_GRAPH = [
     description:
       'Contact maintainer Srivarsan Kannan, submit an open-source contribution request for Glide, or connect via GitHub, LinkedIn, X, and portfolio.',
     inLanguage: 'en-US',
-    mainEntity: {
-      '@type': 'Person',
-      name: 'Srivarsan Kannan',
-      email: 'mailto:hello@glidesrc.com',
-      url: 'https://srivarsank.github.io/',
-      sameAs: [
-        'https://github.com/SrivarsanK/Glide',
-        'https://www.linkedin.com/in/ksrivarsan/',
-        'https://x.com/KSrivarsan',
-        'https://srivarsank.github.io/',
-      ],
-    },
+    mainEntity: { '@id': `${SITE}/#author` },
   },
   {
     '@type': 'BreadcrumbList',
@@ -46,7 +35,9 @@ const CONTACT_GRAPH = [
 
 <Layout
   title="Contact & Contribute | Glide Open Source Visual Editor"
-  description="Send a contribution request to Srivarsan Kannan, report an AST edge case, or connect via GitHub, LinkedIn, X, and portfolio for Apache 2.0 open-source Glide."
+  description="Contribute to Apache-2.0 Glide, report an AST edge case, book a creator setup sprint, or contact Srivarsan Kannan via GitHub, LinkedIn, X, and email."
+  datePublished="2026-12-08"
+  dateModified="2026-12-13"
   jsonLd={CONTACT_GRAPH}
 >
   <SiteHeader active="contact" />

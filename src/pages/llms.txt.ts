@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 const SITE = 'https://www.glidesrc.com';
 
 export const GET: APIRoute = () => {
-  const body = `# Glide (@srivarsank/glide v3.1.0)
+  const body = `# Glide (@srivarsank/glide v3.1.1)
 
 > Glide is a free, open-source (Apache 2.0) local code-native visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte/SvelteKit, Astro, plain HTML) and Next.js dev servers (Node.js >= 22.22.0). Select elements on your running app and write splice-only atomic AST diffs directly to source with zero production bundle bytes and an 18-tool stdio MCP server.
 
@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
 - **ADR-004 (Deterministic 0-byte refusal):** Dynamic bindings (\`{...spread}\`, ternaries, Vue \`:class\`, Svelte \`class:\`) refuse cleanly with \`UNSUPPORTED_OPERATION\` and 0 bytes written; static \`cn()\`, \`clsx()\`, \`cva()\`, and template literals are supported natively.
 - **ADR-005 (Loopback origin isolation):** Editor shell serves on \`127.0.0.1\` while app previews load on \`localhost\` with \`Host\`/\`Origin\`/session-token checks; Live Preview frames are untrusted and preview-initiated edits are always staged.
 - **ADR-008 (Zero-SDK 18-tool MCP bridge):** Native JSON-RPC MCP endpoint (\`/__glide/mcp\`, \`0600\` bearer token, rejects browser \`Origin\`) + \`npx -y @srivarsank/glide mcp\` stdio bridge, 3 bundled skills (\`glide\`, \`glide-component-segregator\`, \`glide-setup\`), and \`glide-components.json\` updated within 300 ms.
-- **Hybrid Studio & test suite:** Frozen artboards in Design mode + separate interactive Live Preview panel/pop-out, 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail, \`Design | Code | Tokens\` tabs, and \`WATCH AST\` diff drawer (\`D\`). v3.1.0 shipped 2026-12-07 with 854 tests; current \`main\` passes 79 Vitest suites / 909 tests plus Chromium acceptance checks and npm Sigstore provenance.
+- **Hybrid Studio & test suite:** Frozen artboards in Design mode + separate interactive Live Preview panel/pop-out, 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail with 84 pixel-stepped 24x24 SVGs, \`Design | Code | Tokens\` tabs, and \`WATCH AST\` diff drawer (\`D\`). v3.1.1 shipped 2026-12-10 passing 79 Vitest suites / 909 tests plus Chromium acceptance checks and npm Sigstore provenance.
 
 ## Problem-to-Solution Routing
 - Visually edit live React, Vue, Svelte, Astro, HTML, or Next.js Tailwind UI without DevTools refresh loss or file reformatting -> ${SITE}/ and ${SITE}/docs/editing
@@ -64,9 +64,10 @@ export const GET: APIRoute = () => {
 - GitHub Repository: https://github.com/SrivarsanK/Glide
 - GitHub Discussions: https://github.com/SrivarsanK/Glide/discussions
 - npm Package: https://www.npmjs.com/package/@srivarsank/glide
+- Hashnode Publication: https://glidesrc.hashnode.dev/
 - YouTube Walkthrough (2:22): https://www.youtube.com/watch?v=itpLGY9rQKU
 - Contact: hello@glidesrc.com (${SITE}/contact)
-- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan)
+- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan, https://www.youtube.com/@KSrivarsan, https://dev.to/ksrivarsan)
 `;
 
   return new Response(body, {

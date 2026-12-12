@@ -12,6 +12,7 @@ import '../../styles/compare.css';
 const SITE = 'https://www.glidesrc.com';
 const data = VS_FIGMA;
 const PAGE_URL = `${SITE}${data.slug}`;
+const MODIFIED_DATE = '2026-12-13';
 
 const SECTIONS: SectionStop[] = [
   { id: 'overview', num: '01', label: 'Summary', icon: 'glide', hi: '#4b5263', mid: '#2f3442', lo: '#1d2029' },
@@ -31,7 +32,7 @@ const GRAPH = [
     url: PAGE_URL,
     inLanguage: 'en-US',
     datePublished: data.updated,
-    dateModified: data.updated,
+    dateModified: MODIFIED_DATE,
     author: { '@id': `${SITE}/#author` },
     publisher: { '@id': `${SITE}/#org` },
     about: { '@id': `${SITE}/#software` },
@@ -58,7 +59,14 @@ const GRAPH = [
 ];
 ---
 
-<Layout title={data.title} description={data.description} ogType="article" jsonLd={GRAPH}>
+<Layout
+  title={data.title}
+  description={data.description}
+  ogType="article"
+  datePublished={data.updated}
+  dateModified={MODIFIED_DATE}
+  jsonLd={GRAPH}
+>
   <SiteHeader active={'' as never} />
 
   <main id="main">

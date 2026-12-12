@@ -256,7 +256,7 @@ export const VS_ONLOOK: ComparisonPageData = {
   slug: '/vs/onlook',
   title: 'Glide vs Onlook | Local Vite & Next.js AST Visual Editor',
   description:
-    'Architectural comparison of Glide and Onlook: Vite /__glide/ devDependency, React/Vue/Svelte/Astro/HTML + Next.js, splice-only AST diffs, STALE_DIGEST safety, and 18 stdio MCP tools.',
+    'Compare Glide vs Onlook: zero-account Apache-2.0 Vite /__glide/ plugin, React/Vue/Svelte/Astro/Next.js, splice-only AST diffs, and 18 local MCP tools.',
   crumbLabel: 'Glide vs Onlook',
   kicker: 'CODE-NATIVE COMPARISON · ARCHITECTURAL DIFF',
   h1: 'Glide vs Onlook.',
@@ -441,7 +441,7 @@ export const VS_FIGMA: ComparisonPageData = {
   slug: '/vs/figma',
   title: 'Glide vs Figma Handoff | Edit Live Code Instead of Mockups',
   description:
-    'Compare Figma vector handoff against editing your running Vite or Next.js app in Glide: zero separate design files, 55 frame presets, synced breakpoints, Tokens tab, and atomic Tailwind diffs.',
+    'Skip Figma-to-code handoff drift: edit live Vite & Next.js apps with 55 frame presets, synced breakpoints, Tokens tab, and atomic Tailwind AST diffs.',
   crumbLabel: 'Glide vs Figma Handoff',
   kicker: 'DESIGN-TO-CODE COMPARISON · ZERO HANDOFF',
   h1: 'Glide vs Figma handoff.',
@@ -624,7 +624,7 @@ export const VS_AI_BUILDERS: ComparisonPageData = {
   slug: '/vs/ai-builders',
   title: 'Glide vs v0, Lovable & Bolt | AST Edits vs AI Rewrites',
   description:
-    'Compare prompt-first AI UI builders (v0, Lovable, Bolt) against Glide’s deterministic zero-token visual edits and 18-tool MCP bridge on existing React, Vue, Svelte, Astro, and Next.js repos.',
+    'Compare v0, Lovable & Bolt against Glide’s zero-token splice-only AST edits on existing React, Next.js, Vue, Svelte & Astro repos, plus 18 MCP tools.',
   crumbLabel: 'Glide vs v0, Lovable & Bolt',
   kicker: 'WORKFLOW COMPARISON · DETERMINISTIC AST VS PROMPTS',
   h1: 'Glide vs v0, Lovable & Bolt.',
@@ -807,7 +807,7 @@ export const FOR_CLAUDE_CODE_MCP: ComparisonPageData = {
   slug: '/for/claude-code-mcp',
   title: 'Glide for Claude Code, Cursor & Codex | 18-Tool MCP Canvas',
   description:
-    'Give Claude Code, Cursor, Codex, and Antigravity eyes on your live UI: click frozen artboards, pin requests, capture 1568px screenshots, and write SHA-256 verified AST diffs via MCP.',
+    'Connect Claude Code, Cursor & Codex to your live localhost UI: click frozen artboards, pin requests, capture 1568px PNGs, and write atomic AST diffs.',
   crumbLabel: 'Claude Code, Cursor & Codex MCP',
   kicker: 'AGENT WORKFLOW · 18-TOOL ZERO-SDK MCP BRIDGE',
   h1: 'Visual canvas + 18-tool MCP bridge for coding agents.',

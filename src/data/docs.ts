@@ -297,41 +297,49 @@ export const MCP_TOOL_CATALOG: McpToolDoc[] = [
 
 export const TROUBLESHOOTING_ROWS = [
   {
+    id: 'stale-digest',
     code: 'STALE_DIGEST',
     cause: 'The file changed on disk (via IDE or agent) after the element was selected.',
     fix: 'Re-select the element on the canvas, or call get_source again before the next MCP write.',
   },
   {
+    id: 'stale-node',
     code: 'STALE_NODE',
     cause: 'The JSX element content hash no longer matches the stamped node.',
     fix: 'Let HMR settle and re-select the target element.',
   },
   {
+    id: 'unmapped-source',
     code: 'UNMAPPED_SOURCE',
     cause: 'In Next.js owner-stack mode, the target is a component call site (like <Card>) or the dev source map is stale.',
     fix: 'Edit inside the component’s own source file, or re-select after HMR finishes.',
   },
   {
+    id: 'unsupported-operation',
     code: 'UNSUPPORTED_OPERATION',
     cause: 'Target uses computed classes (:class, class:list, {...spread}), expressions, a JS animation library (Framer Motion, GSAP), or a JSX-only edit in a template file.',
     fix: 'Edit that binding directly in source; keep static classes and CSS animations literal where canvas editing is desired.',
   },
   {
+    id: 'animations-paused',
     code: 'Animations look paused on canvas',
     cause: 'Design mode intentionally freezes settled artboards (entrances finish at opacity: 1; loops and timers pause) for crisp selection and screenshots.',
     fix: 'Click Live in the 40px topbar (or Pop out, or Play in the Animation section) to watch live motion, scroll parallax, and interactions.',
   },
   {
+    id: 'no-editor-line',
     code: 'No [Glide] Editor: line',
     cause: 'glideSourceStamping() is missing from the active Vite/Astro config or imported as { glide }.',
     fix: "Import { glideSourceStamping } from '@srivarsank/glide/vite-plugin', append it to plugins, and restart dev server.",
   },
   {
+    id: 'properties-disabled',
     code: 'Select works, properties disabled',
     cause: 'Dev server was not restarted after adding the plugin, or a Next.js page is running a production build without owner stacks.',
     fix: 'Restart npm run dev and reload http://127.0.0.1:5173/__glide/ (or attach npx @srivarsank/glide 3000 to Next.js dev).',
   },
   {
+    id: 'disconnected',
     code: 'Editor says Disconnected',
     cause: 'Opened from an untrusted host or origin rather than the printed loopback URL.',
     fix: 'Open the printed http://127.0.0.1:<port>/__glide/ URL, or configure remoteAccess in glide.config.json.',

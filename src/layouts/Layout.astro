@@ -43,7 +43,7 @@ interface Props {
 
 const {
   title = 'Glide: Visual Editor for React, Vue, Svelte, Astro & Next.js',
-  description = 'Open-source local visual editor for Vite and Next.js (React, Vue, Svelte, Astro, HTML). Frozen artboards, Live Preview, atomic AST diffs, and 18 MCP tools.',
+  description = 'Free Apache-2.0 local visual editor for Vite & Next.js (React, Vue, Svelte, Astro). Splice-only AST diffs, 0 prod bytes, frozen artboards & 18 MCP tools.',
   preloadHeroPoster = false,
   ogType = 'website',
   noindex = false,
@@ -104,11 +104,12 @@ const serializedJsonLd = serializeJsonLd(seoGraph);
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
     {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     {preloadHeroPoster && <link rel="preload" as="image" href="/media/glide-intro-poster.jpg" />}

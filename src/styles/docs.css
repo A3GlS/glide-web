@@ -393,6 +393,25 @@
   border-bottom: 0;
 }
 
+.docs-table tbody tr[id] {
+  scroll-margin-top: 88px;
+}
+
+.docs-table tbody tr[id]:target {
+  background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+}
+
+.docs-code-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-code-anchor:hover code,
+.docs-code-anchor:focus-visible code {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .docs-badge {
   display: inline-flex;
   align-items: center;
