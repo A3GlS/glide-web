@@ -44,21 +44,11 @@ const { variant = 'hero', mirror = false } = Astro.props;
     <span class="px-star px-star--cyan" style="top:310px;left:2.2%"></span>
     <span class="px-star" style="top:350px;right:2.4%"></span>
 
-    <svg class="px-sparkle px-sparkle--a" style="top:34px;right:11%" width="26" height="26" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#FFFFFF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#E4E6EC" d="M3 3h3v3H3Z" /><rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top:74px;right:8.5%" width="16" height="16" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <path fill="#A6AAB6" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:112px;left:2.2%" width="24" height="24" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#E4E6EC" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#B8BCC8" d="M3 3h3v3H3Z" /><rect x="4" y="4" width="1" height="1" fill="#FFFFFF" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top:34px;left:48%" width="20" height="20" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#D4D7DF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#FFFFFF" d="M3 3h3v3H3Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--a" style="top:256px;right:3%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#C8CBD3" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#FFFFFF" d="M3 3h3v3H3Z" />
-    </svg>
+    <svg class="px-sparkle px-sparkle--a" style="top:34px;right:11%;color:#fff" width="26" height="26" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
+    <svg class="px-sparkle px-sparkle--b" style="top:74px;right:8.5%;color:#A6AAB6" width="16" height="16" viewBox="0 0 7 7"><use href="#glide-sp7" /></svg>
+    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:112px;left:2.2%;color:#E4E6EC" width="24" height="24" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
+    <svg class="px-sparkle px-sparkle--b" style="top:34px;left:48%;color:#D4D7DF" width="20" height="20" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
+    <svg class="px-sparkle px-sparkle--a" style="top:256px;right:3%;color:#C8CBD3" width="22" height="22" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
 
     <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.22" style="top:118px">
       <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:94s;--drift-delay:-26s"><div class="sky-cloud-body" style="--bob-dur:17s;--bob-delay:-3s">
@@ -95,15 +85,9 @@ const { variant = 'hero', mirror = false } = Astro.props;
 
 {variant === 'ice' && (
   <div class:list={['sky-decor sky-decor--ice', { 'sky-decor--mirror': mirror }]} aria-hidden="true">
-    <svg class="px-sparkle px-sparkle--a" style="top:42px;right:5%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#16171C" d="M4 0h1v9H4ZM0 4h9v1H0Zm3-1h3v3H3Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--b" style="top:22px;left:2.2%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <path fill="#5C606C" d="M3 0h1v7H3ZM0 3h7v1H0Zm2-1h3v3H2Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--c" style="bottom:48px;right:3.5%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <path fill="#16171C" d="M3 0h1v7H3ZM0 3h7v1H0Zm2-1h3v3H2Z" />
-    </svg>
+    <svg class="px-sparkle px-sparkle--a" style="top:42px;right:5%;color:#16171C" width="22" height="22" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
+    <svg class="px-sparkle px-sparkle--b" style="top:22px;left:2.2%;color:#5C606C" width="18" height="18" viewBox="0 0 7 7"><use href="#glide-sp7" /></svg>
+    <svg class="px-sparkle px-sparkle--c" style="bottom:48px;right:3.5%;color:#16171C" width="18" height="18" viewBox="0 0 7 7"><use href="#glide-sp7" /></svg>
     <span class="px-star px-star--indigo" style="top:160px;right:2.5%"></span>
     <span class="px-star px-star--indigo px-star--lg" style="top:38%;left:3%"></span>
     <span class="px-star px-star--indigo" style="top:66%;right:2.8%"></span>
@@ -136,15 +120,9 @@ const { variant = 'hero', mirror = false } = Astro.props;
     <span class="px-star px-star--cyan" style="top:56%;right:4.5%"></span>
     <span class="px-star px-star--pink" style="bottom:24px;left:22%"></span>
     <span class="px-star" style="bottom:22px;right:6%"></span>
-    <svg class="px-sparkle px-sparkle--a" style="top:22px;right:4.5%" width="22" height="22" viewBox="0 0 9 9" shape-rendering="crispEdges">
-      <path fill="#FFFFFF" d="M4 0h1v9H4ZM0 4h9v1H0Z" /><path fill="#D4D7DF" d="M3 3h3v3H3Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:48%;right:3%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <path fill="#5AD0F0" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
-    </svg>
-    <svg class="px-sparkle px-sparkle--b" style="bottom:26px;left:3.5%" width="18" height="18" viewBox="0 0 7 7" shape-rendering="crispEdges">
-      <path fill="#9EA2AE" d="M3 0h1v7H3ZM0 3h7v1H0Z" /><path fill="#D4D7DF" d="M2 2h3v3H2Z" />
-    </svg>
+    <svg class="px-sparkle px-sparkle--a" style="top:22px;right:4.5%;color:#fff" width="22" height="22" viewBox="0 0 9 9"><use href="#glide-sp9" /></svg>
+    <svg class="px-sparkle px-sparkle--c px-sparkle--hide-sm" style="top:48%;right:3%;color:#5AD0F0" width="18" height="18" viewBox="0 0 7 7"><use href="#glide-sp7" /></svg>
+    <svg class="px-sparkle px-sparkle--b" style="bottom:26px;left:3.5%;color:#9EA2AE" width="18" height="18" viewBox="0 0 7 7"><use href="#glide-sp7" /></svg>
 
     <div class="sky-cloud-parallax sky-cloud--far" data-cloud-depth="0.26" style="top:18px">
       <div class="sky-cloud-wind"><div class="sky-cloud-track" style="--drift-dur:84s;--drift-delay:-52s"><div class="sky-cloud-body" style="--bob-dur:17s;--bob-delay:-2s">
