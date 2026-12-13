@@ -4,7 +4,7 @@ import PixelEmoji, { type PixelEmojiName } from './PixelEmoji.astro';
 import { formatStarCount, getLiveGitHubStars } from '../lib/github-stars';
 
 interface Props {
-  active?: 'home' | 'about' | 'install' | 'docs' | 'faq' | 'contact';
+  active?: 'home' | 'about' | 'install' | 'docs' | 'faq' | 'contributors' | 'contact';
 }
 
 const { active = 'home' } = Astro.props;
@@ -16,6 +16,7 @@ const NAV: ReadonlyArray<{ key: Props['active']; href: string; label: string; em
   { key: 'install', href: '/install', label: 'Install', emoji: 'install' },
   { key: 'docs', href: '/docs', label: 'Docs', emoji: 'docs' },
   { key: 'faq', href: '/faq', label: 'FAQ', emoji: 'faq' },
+  { key: 'contributors', href: '/contributors', label: 'Contributors', emoji: 'star' },
   { key: 'contact', href: '/contact', label: 'Contact', emoji: 'contact' },
 ];
 ---
@@ -142,3 +143,57 @@ const NAV: ReadonlyArray<{ key: Props['active']; href: string; label: string; em
     </div>
   </nav>
 </header>
+
+<style>
+  .nav-mobile-panel {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+  }
+
+  @media (max-width: 84rem) {
+    .nav {
+      gap: var(--space-sm);
+    }
+
+    .nav-rail a {
+      padding: 0 9px;
+      gap: 6px;
+      font-size: 0.91rem;
+    }
+  }
+
+  @media (max-width: 76rem) {
+    .nav-socials {
+      display: none;
+    }
+
+    .nav-rail a {
+      padding: 0 8px;
+      gap: 5px;
+      font-size: 0.88rem;
+    }
+  }
+
+  @media (max-width: 68rem) {
+    .nav-rail a {
+      padding: 0 6px;
+      gap: 4px;
+      font-size: 0.84rem;
+    }
+
+    .nav-rail :global(.nav-link-emoji) {
+      width: 15px;
+      height: 14px;
+    }
+  }
+
+  @media (max-width: 63.9375rem) {
+    .nav-rail {
+      display: none;
+    }
+
+    .nav-mobile {
+      display: block;
+    }
+  }
+</style>

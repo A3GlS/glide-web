@@ -1,0 +1,652 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Mascot from '../components/Mascot.astro';
+import PixelTile from '../components/PixelTile.astro';
+import PixelSkyDecor from '../components/PixelSkyDecor.astro';
+import CloudHorizon from '../components/CloudHorizon.astro';
+import CopyIcon from '../components/CopyIcon.astro';
+import SectionTrail, { type SectionStop } from '../components/SectionTrail.astro';
+import SectionMascot from '../components/SectionMascot.astro';
+import {
+  CONTRIBUTORS,
+  CONTRIBUTOR_CATEGORIES,
+  CONTRIBUTION_CTA_LINKS,
+  CONTRIBUTION_STATS,
+  OPEN_STARTER_ISSUES,
+  type ContributionCategoryId,
+} from '../data/contributors';
+import { createContributorsGraph } from '../lib/seo-schema';
+import '../styles/contributors.css';
+
+const PAGE_TITLE = 'Glide Contributors | People Building the Visual Editor';
+const PAGE_DESCRIPTION =
+  'Meet the open-source contributors behind Glide: verified commits, docs guides, security disclosures, and 12 open good first issues to claim.';
+
+const CATEGORY_MAP = new Map(CONTRIBUTOR_CATEGORIES.map((c) => [c.id, c]));
+const CATEGORY_LABELS = Object.fromEntries(
+  CONTRIBUTOR_CATEGORIES.map((c) => [c.id, c.label]),
+) as Record<ContributionCategoryId, string>;
+
+const GOOD_FIRST_ISSUES_URL =
+  CONTRIBUTION_CTA_LINKS.find((link) => link.id === 'good-first-issues')?.href ??
+  'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
+const CONTRIBUTING_URL =
+  CONTRIBUTION_CTA_LINKS.find((link) => link.id === 'contributing')?.href ??
+  'https://github.com/SrivarsanK/Glide/blob/main/CONTRIBUTING.md';
+
+const CONTRIB_SECTIONS: SectionStop[] = [
+  { id: 'contributors-hero', num: '01', label: 'Ledger', icon: 'star', hi: '#fbbf24', mid: '#d97706', lo: '#92400e' },
+  { id: 'directory', num: '02', label: 'People', icon: 'github', hi: '#4ade80', mid: '#16a34a', lo: '#166534' },
+  { id: 'areas', num: '03', label: 'Areas', icon: 'splice', hi: '#38bdf8', mid: '#0284c7', lo: '#075985' },
+  { id: 'starter-issues', num: '04', label: 'Issues', icon: 'spark', hi: '#a78bfa', mid: '#6366f1', lo: '#3730a3' },
+  { id: 'join', num: '05', label: 'Join', icon: 'glide', hi: '#34d399', mid: '#059669', lo: '#064e3b' },
+];
+
+const CONTRIBUTORS_GRAPH = createContributorsGraph({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  contributors: CONTRIBUTORS,
+  categoryLabels: CATEGORY_LABELS,
+  datePublished: '2026-12-13',
+  dateModified: CONTRIBUTION_STATS.verifiedAt,
+});
+
+const communityCount = CONTRIBUTORS.filter((c) => !c.featured).length;
+---
+
+<Layout
+  title={PAGE_TITLE}
+  description={PAGE_DESCRIPTION}
+  datePublished="2026-12-13"
+  dateModified={CONTRIBUTION_STATS.verifiedAt}
+  jsonLd={CONTRIBUTORS_GRAPH}
+>
+  <SiteHeader active="contributors" />
+
+  <main id="main">
+    <SectionTrail items={CONTRIB_SECTIONS} />
+
+    <!-- 01. Hero & Ledger Summary -->
+    <section class="band-night contrib-hero" id="contributors-hero" aria-labelledby="contributors-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container contrib-hero__grid">
+        <div class="contrib-hero__copy">
+          <div class="contrib-hero__eyebrow">
+            <span class="pixel-ribbon">Open Source · Apache 2.0</span>
+            <span class="pixel-spark-tag">Verified {CONTRIBUTION_STATS.verifiedAt}</span>
+          </div>
+          <h1 class="contrib-hero__title" id="contributors-heading">
+            <span>Built in the open.</span>
+            <span>Credited in the code.</span>
+          </h1>
+          <p class="contrib-hero__lede">
+            Every contributor listed here is verified directly from GitHub commits, merged pull requests,
+            or credited security disclosures in <code>SrivarsanK/Glide</code>. Browse the work by area, or
+            claim one of {CONTRIBUTION_STATS.openGoodFirstIssues} open starter issues to add your name to the ledger.
+          </p>
+          <div class="contrib-hero__actions">
+            <a
+              class="btn"
+              href={GOOD_FIRST_ISSUES_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Claim a good first issue ({CONTRIBUTION_STATS.openGoodFirstIssues})
+            </a>
+            <a class="btn btn--quiet" href="#directory">Browse contributors</a>
+            <a
+              class="btn btn--quiet"
+              href={CONTRIBUTING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              CONTRIBUTING.md ↗
+            </a>
+          </div>
+        </div>
+
+        <figure class="ledger-win" aria-label="Glide contributor summary statistics">
+          <div class="ledger-win__titlebar" aria-hidden="true">
+            <span class="ledger-win__stripes"></span>
+            <span class="ledger-win__wintitle">LEDGER · SRIVARSANK/GLIDE</span>
+            <span class="ledger-win__stripes"></span>
+            <span class="ledger-win__winbtns">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+
+          <dl class="ledger-stats">
+            <div class="ledger-stat">
+              <dt class="ledger-stat__label">Contributors</dt>
+              <dd class="ledger-stat__val">{String(CONTRIBUTION_STATS.totalContributors).padStart(2, '0')}</dd>
+              <p class="ledger-stat__sub">
+                1 maintainer · {CONTRIBUTION_STATS.communityContributors} community
+              </p>
+            </div>
+            <div class="ledger-stat">
+              <dt class="ledger-stat__label">Areas</dt>
+              <dd class="ledger-stat__val">{String(CONTRIBUTION_STATS.totalCategories).padStart(2, '0')}</dd>
+              <p class="ledger-stat__sub">Core · Docs · Agents · Security</p>
+            </div>
+            <div class="ledger-stat">
+              <dt class="ledger-stat__label">Commits on main</dt>
+              <dd class="ledger-stat__val">{CONTRIBUTION_STATS.totalCommits}</dd>
+              <p class="ledger-stat__sub">
+                {CONTRIBUTION_STATS.totalHighlightedContributions} highlighted PRs &amp; disclosures
+              </p>
+            </div>
+            <div class="ledger-stat ledger-stat--open">
+              <dt class="ledger-stat__label">Good first issues</dt>
+              <dd class="ledger-stat__val">{CONTRIBUTION_STATS.openGoodFirstIssues}</dd>
+              <p class="ledger-stat__sub">Scoped tickets open to claim</p>
+            </div>
+          </dl>
+
+          <figcaption class="ledger-win__footer">
+            <span class="ledger-win__led" aria-hidden="true"></span>
+            <Mascot id="contributors-hero-mascot" size={20} />
+            <span>Grounded in .github/contributors.json &amp; GitHub API · Updated {CONTRIBUTION_STATS.verifiedAt}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <CloudHorizon to="ice" />
+
+    <!-- 02. Verified Contributors Directory (band-ice) -->
+    <section class="band-ice contrib-directory" id="directory" aria-labelledby="directory-heading">
+      <PixelSkyDecor variant="ice" />
+      <div class="container">
+        <div class="contrib-dir__head">
+          <div class="contrib-dir__intro">
+            <h2 class="section-heading" id="directory-heading">Verified contributors.</h2>
+            <p class="section-intro">
+              Filter by contribution area below. Each profile links straight to the contributor’s GitHub
+              account and the exact pull requests, commits, or security advisories they shipped.
+            </p>
+          </div>
+          <div class="contrib-dir__mascot">
+            <SectionMascot
+              id="contributors-dir-mascot"
+              bubble="thank-you"
+              bubbles={['thank-you', 'ship-it', 'thanks']}
+              say="Thank you to every Glide contributor"
+              tone="ice"
+              size={42}
+            />
+          </div>
+        </div>
+
+        <div class="contrib-filter-bar">
+          <div class="contrib-filters" role="group" aria-label="Filter contributors by contribution area">
+            <button
+              class="contrib-filter-btn"
+              type="button"
+              data-category-filter="all"
+              data-category-label="All areas"
+              aria-pressed="true"
+            >
+              <span>All</span>
+              <span class="contrib-filter-btn__count">{CONTRIBUTION_STATS.totalContributors}</span>
+            </button>
+            {CONTRIBUTOR_CATEGORIES.map((category) => (
+              <button
+                class="contrib-filter-btn"
+                type="button"
+                data-category-filter={category.id}
+                data-category-label={category.label}
+                aria-pressed="false"
+              >
+                <PixelTile name={category.tile} size={16} mode="hover-color" />
+                <span>{category.label}</span>
+                <span class="contrib-filter-btn__count">{category.contributorCount}</span>
+              </button>
+            ))}
+          </div>
+          <p class="contrib-filter-status" id="contrib-filter-status" aria-live="polite">
+            Showing {CONTRIBUTION_STATS.totalContributors} of {CONTRIBUTION_STATS.totalContributors} contributors
+          </p>
+        </div>
+
+        <div
+          class="contrib-grid"
+          id="contrib-grid"
+          data-visible-community={String(Math.min(communityCount, 3))}
+        >
+          {CONTRIBUTORS.map((contributor) => (
+            <article
+              class:list={['contrib-card', { 'contrib-card--featured': contributor.featured }]}
+              data-contributor-card
+              data-categories={contributor.categories.join(',')}
+            >
+              <div class="contrib-card__identity">
+                <div class="contrib-card__top">
+                  <a
+                    class="contrib-card__avatar-wrap"
+                    href={contributor.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${contributor.name} (@${contributor.login}) on GitHub`}
+                  >
+                    <img
+                      class="contrib-card__avatar"
+                      src={contributor.avatarUrl}
+                      width="60"
+                      height="60"
+                      alt={`${contributor.name} (@${contributor.login}) GitHub avatar`}
+                      decoding="async"
+                    />
+                  </a>
+                  <div class="contrib-card__person">
+                    <h3 class="contrib-card__name">{contributor.name}</h3>
+                    <div class="contrib-card__handle-row">
+                      <a
+                        class="contrib-card__login"
+                        href={contributor.profileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        @{contributor.login}
+                      </a>
+                      {contributor.location && (
+                        <>
+                          <span class="contrib-card__meta-sep" aria-hidden="true">·</span>
+                          <span class="contrib-card__location">{contributor.location}</span>
+                        </>
+                      )}
+                    </div>
+                    <div class="contrib-card__badges">
+                      <span class="contrib-role">{contributor.role}</span>
+                      <span class="contrib-commits">
+                        {contributor.commitCount > 0
+                          ? `${contributor.commitCount} ${contributor.commitCount === 1 ? 'commit' : 'commits'}`
+                          : 'Security credit'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="contrib-card__bio">{contributor.bio}</p>
+
+                <ul class="contrib-card__pills" aria-label={`Contribution areas for ${contributor.name}`}>
+                  {contributor.categories.map((catId) => {
+                    const cat = CATEGORY_MAP.get(catId);
+                    if (!cat) return null;
+                    return (
+                      <li class="contrib-pill" data-pill-category={cat.id}>
+                        <PixelTile name={cat.tile} size={14} mode="mono" />
+                        <span>{cat.shortLabel}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div class="contrib-card__links">
+                  <a
+                    class="contrib-ext-link"
+                    href={contributor.profileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <PixelTile name="github" size={14} mode="mono" />
+                    <span>GitHub profile ↗</span>
+                  </a>
+                  {contributor.websiteUrl && (
+                    <a
+                      class="contrib-ext-link"
+                      href={contributor.websiteUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <PixelTile name="globe" size={14} mode="mono" />
+                      <span>Website ↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div class="contrib-card__work">
+                <h4 class="contrib-work__heading">
+                  Verified contributions ({contributor.contributions.length})
+                </h4>
+                <ul class="contrib-work__list">
+                  {contributor.contributions.map((item) => {
+                    const itemCat = CATEGORY_MAP.get(item.category);
+                    return (
+                      <li class="contrib-work__item" data-contrib-category={item.category}>
+                        <div class="contrib-work__meta">
+                          <a
+                            class="contrib-work__ref"
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.ref} ↗
+                          </a>
+                          {itemCat && <span class="contrib-work__cat">{itemCat.shortLabel}</span>}
+                          <time class="contrib-work__date" datetime={item.date}>
+                            {item.dateLabel}
+                          </time>
+                        </div>
+                        <a
+                          class="contrib-work__title"
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.title}
+                        </a>
+                        <p class="contrib-work__summary">{item.summary}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p class="contrib-empty" id="contrib-empty" hidden>
+          No contributors match this filter yet. Pick a starter issue below to be the first.
+        </p>
+      </div>
+    </section>
+
+    <CloudHorizon to="night" mirror />
+
+    <!-- 03. Contribution Areas & 12 Open Starter Issues (band-night) -->
+    <section class="band-night contrib-areas" id="areas" aria-labelledby="areas-heading">
+      <PixelSkyDecor variant="night" mirror />
+      <div class="container">
+        <h2 class="section-heading" id="areas-heading">Four areas to ship in Glide.</h2>
+        <p class="section-intro">
+          Glide is a small, zero-magic monorepo. Pick the surface that matches what you build—from
+          splice-only AST rules and framework guides to MCP skill scripts and security hardening.
+        </p>
+
+        <div class="contrib-areas__grid">
+          {CONTRIBUTOR_CATEGORIES.map((category) => (
+            <article class="area-card">
+              <div class="area-card__head">
+                <PixelTile name={category.tile} size={26} mode="hover-color" />
+                <h3 class="area-card__title">{category.label}</h3>
+              </div>
+              <p class="area-card__desc">{category.description}</p>
+              <div class="area-card__foot">
+                <span>
+                  {category.contributorCount} {category.contributorCount === 1 ? 'contributor' : 'contributors'}
+                </span>
+                {category.openIssueCount > 0 ? (
+                  <span class="area-card__open">
+                    {category.openIssueCount} open {category.openIssueCount === 1 ? 'issue' : 'issues'}
+                  </span>
+                ) : (
+                  <span>Private advisories</span>
+                )}
+                <button
+                  class="area-card__filter-link"
+                  type="button"
+                  data-jump-category={category.id}
+                >
+                  Filter people ↑
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- 04. 12 Open Good First Issues -->
+        <div class="starter-block" id="starter-issues">
+          <div class="starter-block__head">
+            <div>
+              <h2 class="section-heading" id="starter-heading">
+                Claim one of {CONTRIBUTION_STATS.openGoodFirstIssues} open starter issues.
+              </h2>
+              <p class="section-intro">
+                Each ticket is scoped to a single package or guide with explicit acceptance criteria.
+                Comment on the issue to claim it, run the verification suite locally, and open a PR.
+              </p>
+            </div>
+            <div class="starter-block__verify">
+              <span class="starter-block__verify-label">Verify locally before opening a PR</span>
+              <button
+                class="cmd-copy-row"
+                type="button"
+                data-copy="npm ci && npm run build && npm run typecheck && npm test"
+                data-copy-label="contributor verify commands"
+              >
+                <span class="cmd-copy-row__code">npm ci &amp;&amp; npm run build &amp;&amp; npm run typecheck &amp;&amp; npm test</span>
+                <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+              </button>
+            </div>
+          </div>
+
+          <ul class="starter-issues-grid" aria-labelledby="starter-heading">
+            {OPEN_STARTER_ISSUES.map((issue) => {
+              const issueCat = CATEGORY_MAP.get(issue.category);
+              return (
+                <li>
+                  <a
+                    class="starter-issue"
+                    href={issue.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div class="starter-issue__meta">
+                      <span class="starter-issue__ref">{issue.ref} ↗</span>
+                      {issueCat && <span class="starter-issue__cat">{issueCat.shortLabel}</span>}
+                    </div>
+                    <h3 class="starter-issue__title">{issue.title}</h3>
+                    <p class="starter-issue__summary">{issue.summary}</p>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <ul class="channels-grid" aria-label="Contribution guides and community channels">
+            {CONTRIBUTION_CTA_LINKS.map((cta) => (
+              <li>
+                <a
+                  class="channel-card"
+                  href={cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="channel-card__top">
+                    <span class="channel-card__lead">
+                      <PixelTile name={cta.tile} size={20} mode="hover-color" />
+                      <span class="channel-card__label">{cta.label}</span>
+                    </span>
+                    {cta.badge ? (
+                      <span class="channel-card__badge">{cta.badge}</span>
+                    ) : (
+                      <span class="channel-card__arrow" aria-hidden="true">↗</span>
+                    )}
+                  </div>
+                  <p class="channel-card__desc">{cta.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Closing CTA Band -->
+    <section class="band-close" id="join" aria-labelledby="contributors-close-heading">
+      <PixelSkyDecor variant="night" />
+      <div class="container close-row">
+        <div class="close-copy">
+          <h2 class="section-heading" id="contributors-close-heading">
+            Your first PR belongs in the ledger.
+          </h2>
+          <p class="close-lede">
+            Apache 2.0 open source. Pick a starter issue, read CONTRIBUTING.md, or introduce yourself in Discussions.
+          </p>
+        </div>
+        <div class="close-actions">
+          <a
+            class="btn"
+            href={GOOD_FIRST_ISSUES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Browse {CONTRIBUTION_STATS.openGoodFirstIssues} good first issues
+          </a>
+          <a
+            class="btn btn--quiet"
+            href={CONTRIBUTING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read CONTRIBUTING.md
+          </a>
+          <a class="btn btn--quiet" href="/contact#contribute">Contact maintainer</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      const buttons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-category-filter]')
+      );
+      const jumpButtons = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-jump-category]')
+      );
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-contributor-card]')
+      );
+      const grid = document.getElementById('contrib-grid');
+      const statusEl = document.getElementById('contrib-filter-status');
+      const emptyEl = document.getElementById('contrib-empty');
+      if (!buttons.length || !cards.length) return;
+
+      const totalCount = cards.length;
+      const validCategories = new Set(
+        buttons.map((b) => b.dataset.categoryFilter || 'all')
+      );
+
+      function applyFilter(category: string, syncUrl = true) {
+        const active = validCategories.has(category) ? category : 'all';
+        let visibleCount = 0;
+        let visibleCommunityCount = 0;
+        let activeLabel = 'All areas';
+
+        buttons.forEach((btn) => {
+          const isSelected = btn.dataset.categoryFilter === active;
+          btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected && btn.dataset.categoryLabel) {
+            activeLabel = btn.dataset.categoryLabel;
+          }
+        });
+
+        cards.forEach((card) => {
+          const cats = (card.dataset.categories || '')
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const show = active === 'all' || cats.includes(active);
+          card.hidden = !show;
+
+          if (show) {
+            visibleCount += 1;
+            if (!card.classList.contains('contrib-card--featured')) {
+              visibleCommunityCount += 1;
+            }
+          }
+
+          card.querySelectorAll<HTMLElement>('[data-pill-category]').forEach((pill) => {
+            if (active !== 'all' && pill.dataset.pillCategory === active) {
+              pill.dataset.activePill = 'true';
+            } else {
+              delete pill.dataset.activePill;
+            }
+          });
+
+          const items = Array.from(
+            card.querySelectorAll<HTMLElement>('[data-contrib-category]')
+          );
+          if (active === 'all') {
+            items.forEach((item) => {
+              delete item.dataset.match;
+            });
+          } else {
+            const hasDirectItem = items.some(
+              (item) => item.dataset.contribCategory === active
+            );
+            items.forEach((item) => {
+              if (!hasDirectItem || items.length === 1) {
+                item.dataset.match = 'true';
+              } else {
+                item.dataset.match =
+                  item.dataset.contribCategory === active ? 'true' : 'false';
+              }
+            });
+          }
+        });
+
+        if (grid) {
+          if (visibleCommunityCount >= 3) {
+            grid.dataset.visibleCommunity = '3';
+          } else if (visibleCommunityCount === 2) {
+            grid.dataset.visibleCommunity = '2';
+          } else {
+            grid.dataset.visibleCommunity = '1';
+          }
+        }
+
+        if (statusEl) {
+          statusEl.textContent =
+            active === 'all'
+              ? `Showing ${visibleCount} of ${totalCount} contributors`
+              : `Showing ${visibleCount} of ${totalCount} contributors in ${activeLabel}`;
+        }
+
+        if (emptyEl) {
+          emptyEl.hidden = visibleCount > 0;
+        }
+
+        if (syncUrl && typeof window !== 'undefined' && window.history?.replaceState) {
+          const url = new URL(window.location.href);
+          if (active === 'all') {
+            url.searchParams.delete('category');
+          } else {
+            url.searchParams.set('category', active);
+          }
+          window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.categoryFilter || 'all', true);
+        });
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.jumpCategory || 'all';
+          applyFilter(cat, true);
+          const dir = document.getElementById('directory');
+          if (dir) {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            dir.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const initialParam = new URLSearchParams(window.location.search).get('category');
+      if (initialParam && validCategories.has(initialParam)) {
+        applyFilter(initialParam, false);
+      }
+    })();
+  </script>
+</Layout>
