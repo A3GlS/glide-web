@@ -191,6 +191,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
         'https://srivarsank.github.io/',
         'https://www.youtube.com/@KSrivarsan',
         'https://dev.to/ksrivarsan',
+        'https://buymeacoffee.com/srivarsank',
       ],
     },
     {

@@ -74,7 +74,8 @@ ${CONTRIBUTORS.map((c) => `- ${c.name} (@${c.login}, ${c.role}) — ${c.profileU
 - Hashnode Publication: https://glidesrc.hashnode.dev/
 - YouTube Walkthrough (2:22): https://www.youtube.com/watch?v=itpLGY9rQKU
 - Contact: hello@glidesrc.com (${SITE}/contact)
-- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan, https://www.youtube.com/@KSrivarsan, https://dev.to/ksrivarsan)
+- Support / Donate: https://buymeacoffee.com/srivarsank
+- Maintainer: Srivarsan Kannan (https://srivarsank.github.io/, https://github.com/SrivarsanK, https://www.linkedin.com/in/ksrivarsan/, https://x.com/KSrivarsan, https://www.youtube.com/@KSrivarsan, https://dev.to/ksrivarsan, https://buymeacoffee.com/srivarsank)
 `;
 
   return new Response(body, {
