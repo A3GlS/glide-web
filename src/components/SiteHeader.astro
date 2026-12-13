@@ -180,6 +180,24 @@ const defaultPreviewId =
             <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
           </svg>
         </a>
+
+        <span class="nav-sep" aria-hidden="true"></span>
+
+        <a
+          class="nav-stat-link nav-stat-link--coffee"
+          href="https://buymeacoffee.com/srivarsank"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Buy me a coffee to support Glide"
+          title="Support Glide on Buy Me a Coffee"
+        >
+          <PixelTile name="coffee" size={16} mode="hover-color" class="nav-stat-link__tile" />
+          <span class="nav-coffee__full">Buy me a coffee</span>
+          <span class="nav-coffee__short" aria-hidden="true">Coffee</span>
+          <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+          </svg>
+        </a>
       </nav>
 
       <div class="nav-ctas">
@@ -301,6 +319,21 @@ const defaultPreviewId =
         aria-current={active === 'contact' ? 'page' : undefined}
       >
         <span class="nav-cta__label">Contact</span>
+      </a>
+      <a
+        class="nav-cta nav-cta--outline nav-cta--drawer"
+        href="https://buymeacoffee.com/srivarsank"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Buy me a coffee to support Glide"
+      >
+        <span class="nav-cta__label nav-cta__label--icon">
+          <PixelTile name="coffee" size={16} mode="hover-color" />
+          <span>Buy me a coffee</span>
+          <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+          </svg>
+        </span>
       </a>
     </div>
 

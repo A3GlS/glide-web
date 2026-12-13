@@ -482,6 +482,16 @@ pre {
   color: var(--color-ink);
 }
 
+.nav-coffee__short {
+  display: none;
+}
+
+.nav-cta__label--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
 .nav-ctas {
   display: inline-flex;
   align-items: center;
@@ -731,6 +741,9 @@ html.nav-drawer-open {
 
 .nav-drawer__cta-row {
   margin-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .nav-cta--drawer {
@@ -768,10 +781,21 @@ html.nav-drawer-open {
   color: #ffffff;
 }
 
-/* Tablet progressive disclosure: drop only secondary Discussions label, keep 4 links + GitHub + dual CTAs spacious */
-@media (max-width: 78rem) {
+/* Laptop progressive disclosure: drop Discussions first so full Buy Me a Coffee stays spacious */
+@media (max-width: 86rem) {
   .nav-wide-only {
     display: none;
+  }
+}
+
+/* Tablet progressive disclosure: shorten Buy Me a Coffee label to Coffee so 4 links + GitHub + Coffee + dual CTAs never crowd */
+@media (max-width: 74rem) {
+  .nav-coffee__full {
+    display: none;
+  }
+
+  .nav-coffee__short {
+    display: inline;
   }
 }
 
