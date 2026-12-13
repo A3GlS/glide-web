@@ -65,10 +65,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Why teams edit real source',
       description:
         'No cloud canvas or export step. Glide splices minimal AST edits directly into your local repo with zero production bytes.',
-      image: '/assets/editor.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide Hybrid Studio editing a live component directly in source code',
+      image: '/assets/nav/nav-about.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot inside a sky-blue canvas selection bounding box',
     },
   },
   {
@@ -82,10 +82,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Frozen artboards beside live preview',
       description:
         '55 Figma frame presets, Carbon Obsidian and Daylight Ash themes, and a live AST diff drawer you can inspect before committing.',
-      image: '/assets/story-01-live-preview.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide Live Preview panel running alongside the visual canvas',
+      image: '/assets/nav/nav-workspace.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot beside aligned desktop and mobile wireframe artboards',
     },
   },
   {
@@ -100,10 +100,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Pair coding agents with live canvas',
       description:
         'Give Claude Code, Cursor, Codex, and Windsurf canvas selection, screenshots, pinned requests, and atomic AST edits.',
-      image: '/assets/story-03-code-assets.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide Code panel and MCP bridge connected to a running local app',
+      image: '/assets/nav/nav-mcp.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot linked via violet pixel data bridge to a coding-agent terminal',
     },
   },
   {
@@ -117,10 +117,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Change one token, keep every comment',
       description:
         'Rewrites cn(), cva(), Tailwind v4 @theme, Vue, Svelte, Astro, and HTML cleanly—and refuses dynamic bindings instead of guessing.',
-      image: '/assets/story-04-stage-ship.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide WATCH AST diff drawer showing a single-line source diff',
+      image: '/assets/nav/nav-editing.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot placing one emerald AST diff bar into stacked source lines',
     },
   },
   {
@@ -135,10 +135,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Straight answers before you install',
       description:
         'Loopback 127.0.0.1 origin isolation, plugin-free Next.js owner stacks, template adapter limits, and local-only privacy.',
-      image: '/assets/editor-guide.webp',
-      imageWidth: 1960,
-      imageHeight: 1540,
-      imageAlt: 'Annotated 17-callout map of the Glide Hybrid Studio workspace',
+      image: '/assets/nav/nav-faq.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot beside a monochrome pixel question bubble and security shield',
     },
   },
   {
@@ -153,10 +153,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Ship your first PR to Glide',
       description:
         'Self-contained TypeScript, AST, CLI, server, and framework guide issues—each verified against main with exact files and tests.',
-      image: '/assets/editor-breakpoints.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide breakpoint artboards previewing responsive layouts side by side',
+      image: '/assets/nav/nav-issues.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot holding a star beside a git branch merge tree',
     },
   },
   {
@@ -171,10 +171,10 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       title: 'Hybrid Studio & Vite plugin registry',
       description:
         'Released with Sigstore provenance on npm and GitHub Packages for Node >= 22.22, Vite 6–8, and Next.js dev servers.',
-      image: '/assets/editor-code-assets.webp',
-      imageWidth: 1920,
-      imageHeight: 1200,
-      imageAlt: 'Glide v3.1.1 Assets board and read-only Code inspector',
+      image: '/assets/nav/nav-releases.webp',
+      imageWidth: 800,
+      imageHeight: 600,
+      imageAlt: 'Glide pixel mascot launching upward on a retro monochrome pixel rocket',
     },
   },
 ];
