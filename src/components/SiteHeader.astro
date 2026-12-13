@@ -1,199 +1,511 @@
 ---
 import PixelTile from './PixelTile.astro';
-import PixelEmoji, { type PixelEmojiName } from './PixelEmoji.astro';
 import { formatStarCount, getLiveGitHubStars } from '../lib/github-stars';
+import {
+  NAV_SOCIAL_LINKS,
+  PRIMARY_NAV_SLOTS,
+  RESOURCE_ACTIVE_KEYS,
+  RESOURCES_NAV_ITEMS,
+  type NavActiveKey,
+} from '../data/navigation';
 
 interface Props {
-  active?: 'home' | 'about' | 'install' | 'docs' | 'faq' | 'contributors' | 'contact';
+  active?: NavActiveKey;
 }
 
 const { active = 'home' } = Astro.props;
 const { stars: initialStars } = await getLiveGitHubStars();
-
-const NAV: ReadonlyArray<{ key: Props['active']; href: string; label: string; emoji: PixelEmojiName }> = [
-  { key: 'home', href: '/', label: 'Home', emoji: 'home' },
-  { key: 'about', href: '/about', label: 'About', emoji: 'about' },
-  { key: 'install', href: '/install', label: 'Install', emoji: 'install' },
-  { key: 'docs', href: '/docs', label: 'Docs', emoji: 'docs' },
-  { key: 'faq', href: '/faq', label: 'FAQ', emoji: 'faq' },
-  { key: 'contributors', href: '/contributors', label: 'Contributors', emoji: 'star' },
-  { key: 'contact', href: '/contact', label: 'Contact', emoji: 'contact' },
-];
+const starLabel = formatStarCount(initialStars);
+const isResourcesActive = RESOURCE_ACTIVE_KEYS.has(active);
+const defaultPreviewId =
+  RESOURCES_NAV_ITEMS.find((item) => item.activeKeys?.includes(active))?.id ??
+  RESOURCES_NAV_ITEMS[0].id;
 ---
 
 <header class="site-header" data-site-header>
-  <div class="site-header__fx" aria-hidden="true">
-    <div class="site-header__gradient"></div>
-    <div class="site-header__pixels"></div>
-    <div class="site-header__edge"></div>
-  </div>
-  <nav class="container nav" aria-label="Primary">
-    <div class="nav-brand-group">
-      <a class="brand brand--wordmark" href="/" aria-label="Glide" title="Glide">
-        <img
-          class="brand-wordmark"
-          src="/assets/glide-wordmark.svg"
-          width="88"
-          height="38"
-          alt="Glide"
-          decoding="async"
-          fetchpriority="high"
-        />
-      </a>
-    </div>
+  <div class="container nav-bar">
+    <a class="brand brand--wordmark" href="/" aria-label="Glide — Home" title="Glide">
+      <img
+        class="brand-wordmark"
+        src="/assets/glide-wordmark.svg"
+        width="74"
+        height="32"
+        alt="Glide"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
 
-    <ul class="nav-rail">
-      {NAV.map((item) => (
-        <li>
-          <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
-            <PixelEmoji name={item.emoji} size={17} class="nav-link-emoji" />
-            <span>{item.label}</span>
-          </a>
-        </li>
-      ))}
-      <li>
+    <nav class="nav-primary" aria-label="Primary">
+      <ul class="nav-primary__list">
+        {PRIMARY_NAV_SLOTS.map((slot, index) => (
+          <>
+            {index > 0 && (
+              <li class="nav-sep-item" aria-hidden="true">
+                <span class="nav-sep"></span>
+              </li>
+            )}
+            <li class:list={['nav-primary__item', slot.isDropdown && 'nav-dropdown-wrap']} data-nav-dropdown={slot.isDropdown ? '' : undefined}>
+              {slot.isDropdown ? (
+                <>
+                  <button
+                    type="button"
+                    class:list={['nav-item', 'nav-trigger', isResourcesActive && 'is-active']}
+                    id="nav-resources-trigger"
+                    aria-expanded="false"
+                    aria-controls="nav-resources-menu"
+                    aria-haspopup="true"
+                    data-nav-dropdown-trigger
+                  >
+                    <span>{slot.label}</span>
+                    <svg class="nav-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+                    </svg>
+                  </button>
+
+                  <div
+                    class="nav-mega"
+                    id="nav-resources-menu"
+                    role="region"
+                    aria-label="Glide resources"
+                    data-nav-dropdown-panel
+                    hidden
+                  >
+                    <div class="nav-mega__grid">
+                      <ul class="nav-mega__list">
+                        {RESOURCES_NAV_ITEMS.map((item) => {
+                          const itemActive = Boolean(item.activeKeys?.includes(active));
+                          const isDefault = item.id === defaultPreviewId;
+                          return (
+                            <li>
+                              <a
+                                class:list={['nav-mega__item', isDefault && 'is-previewing', itemActive && 'is-current']}
+                                href={item.href}
+                                target={item.external ? '_blank' : undefined}
+                                rel={item.external ? 'noopener noreferrer' : undefined}
+                                aria-current={itemActive ? 'page' : undefined}
+                                data-nav-resource-item
+                                data-preview-id={item.id}
+                              >
+                                <span class="nav-mega__tile" aria-hidden="true">
+                                  <PixelTile name={item.tile} size={18} />
+                                </span>
+                                <span class="nav-mega__copy">
+                                  <span class="nav-mega__title">
+                                    <span>{item.label}</span>
+                                    {item.external && (
+                                      <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                                        <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+                                      </svg>
+                                    )}
+                                  </span>
+                                  <span class="nav-mega__sub">{item.subtitle}</span>
+                                </span>
+                              </a>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      <div class="nav-mega__preview" aria-live="polite">
+                        {RESOURCES_NAV_ITEMS.map((item) => (
+                          <div
+                            class:list={['nav-preview-card', item.id === defaultPreviewId && 'is-visible']}
+                            data-nav-preview={item.id}
+                          >
+                            <div class="nav-preview-card__frame">
+                              <img
+                                src={item.preview.image}
+                                width={item.preview.imageWidth}
+                                height={item.preview.imageHeight}
+                                alt={item.preview.imageAlt}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </div>
+                            <div class="nav-preview-card__body">
+                              <span class="nav-preview-card__badge">{item.preview.badge}</span>
+                              <p class="nav-preview-card__title">{item.preview.title}</p>
+                              <p class="nav-preview-card__desc">{item.preview.description}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <a
+                  class:list={['nav-item', active === slot.key && 'is-active']}
+                  href={slot.href}
+                  aria-current={active === slot.key ? 'page' : undefined}
+                >
+                  <span>{slot.label}</span>
+                </a>
+              )}
+            </li>
+          </>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <nav class="nav-community" aria-label="Community">
         <a
+          class="nav-stat-link"
+          href="https://github.com/SrivarsanK/Glide"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Star SrivarsanK/Glide on GitHub (${initialStars} stars)`}
+          title="SrivarsanK/Glide on GitHub"
+        >
+          <PixelTile name="github" size={16} mode="mono" class="nav-stat-link__tile" />
+          <span class="nav-stat-link__num" data-gh-stars>{starLabel}</span>
+          <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+          </svg>
+        </a>
+
+        <span class="nav-sep nav-wide-only" aria-hidden="true"></span>
+
+        <a
+          class="nav-stat-link nav-wide-only"
           href="https://github.com/SrivarsanK/Glide/discussions"
           target="_blank"
           rel="noopener noreferrer"
           title="GitHub Discussions"
         >
-          <PixelEmoji name="discussions" size={17} class="nav-link-emoji" />
           <span>Discussions</span>
+          <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+            <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+          </svg>
         </a>
-      </li>
-    </ul>
+      </nav>
 
-    <div class="nav-actions">
-      <div class="nav-socials" aria-label="Creator profiles">
+      <div class="nav-ctas">
         <a
-          class="icon-btn icon-btn--tile"
-          href="https://www.linkedin.com/in/ksrivarsan/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Srivarsan Kannan on LinkedIn"
-          title="LinkedIn"
+          class:list={['nav-cta', 'nav-cta--outline', active === 'contact' && 'is-active']}
+          href="/contact"
+          aria-current={active === 'contact' ? 'page' : undefined}
         >
-          <PixelTile name="linkedin" size={24} />
+          <span class="nav-cta__label">Contact</span>
         </a>
         <a
-          class="icon-btn icon-btn--tile"
-          href="https://x.com/KSrivarsan"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Srivarsan Kannan on X"
-          title="X (@KSrivarsan)"
+          class:list={['nav-cta', 'nav-cta--solid', active === 'install' && 'is-active']}
+          href="/install"
+          aria-current={active === 'install' ? 'page' : undefined}
         >
-          <PixelTile name="x" size={24} />
+          <span class="nav-cta__label">Install</span>
         </a>
       </div>
 
+      <button
+        type="button"
+        class="nav-burger"
+        id="nav-mobile-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-mobile-drawer"
+        data-nav-drawer-toggle
+      >
+        <svg class="nav-burger__open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 4.75H15.5M2.5 9H15.5M2.5 13.25H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+        </svg>
+        <svg class="nav-burger__close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div
+  class="nav-drawer"
+  id="nav-mobile-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Navigation menu"
+  data-nav-drawer
+  hidden
+>
+  <div class="nav-drawer__inner container">
+    <nav class="nav-drawer__primary" aria-label="Mobile primary">
       <a
-        class="gh-star-btn"
+        class:list={['nav-drawer__link', active === 'docs' && 'is-active']}
+        href="/docs"
+        aria-current={active === 'docs' ? 'page' : undefined}
+      >
+        <span>Docs</span>
+      </a>
+
+      <div class="nav-drawer__accordion">
+        <button
+          type="button"
+          class:list={['nav-drawer__link', 'nav-drawer__acc-btn', isResourcesActive && 'is-active']}
+          aria-expanded={isResourcesActive ? 'true' : 'false'}
+          aria-controls="nav-mobile-resources"
+          data-nav-mobile-acc
+        >
+          <span>Resources</span>
+          <svg class="nav-chevron" width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          </svg>
+        </button>
+
+        <ul class="nav-drawer__sublist" id="nav-mobile-resources" hidden={!isResourcesActive}>
+          {RESOURCES_NAV_ITEMS.map((item) => {
+            const itemActive = Boolean(item.activeKeys?.includes(active));
+            return (
+              <li>
+                <a
+                  class:list={['nav-drawer__sublink', itemActive && 'is-active']}
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                  aria-current={itemActive ? 'page' : undefined}
+                >
+                  <span>{item.label}</span>
+                  {item.external && (
+                    <svg class="nav-ext" width="11" height="11" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                      <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+                    </svg>
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <a
+        class:list={['nav-drawer__link', active === 'compare' && 'is-active']}
+        href="/vs"
+        aria-current={active === 'compare' ? 'page' : undefined}
+      >
+        <span>Compare</span>
+      </a>
+
+      <a
+        class:list={['nav-drawer__link', active === 'contributors' && 'is-active']}
+        href="/contributors"
+        aria-current={active === 'contributors' ? 'page' : undefined}
+      >
+        <span>Contributors</span>
+      </a>
+    </nav>
+
+    <div class="nav-drawer__cta-row">
+      <a
+        class:list={['nav-cta', 'nav-cta--outline', 'nav-cta--drawer', active === 'contact' && 'is-active']}
+        href="/contact"
+        aria-current={active === 'contact' ? 'page' : undefined}
+      >
+        <span class="nav-cta__label">Contact</span>
+      </a>
+    </div>
+
+    <div class="nav-drawer__footer" aria-label="Community and social links">
+      <a
+        class="nav-stat-link"
         href="https://github.com/SrivarsanK/Glide"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Star SrivarsanK/Glide on GitHub (${initialStars} stars)`}
+        aria-label={`GitHub (${initialStars} stars)`}
       >
-        <span class="gh-star-btn__repo">
-          <PixelTile name="github" size={20} />
-          <span class="gh-star-btn__label">Star</span>
-        </span>
-        <span class="gh-star-btn__count">
-          <PixelTile name="star" size={16} class="gh-star-btn__star-tile" />
-          <span data-gh-stars>{formatStarCount(initialStars)}</span>
-        </span>
+        <PixelTile name="github" size={16} mode="mono" class="nav-stat-link__tile" />
+        <span class="nav-stat-link__num" data-gh-stars>{starLabel}</span>
+        <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+          <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+        </svg>
       </a>
 
-      <details class="nav-mobile">
-        <summary aria-label="Open section links">
-          <PixelEmoji name="menu" size={16} class="nav-link-emoji" />
-          <span>Menu</span>
-        </summary>
-        <div class="nav-mobile-panel">
-          {NAV.map((item) => (
-            <a href={item.href} aria-current={active === item.key ? 'page' : undefined}>
-              <PixelEmoji name={item.emoji} size={18} class="nav-link-emoji" />
-              <span>{item.label}</span>
-            </a>
-          ))}
+      <span class="nav-sep" aria-hidden="true"></span>
+
+      <a
+        class="nav-stat-link"
+        href="https://github.com/SrivarsanK/Glide/discussions"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Discussions</span>
+        <svg class="nav-ext" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+          <path d="M2.5 7.5L7.5 2.5M7.5 2.5H3.5M7.5 2.5V6.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" />
+        </svg>
+      </a>
+
+      <span class="nav-sep" aria-hidden="true"></span>
+
+      <div class="nav-drawer__socials">
+        {NAV_SOCIAL_LINKS.map((s) => (
           <a
-            href="https://github.com/SrivarsanK/Glide/discussions"
+            class="nav-drawer__social"
+            href={s.href}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={s.ariaLabel}
+            title={s.label}
           >
-            <PixelEmoji name="discussions" size={18} class="nav-link-emoji" />
-            <span>Discussions</span>
+            <PixelTile name={s.tile} size={18} mode="mono" />
           </a>
-          <div class="nav-mobile-divider" aria-hidden="true"></div>
-          <a href="https://www.linkedin.com/in/ksrivarsan/" target="_blank" rel="noopener noreferrer">
-            <PixelTile name="linkedin" size={18} mode="color" />
-            <span>LinkedIn</span>
-          </a>
-          <a href="https://x.com/KSrivarsan" target="_blank" rel="noopener noreferrer">
-            <PixelTile name="x" size={18} mode="color" />
-            <span>X (@KSrivarsan)</span>
-          </a>
-          <a href="https://srivarsank.github.io/" target="_blank" rel="noopener noreferrer">
-            <PixelTile name="globe" size={18} mode="color" />
-            <span>Portfolio</span>
-          </a>
-        </div>
-      </details>
+        ))}
+      </div>
     </div>
-  </nav>
-</header>
+  </div>
+</div>
 
-<style>
-  .nav-mobile-panel {
-    max-height: calc(100dvh - 84px);
-    overflow-y: auto;
-  }
+<script>
+  (() => {
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    if (!header || header.dataset.navReady === '1') return;
+    header.dataset.navReady = '1';
 
-  @media (max-width: 84rem) {
-    .nav {
-      gap: var(--space-sm);
+    // 1. Desktop Resources Mega-Dropdown (hover with grace timer + click + keyboard + preview swap)
+    const wrap = header.querySelector<HTMLElement>('[data-nav-dropdown]');
+    const trigger = wrap?.querySelector<HTMLButtonElement>('[data-nav-dropdown-trigger]');
+    const panel = wrap?.querySelector<HTMLElement>('[data-nav-dropdown-panel]');
+    const resourceItems = Array.from(wrap?.querySelectorAll<HTMLAnchorElement>('[data-nav-resource-item]') ?? []);
+    const previewCards = Array.from(wrap?.querySelectorAll<HTMLElement>('[data-nav-preview]') ?? []);
+
+    let closeTimer: number | null = null;
+    const clearCloseTimer = () => {
+      if (closeTimer !== null) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
+
+    const setPreview = (id: string) => {
+      for (const item of resourceItems) {
+        item.classList.toggle('is-previewing', item.dataset.previewId === id);
+      }
+      for (const card of previewCards) {
+        card.classList.toggle('is-visible', card.dataset.navPreview === id);
+      }
+    };
+
+    const setDropdownOpen = (open: boolean) => {
+      if (!trigger || !panel || !wrap) return;
+      clearCloseTimer();
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      wrap.classList.toggle('is-open', open);
+      panel.hidden = !open;
+    };
+
+    if (wrap && trigger && panel) {
+      const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      wrap.addEventListener('pointerenter', () => {
+        if (canHover()) setDropdownOpen(true);
+      });
+      wrap.addEventListener('pointerleave', () => {
+        if (!canHover()) return;
+        clearCloseTimer();
+        closeTimer = window.setTimeout(() => setDropdownOpen(false), 150);
+      });
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        setDropdownOpen(!isOpen);
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setDropdownOpen(true);
+          resourceItems[0]?.focus();
+        } else if (e.key === 'Escape') {
+          setDropdownOpen(false);
+        }
+      });
+
+      resourceItems.forEach((item, idx) => {
+        const activate = () => {
+          if (item.dataset.previewId) setPreview(item.dataset.previewId);
+        };
+        item.addEventListener('pointerenter', activate);
+        item.addEventListener('focus', activate);
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            resourceItems[(idx + 1) % resourceItems.length]?.focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (idx === 0) trigger.focus();
+            else resourceItems[idx - 1]?.focus();
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            setDropdownOpen(false);
+            trigger.focus();
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (trigger.getAttribute('aria-expanded') === 'true' && !wrap.contains(e.target as Node)) {
+          setDropdownOpen(false);
+        }
+      });
+
+      wrap.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (next && !wrap.contains(next)) setDropdownOpen(false);
+      });
     }
 
-    .nav-rail a {
-      padding: 0 9px;
-      gap: 6px;
-      font-size: 0.91rem;
-    }
-  }
+    // 2. Mobile Full-Viewport Drawer + Inline Resources Accordion
+    const burger = document.querySelector<HTMLButtonElement>('[data-nav-drawer-toggle]');
+    const drawer = document.querySelector<HTMLElement>('[data-nav-drawer]');
+    const accBtn = drawer?.querySelector<HTMLButtonElement>('[data-nav-mobile-acc]');
+    const accPanel = accBtn ? document.getElementById(accBtn.getAttribute('aria-controls') || '') : null;
 
-  @media (max-width: 76rem) {
-    .nav-socials {
-      display: none;
+    const setDrawerOpen = (open: boolean, returnFocus = false) => {
+      if (!burger || !drawer) return;
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      drawer.hidden = !open;
+      document.documentElement.classList.toggle('nav-drawer-open', open);
+      header.classList.toggle('has-drawer-open', open);
+      if (open) {
+        setDropdownOpen(false);
+      } else if (returnFocus) {
+        burger.focus();
+      }
+    };
+
+    if (burger && drawer) {
+      burger.addEventListener('click', () => {
+        const isOpen = burger.getAttribute('aria-expanded') === 'true';
+        setDrawerOpen(!isOpen);
+      });
+
+      drawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (burger.getAttribute('aria-expanded') === 'true') {
+            setDrawerOpen(false, true);
+          } else if (trigger?.getAttribute('aria-expanded') === 'true') {
+            setDropdownOpen(false);
+            trigger.focus();
+          }
+        }
+      });
+
+      const desktopMq = window.matchMedia('(min-width: 62.0625rem)');
+      desktopMq.addEventListener('change', (ev) => {
+        if (ev.matches) setDrawerOpen(false);
+      });
     }
 
-    .nav-rail a {
-      padding: 0 8px;
-      gap: 5px;
-      font-size: 0.88rem;
+    if (accBtn && accPanel) {
+      accBtn.addEventListener('click', () => {
+        const next = accBtn.getAttribute('aria-expanded') !== 'true';
+        accBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+        accPanel.hidden = !next;
+      });
     }
-  }
-
-  @media (max-width: 68rem) {
-    .nav-rail a {
-      padding: 0 6px;
-      gap: 4px;
-      font-size: 0.84rem;
-    }
-
-    .nav-rail :global(.nav-link-emoji) {
-      width: 15px;
-      height: 14px;
-    }
-  }
-
-  @media (max-width: 63.9375rem) {
-    .nav-rail {
-      display: none;
-    }
-
-    .nav-mobile {
-      display: block;
-    }
-  }
-</style>
+  })();
+</script>
