@@ -22,7 +22,7 @@ export interface ContributionItem {
   title: string;
   category: ContributionCategoryId;
   url: string;
-  /** Verified GitHub reference such as "PR #90", "Issue #41", or "922 commits". */
+  /** Verified GitHub reference such as "PR #90", "Issue #41", or "925 commits". */
   ref: string;
   /** ISO date (YYYY-MM-DD) for <time datetime> and structured data. */
   date: string;
@@ -106,13 +106,13 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 922,
+    commitCount: 925,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '922 commits',
+        ref: '925 commits',
         date: '2026-12-13',
         dateLabel: 'Jun–Dec 2026',
         summary:
@@ -171,6 +171,63 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'flaviomartil',
+    name: 'Flávio Martil',
+    role: 'Core & Docs Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/60192455?v=4&s=160',
+    profileUrl: 'https://github.com/flaviomartil',
+    websiteUrl: 'https://flaviomartil.com',
+    location: 'São José do Rio Preto, Brazil',
+    sameAs: ['https://github.com/flaviomartil', 'https://flaviomartil.com'],
+    bio: 'Senior Full Stack & AI Engineer · Agents, MCP, Claude Code, TypeScript & Rust · AMD ROCm Certified',
+    categories: ['core', 'docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 4,
+    contributions: [
+      {
+        title: 'Respect packageManager field and parent workspace lockfiles',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/104',
+        ref: 'PR #104',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Updated detectPackageManager() in packages/server/src/package-updates.ts to honor package.json packageManager and parent workspace lockfiles, with unit tests in src/__tests__/package-updates.test.ts (closes #97).',
+      },
+      {
+        title: 'Support .cjs/.mts/.cts configs and invalid config warnings',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/107',
+        ref: 'PR #107',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Expanded loadConfigFromDisk() in packages/core/src/config-loader.ts to load .cjs, .mts, and .cts configs, warn on invalid glide.config files, and added unit tests in src/__tests__/config-loader.test.ts (closes #94).',
+      },
+      {
+        title: 'Discover Nuxt file-based routes in listRoutes()',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/108',
+        ref: 'PR #108',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Extended packages/core/src/routes.ts so Nuxt projects discover file-based pages/ routes automatically, with unit tests in src/__tests__/routes.test.ts (closes #92).',
+      },
+      {
+        title: 'Svelte 5 and SvelteKit + Glide starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/102',
+        ref: 'PR #102',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Authored docs/guides/svelte-starter.md (259 lines) covering glideSourceStamping() with Svelte 5 and SvelteKit, automatic +page.svelte route discovery, and template boundaries, linked from docs/README.md and docs/INSTALL.md (closes #100).',
+      },
+    ],
+  },
+  {
     login: 'Javeriaf19',
     name: 'Javeria Farhan',
     role: 'Documentation Contributor',
@@ -222,6 +279,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'm-levi',
+    name: 'Mordechai Levi',
+    role: 'Documentation Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/6935732?v=4&s=160',
+    profileUrl: 'https://github.com/m-levi',
+    sameAs: ['https://github.com/m-levi'],
+    bio: 'Authored the Astro + Glide starter guide covering Vite plugin stamping, route discovery, and framework island boundaries.',
+    categories: ['docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Astro + Glide starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/111',
+        ref: 'PR #111',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Authored docs/guides/astro-starter.md (202 lines) showing glideSourceStamping() under vite.plugins in astro.config.mjs, automatic src/pages route discovery, and framework island boundaries, linked from docs/README.md and docs/INSTALL.md (closes #80).',
+      },
+    ],
+  },
+  {
     login: 'ts-76',
     name: 'T.S.',
     role: 'Security Contributor',
@@ -256,16 +338,6 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 80,
-    ref: 'Issue #80',
-    title: 'docs: add Astro + Glide starter guide',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/80',
-    summary:
-      'Write a starter guide showing glideSourceStamping() under vite.plugins in astro.config.mjs and automatic src/pages route discovery.',
-  },
-  {
     number: 82,
     ref: 'Issue #82',
     title: 'docs: add real-world before-and-after examples and community showcase guide',
@@ -286,16 +358,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
       'Extend the zero-dependency skills/glide/scripts/verify-setup.mjs checker for Next.js, modern Vite/Astro config formats, Node version, and .gitignore.',
   },
   {
-    number: 92,
-    ref: 'Issue #92',
-    title: 'feat(core): discover Nuxt file-based routes in listRoutes()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/92',
-    summary:
-      'Extend packages/core/src/routes.ts so Nuxt projects already recognized by detectProjectMeta() discover file-based routes automatically.',
-  },
-  {
     number: 93,
     ref: 'Issue #93',
     title: 'feat(core): support CSS angle units and oklab() in parseColor()',
@@ -304,16 +366,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/93',
     summary:
       'Add CSS angle unit and oklab() support to parseColor() in packages/core/src/tailwind-tokens.ts so edited colors match project Tailwind tokens.',
-  },
-  {
-    number: 94,
-    ref: 'Issue #94',
-    title: 'feat(core): support .cjs/.mts/.cts configs, warn on invalid glide.config files, and add unit tests',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/94',
-    summary:
-      'Expand loadConfigFromDisk() in packages/core/src/config-loader.ts to load .cjs/.mts/.cts configs, warn on invalid files, and add unit tests.',
   },
   {
     number: 95,
@@ -336,16 +388,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
       'Parse .ico and .avif header dimensions in packages/server/src/assets.ts so Assets Board cards report dimensions for already-allowed formats.',
   },
   {
-    number: 97,
-    ref: 'Issue #97',
-    title: 'feat(server): respect package.json packageManager field and parent workspace lockfiles in detectPackageManager()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/97',
-    summary:
-      'Update detectPackageManager() in packages/server/src/package-updates.ts to honor package.json packageManager and parent workspace lockfiles.',
-  },
-  {
     number: 98,
     ref: 'Issue #98',
     title: 'feat(skills): add --search, --file, --json, and --help flags plus tests to query-components.mjs',
@@ -364,16 +406,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/99',
     summary:
       'Document wiring glideSourceStamping() alongside vue() in vite.config.ts and how Glide edits Vue 3 SFC templates with @vue/compiler-sfc.',
-  },
-  {
-    number: 100,
-    ref: 'Issue #100',
-    title: 'docs: add Svelte 5 and SvelteKit + Glide starter guide',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/100',
-    summary:
-      'Document wiring glideSourceStamping() with svelte() or sveltekit() in vite.config.ts and automatic SvelteKit +page.svelte route discovery.',
   },
 ];
 
@@ -431,8 +463,7 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     id: 'good-first-issues',
     label: 'Pick a good first issue',
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
-    description:
-      '12 scoped starter tickets across core, AST writer, server, skills, and framework starter guides (#80, #82, #83, #92–#100).',
+    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across core, AST writer, server, skills, and framework starter guides (#82, #83, #93, #95, #96, #98, #99).`,
     tile: 'star',
     badge: `${OPEN_STARTER_ISSUES.length} open`,
   },

@@ -21,8 +21,7 @@ import { createContributorsGraph } from '../lib/seo-schema';
 import '../styles/contributors.css';
 
 const PAGE_TITLE = 'Glide Contributors | People Building the Visual Editor';
-const PAGE_DESCRIPTION =
-  'Meet the open-source contributors behind Glide: verified commits, docs guides, security disclosures, and 12 open good first issues to claim.';
+const PAGE_DESCRIPTION = `Meet the open-source contributors behind Glide: verified commits, docs guides, security disclosures, and ${CONTRIBUTION_STATS.openGoodFirstIssues} open good first issues to claim.`;
 
 const CATEGORY_MAP = new Map(CONTRIBUTOR_CATEGORIES.map((c) => [c.id, c]));
 const CATEGORY_LABELS = Object.fromEntries(
@@ -217,7 +216,13 @@ const communityCount = CONTRIBUTORS.filter((c) => !c.featured).length;
         >
           {CONTRIBUTORS.map((contributor) => (
             <article
-              class:list={['contrib-card', { 'contrib-card--featured': contributor.featured }]}
+              class:list={[
+                'contrib-card',
+                {
+                  'contrib-card--featured': contributor.featured,
+                  'contrib-card--multi': !contributor.featured && contributor.contributions.length >= 3,
+                },
+              ]}
               data-contributor-card
               data-categories={contributor.categories.join(',')}
             >
@@ -356,7 +361,7 @@ const communityCount = CONTRIBUTORS.filter((c) => !c.featured).length;
 
     <CloudHorizon to="night" mirror />
 
-    <!-- 03. Contribution Areas & 12 Open Starter Issues (band-night) -->
+    <!-- 03. Contribution Areas & Open Starter Issues (band-night) -->
     <section class="band-night contrib-areas" id="areas" aria-labelledby="areas-heading">
       <PixelSkyDecor variant="night" mirror />
       <div class="container">
@@ -397,7 +402,7 @@ const communityCount = CONTRIBUTORS.filter((c) => !c.featured).length;
           ))}
         </div>
 
-        <!-- 04. 12 Open Good First Issues -->
+        <!-- 04. Open Good First Issues -->
         <div class="starter-block" id="starter-issues">
           <div class="starter-block__head">
             <div>

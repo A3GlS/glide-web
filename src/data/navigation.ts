@@ -1,4 +1,5 @@
 import type { PixelTileName } from '../components/PixelTile.astro';
+import { OPEN_STARTER_ISSUES } from './contributors';
 
 export type NavActiveKey =
   | 'home'
@@ -144,12 +145,12 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
   {
     id: 'issues',
     label: 'Good First Issues',
-    subtitle: '12 scoped tickets open to claim',
+    subtitle: `${OPEN_STARTER_ISSUES.length} scoped tickets open to claim`,
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
     external: true,
     tile: 'star',
     preview: {
-      badge: '12 OPEN TICKETS',
+      badge: `${OPEN_STARTER_ISSUES.length} OPEN TICKETS`,
       title: 'Ship your first PR to Glide',
       description:
         'Self-contained TypeScript, AST, CLI, server, and framework guide issues, each verified against main with exact files and tests.',
