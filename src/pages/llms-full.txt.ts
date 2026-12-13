@@ -13,6 +13,12 @@ import {
   TROUBLESHOOTING_ROWS,
 } from '../data/docs';
 import { FAQ_GROUPS } from '../data/faq';
+import {
+  CONTRIBUTORS,
+  CONTRIBUTOR_CATEGORIES,
+  CONTRIBUTION_STATS,
+  OPEN_STARTER_ISSUES,
+} from '../data/contributors';
 
 const SITE = 'https://www.glidesrc.com';
 
@@ -29,6 +35,7 @@ export const GET: APIRoute = () => {
     '- Production bundle impact: 0 bytes (`glideSourceStamping()` is a dev-only no-op; Next.js React owner stacks are dev-only).',
     '- Canonical URLs:',
     `  - Website: ${SITE}/`,
+    `  - Contributors: ${SITE}/contributors`,
     '  - GitHub: https://github.com/SrivarsanK/Glide',
     '  - Discussions: https://github.com/SrivarsanK/Glide/discussions',
     '  - npm: https://www.npmjs.com/package/@srivarsank/glide',
@@ -101,6 +108,25 @@ export const GET: APIRoute = () => {
     '',
     '## Error Codes & Troubleshooting',
     ...TROUBLESHOOTING_ROWS.map((r) => `- \`${r.code}\`: ${r.cause} Fix: ${r.fix}`),
+    '',
+    `## Contributors & Community (${SITE}/contributors)`,
+    `- Verified on ${CONTRIBUTION_STATS.verifiedAt}: ${CONTRIBUTION_STATS.totalContributors} contributors (${CONTRIBUTION_STATS.communityContributors} community + maintainer), ${CONTRIBUTION_STATS.totalCommits} commits on main, ${CONTRIBUTION_STATS.totalCategories} categories, and ${CONTRIBUTION_STATS.openGoodFirstIssues} open \`good first issue\` tickets.`,
+    '- Categories:',
+    ...CONTRIBUTOR_CATEGORIES.map(
+      (cat) =>
+        `  - **${cat.label}** (\`${cat.id}\`): ${cat.description} (${cat.contributorCount} ${cat.contributorCount === 1 ? 'contributor' : 'contributors'}, ${cat.openIssueCount} ${cat.openIssueCount === 1 ? 'open starter issue' : 'open starter issues'})`
+    ),
+    '- Verified Contributors:',
+    ...CONTRIBUTORS.flatMap((c) => [
+      `  - **${c.name}** (\`@${c.login}\`, ${c.role}) — ${c.profileUrl} [${c.categories.join(', ')}]`,
+      ...c.contributions.map(
+        (item) => `    - ${item.ref} (${item.date}, \`${item.category}\`): ${item.title} — ${item.url}`
+      ),
+    ]),
+    `- Open \`good first issue\` Starter Tickets (${OPEN_STARTER_ISSUES.length}): https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
+    ...OPEN_STARTER_ISSUES.map(
+      (issue) => `  - ${issue.ref} (\`${issue.category}\`): ${issue.title} — ${issue.url}`
+    ),
     '',
     '## Complete Frequently Asked Questions',
     ...FAQ_GROUPS.flatMap((group) => [

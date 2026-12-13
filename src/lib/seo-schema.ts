@@ -45,6 +45,30 @@ export interface TechArticleNodeOptions {
   dependencies?: string;
 }
 
+export interface ContributorSchemaProfile {
+  login: string;
+  name: string;
+  role: string;
+  profileUrl: string;
+  avatarUrl?: string;
+  websiteUrl?: string;
+  bio?: string;
+  sameAs?: readonly string[];
+  categories?: readonly string[];
+  isFounder?: boolean;
+}
+
+export interface ContributorsGraphOptions {
+  siteOrigin?: string;
+  pathname?: string;
+  title: string;
+  description: string;
+  contributors: readonly ContributorSchemaProfile[];
+  categoryLabels?: Readonly<Record<string, string>>;
+  datePublished?: string;
+  dateModified?: string;
+}
+
 const PAGE_ENTITY_TYPES = new Set([
   'WebPage',
   'AboutPage',
@@ -287,6 +311,99 @@ export function createTechArticleNode(options: TechArticleNodeOptions): JsonLdNo
   };
 }
 
+export function createContributorsGraph(options: ContributorsGraphOptions): JsonLdNode[] {
+  const origin = normalizeOrigin(options.siteOrigin);
+  const cleanPath = normalizePath(options.pathname || '/contributors');
+  const canonicalUrl = `${origin}${cleanPath}`;
+  const ids = getBaseEntityIds(origin);
+  const breadcrumbId = `${canonicalUrl}#breadcrumb`;
+  const listId = `${canonicalUrl}#contributors`;
+
+  const personIdFor = (contributor: ContributorSchemaProfile): string => {
+    if (contributor.isFounder) return ids.author;
+    const slug = contributor.login.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+    return `${canonicalUrl}#contributor-${slug}`;
+  };
+
+  const pageNode: JsonLdNode = {
+    '@type': 'CollectionPage',
+    '@id': `${canonicalUrl}#page`,
+    url: canonicalUrl,
+    name: options.title,
+    description: options.description,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': ids.website },
+    about: { '@id': ids.software },
+    author: { '@id': ids.author },
+    publisher: { '@id': ids.org },
+    breadcrumb: { '@id': breadcrumbId },
+    mainEntity: { '@id': listId },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${origin}/assets/social-preview.png`,
+    },
+  };
+  if (options.datePublished) pageNode.datePublished = options.datePublished;
+  if (options.dateModified) pageNode.dateModified = options.dateModified;
+
+  const breadcrumbNode = createBreadcrumbNode(canonicalUrl, [
+    { name: 'Glide', item: `${origin}/` },
+    { name: 'Contributors', item: canonicalUrl },
+  ]);
+
+  const itemListNode: JsonLdNode = {
+    '@type': 'ItemList',
+    '@id': listId,
+    name: 'Glide Open-Source Contributors',
+    description:
+      'Verified contributors to Glide (@srivarsank/glide) across core architecture, documentation, AI agent workflows, and security.',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: options.contributors.length,
+    itemListElement: options.contributors.map((contributor, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: contributor.name,
+      url: contributor.profileUrl,
+      item: { '@id': personIdFor(contributor) },
+    })),
+  };
+
+  const contributorPersonNodes: JsonLdNode[] = [];
+  for (const contributor of options.contributors) {
+    if (contributor.isFounder) continue;
+
+    const sameAsSet = new Set<string>();
+    if (contributor.profileUrl) sameAsSet.add(contributor.profileUrl);
+    if (contributor.websiteUrl) sameAsSet.add(contributor.websiteUrl);
+    for (const url of contributor.sameAs ?? []) {
+      if (url) sameAsSet.add(url);
+    }
+
+    const knowsAbout = (contributor.categories ?? []).map(
+      (cat) => options.categoryLabels?.[cat] ?? cat
+    );
+
+    const personNode: JsonLdNode = {
+      '@type': 'Person',
+      '@id': personIdFor(contributor),
+      name: contributor.name,
+      alternateName: `@${contributor.login}`,
+      identifier: contributor.login,
+      url: contributor.profileUrl,
+      jobTitle: contributor.role,
+      memberOf: { '@id': ids.org },
+    };
+    if (contributor.avatarUrl) personNode.image = contributor.avatarUrl;
+    if (contributor.bio) personNode.description = contributor.bio;
+    if (sameAsSet.size > 0) personNode.sameAs = Array.from(sameAsSet);
+    if (knowsAbout.length > 0) personNode.knowsAbout = knowsAbout;
+
+    contributorPersonNodes.push(personNode);
+  }
+
+  return [pageNode, breadcrumbNode, itemListNode, ...contributorPersonNodes];
+}
+
 function buildFallbackBreadcrumbs(origin: string, cleanPath: string, title: string): BreadcrumbItem[] {
   const segments = cleanPath.split('/').filter(Boolean);
   const crumbs: BreadcrumbItem[] = [{ name: 'Glide', item: `${origin}/` }];
@@ -296,6 +413,7 @@ function buildFallbackBreadcrumbs(origin: string, cleanPath: string, title: stri
     for: 'Workflows',
     install: 'Install',
     about: 'About',
+    contributors: 'Contributors',
     faq: 'FAQ',
     contact: 'Contact & Contribute',
   };

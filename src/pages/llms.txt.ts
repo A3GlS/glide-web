@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { CONTRIBUTORS, CONTRIBUTION_STATS } from '../data/contributors';
 
 const SITE = 'https://www.glidesrc.com';
 
@@ -56,11 +57,17 @@ export const GET: APIRoute = () => {
 - [Troubleshooting](${SITE}/docs/troubleshooting): Complete error code reference (\`STALE_DIGEST\`, \`STALE_NODE\`, \`UNMAPPED_SOURCE\`, \`UNSUPPORTED_OPERATION\`) and fixes
 - [FAQ](${SITE}/faq): Comprehensive Q&A on setup, frameworks, source integrity, security, MCP agents, and troubleshooting
 - [About](${SITE}/about): Plain-language explanation of Glide, release timeline from first commit to v3.1, and creator background
+- [Contributors](${SITE}/contributors): Verified directory of ${CONTRIBUTION_STATS.totalContributors} Glide contributors (${CONTRIBUTORS.map((c) => `${c.name} @${c.login}`).join(', ')}) categorized across Core & Architecture, Documentation & Guides, Agents & Skills, and Security & Trust, plus ${CONTRIBUTION_STATS.openGoodFirstIssues} open good first issues
 - [Contact & Contribute](${SITE}/contact): Open-source contribution guide, creator setup & UI polish sprints, and maintainer links
 - [Full LLM Technical Reference](${SITE}/llms-full.txt): Single-file technical reference with framework configs, adapter matrix, all 18 MCP tools, error codes, AI setup prompts, and complete FAQ
 
+## Contributors (${CONTRIBUTION_STATS.totalContributors} Verified, ${CONTRIBUTION_STATS.openGoodFirstIssues} Open Good First Issues)
+- Directory: ${SITE}/contributors
+${CONTRIBUTORS.map((c) => `- ${c.name} (@${c.login}, ${c.role}) — ${c.profileUrl}: ${c.contributions.map((item) => `${item.ref} (${item.title})`).join('; ')}`).join('\n')}
+
 ## Canonical Links
 - Website: ${SITE}/
+- Contributors: ${SITE}/contributors
 - GitHub Repository: https://github.com/SrivarsanK/Glide
 - GitHub Discussions: https://github.com/SrivarsanK/Glide/discussions
 - npm Package: https://www.npmjs.com/package/@srivarsank/glide
