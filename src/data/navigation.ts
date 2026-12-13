@@ -116,7 +116,7 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       badge: 'SPLICE-ONLY AST',
       title: 'Change one token, keep every comment',
       description:
-        'Rewrites cn(), cva(), Tailwind v4 @theme, Vue, Svelte, Astro, and HTML cleanly—and refuses dynamic bindings instead of guessing.',
+        'Rewrites cn(), cva(), Tailwind v4 @theme, Vue, Svelte, Astro, and HTML cleanly, and refuses dynamic bindings instead of guessing.',
       image: '/assets/nav/nav-editing.webp',
       imageWidth: 800,
       imageHeight: 600,
@@ -152,7 +152,7 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
       badge: '12 OPEN TICKETS',
       title: 'Ship your first PR to Glide',
       description:
-        'Self-contained TypeScript, AST, CLI, server, and framework guide issues—each verified against main with exact files and tests.',
+        'Self-contained TypeScript, AST, CLI, server, and framework guide issues, each verified against main with exact files and tests.',
       image: '/assets/nav/nav-issues.webp',
       imageWidth: 800,
       imageHeight: 600,
