@@ -22,7 +22,7 @@ export interface ContributionItem {
   title: string;
   category: ContributionCategoryId;
   url: string;
-  /** Verified GitHub reference such as "PR #90", "Issue #41", or "925 commits". */
+  /** Verified GitHub reference such as "PR #90", "Issue #41", or "927 commits". */
   ref: string;
   /** ISO date (YYYY-MM-DD) for <time datetime> and structured data. */
   date: string;
@@ -106,13 +106,13 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 925,
+    commitCount: 927,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '925 commits',
+        ref: '927 commits',
         date: '2026-12-13',
         dateLabel: 'Jun–Dec 2026',
         summary:
@@ -183,8 +183,18 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs'],
     featured: false,
     isFounder: false,
-    commitCount: 4,
+    commitCount: 5,
     contributions: [
+      {
+        title: 'Parse ICO and AVIF image dimensions in readImageDimensions()',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/106',
+        ref: 'PR #106',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Added zero-dependency ICO header and AVIF ISOBMFF box (readBox, pitm, ipma, ispe) dimension parsing to readImageDimensions() in packages/server/src/assets.ts, with unit tests in src/__tests__/assets.test.ts (closes #96).',
+      },
       {
         title: 'Respect packageManager field and parent workspace lockfiles',
         category: 'core',
@@ -378,16 +388,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
       'Add surgical Tailwind class rules for columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) in packages/ast-writer/src/writer.ts.',
   },
   {
-    number: 96,
-    ref: 'Issue #96',
-    title: 'feat(server): parse ICO and AVIF image dimensions in readImageDimensions()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/96',
-    summary:
-      'Parse .ico and .avif header dimensions in packages/server/src/assets.ts so Assets Board cards report dimensions for already-allowed formats.',
-  },
-  {
     number: 98,
     ref: 'Issue #98',
     title: 'feat(skills): add --search, --file, --json, and --help flags plus tests to query-components.mjs',
@@ -463,7 +463,7 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     id: 'good-first-issues',
     label: 'Pick a good first issue',
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
-    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across core, AST writer, server, skills, and framework starter guides (#82, #83, #93, #95, #96, #98, #99).`,
+    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across core, AST writer, skills, and framework starter guides (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
     tile: 'star',
     badge: `${OPEN_STARTER_ISSUES.length} open`,
   },
