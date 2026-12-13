@@ -1,0 +1,484 @@
+// Verified contributor directory for glidesrc.com/contributors.
+// Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
+// .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
+// Last verified against GitHub API on 2026-12-13.
+
+export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
+
+export interface ContributionCategory {
+  id: ContributionCategoryId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  /** Matches PixelTileName in src/components/PixelTile.astro. */
+  tile: 'splice' | 'braces' | 'mcp' | 'shield';
+  /** Derived count of credited contributors with work in this category. */
+  contributorCount: number;
+  /** Derived count of currently open good-first-issue tickets in this category. */
+  openIssueCount: number;
+}
+
+export interface ContributionItem {
+  title: string;
+  category: ContributionCategoryId;
+  url: string;
+  /** Verified GitHub reference such as "PR #90", "Issue #41", or "922 commits". */
+  ref: string;
+  /** ISO date (YYYY-MM-DD) for <time datetime> and structured data. */
+  date: string;
+  /** Human-readable date label matching glidesrc.com conventions. */
+  dateLabel: string;
+  summary: string;
+}
+
+export interface ContributorProfile {
+  login: string;
+  name: string;
+  role: string;
+  /** Verified GitHub avatar URL sized for crisp 2x rendering (160x160). */
+  avatarUrl: string;
+  profileUrl: string;
+  websiteUrl?: string;
+  location?: string;
+  /** Verified public profile URLs for Schema.org Person.sameAs. */
+  sameAs: readonly string[];
+  bio: string;
+  /** Contribution areas for card badges and interactive category filtering. */
+  categories: readonly ContributionCategoryId[];
+  contributions: readonly ContributionItem[];
+  featured: boolean;
+  isFounder: boolean;
+  /** Verified commit count on main from GitHub API (0 for non-commit credits). */
+  commitCount: number;
+}
+
+export interface OpenStarterIssue {
+  number: number;
+  ref: string;
+  title: string;
+  category: ContributionCategoryId;
+  labels: readonly string[];
+  url: string;
+  summary: string;
+}
+
+export interface ContributionCtaLink {
+  id:
+    | 'good-first-issues'
+    | 'contributing'
+    | 'discussion-showcase'
+    | 'discussion-requests'
+    | 'security-policy';
+  label: string;
+  href: string;
+  description: string;
+  /** Matches PixelTileName in src/components/PixelTile.astro. */
+  tile: 'star' | 'github' | 'spark' | 'glide' | 'shield';
+  badge?: string;
+}
+
+export interface ContributionStats {
+  totalContributors: number;
+  communityContributors: number;
+  totalCategories: number;
+  totalHighlightedContributions: number;
+  totalCommits: number;
+  openGoodFirstIssues: number;
+  verifiedAt: string;
+}
+
+export const CONTRIBUTORS: readonly ContributorProfile[] = [
+  {
+    login: 'SrivarsanK',
+    name: 'Srivarsan Kannan',
+    role: 'Creator & Maintainer',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/199361054?v=4&s=160',
+    profileUrl: 'https://github.com/SrivarsanK',
+    websiteUrl: 'https://srivarsank.github.io/',
+    location: 'Chennai, India',
+    sameAs: [
+      'https://github.com/SrivarsanK',
+      'https://www.linkedin.com/in/ksrivarsan/',
+      'https://x.com/KSrivarsan',
+      'https://srivarsank.github.io/',
+    ],
+    bio: "Full-Stack/AI Developer & Video Editor | Building Glide | B.Tech AI '28 @ SRMIST",
+    categories: ['core', 'docs', 'agents', 'security'],
+    featured: true,
+    isFounder: true,
+    commitCount: 922,
+    contributions: [
+      {
+        title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
+        ref: '922 commits',
+        date: '2026-12-13',
+        dateLabel: 'Jun–Dec 2026',
+        summary:
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 79 Vitest suites.',
+      },
+      {
+        title: 'Splice-only AST writer & class-expression scopes',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/5',
+        ref: 'PR #5',
+        date: '2026-10-30',
+        dateLabel: '30 Oct 2026',
+        summary:
+          'Replaced return-statement reprinting with targeted source splicing so comments, quotes, and Tailwind variants stay untouched—paired with cn/clsx/cva class expressions and edit scopes in PR #4 and PR #6.',
+      },
+      {
+        title: 'Vite-hosted editor & Vue, Svelte, Astro, HTML write-back',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/9',
+        ref: 'PR #9',
+        date: '2026-11-11',
+        dateLabel: '11 Nov 2026',
+        summary:
+          'Hosted the editor inside Vite at /__glide/ and added position-based template adapters for Vue, Svelte, Astro, and plain HTML (expanded with template insert, delete, and move in PR #72).',
+      },
+      {
+        title: '18-tool local stdio MCP server & bundled agent skills',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/33',
+        ref: 'PR #33',
+        date: '2026-11-22',
+        dateLabel: '22 Nov 2026',
+        summary:
+          'Shipped the local stdio MCP server (glide mcp), bundled agent skills, and insert_markup plus live editor agent-activity indicators across PR #33, PR #35, and PR #37.',
+      },
+      {
+        title: 'Split-origin isolation, path containment & Layers XSS hardening',
+        category: 'security',
+        url: 'https://github.com/SrivarsanK/Glide/pull/66',
+        ref: 'PR #66',
+        date: '2026-11-28',
+        dateLabel: '28 Nov 2026',
+        summary:
+          'Hardened loopback IP vs localhost origin isolation (building on PR #11), canonicalized Windows 8.3 paths in ProjectPaths, and escaped overlay innerHTML against Layers XSS.',
+      },
+      {
+        title: 'Documentation index, CONTRIBUTING.md & annotated editor guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/18',
+        ref: 'PR #18',
+        date: '2026-11-21',
+        dateLabel: '21 Nov 2026',
+        summary:
+          'Authored the repository README, CONTRIBUTING.md, docs/INSTALL.md, GLOSSARY.md, AGENTS.md, and the 17-callout Hybrid Studio editor guide.',
+      },
+    ],
+  },
+  {
+    login: 'Javeriaf19',
+    name: 'Javeria Farhan',
+    role: 'Documentation Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/194580362?v=4&s=160',
+    profileUrl: 'https://github.com/Javeriaf19',
+    location: 'Pakistan',
+    sameAs: ['https://github.com/Javeriaf19'],
+    bio: 'Designer who can code | Undergrad SE | Design, AI, Robotics and web',
+    categories: ['docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Next.js + Tailwind v4 quick-test guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/90',
+        ref: 'PR #90',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Authored docs/guides/nextjs-tailwind-v4.md (182 lines) covering plugin-free Next.js App Router + Tailwind v4 @theme token attachment, source-map verification, boundaries, and troubleshooting, and linked it from docs/README.md and docs/INSTALL.md (closes #79).',
+      },
+    ],
+  },
+  {
+    login: 'Yuzu482',
+    name: 'Totsugek1',
+    role: 'Documentation Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/45513324?v=4&s=160',
+    profileUrl: 'https://github.com/Yuzu482',
+    sameAs: ['https://github.com/Yuzu482'],
+    bio: 'Authored Glide’s coding-agent and MCP verification guide for Claude Code, Cursor, Codex CLI, and Windsurf.',
+    categories: ['docs', 'agents'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Connect Glide to coding agents & verify canvas edits',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/91',
+        ref: 'PR #91',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Authored docs/guides/mcp-workflows.md (137 lines) walking through MCP setup and verification across Claude Code, Cursor, Codex CLI, and Windsurf—including Windows stdio config, get_project_info/get_selection checks, and shared undo history (closes #81).',
+      },
+    ],
+  },
+  {
+    login: 'ts-76',
+    name: 'T.S.',
+    role: 'Security Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/108617014?v=4&s=160',
+    profileUrl: 'https://github.com/ts-76',
+    websiteUrl: 'https://tslab.app/',
+    location: 'Sapporo',
+    sameAs: [
+      'https://github.com/ts-76',
+      'https://tslab.app/',
+      'https://x.com/ts_create_',
+    ],
+    bio: 'I build open-source tools for Hono, docs, slides, and developer workflows.',
+    categories: ['security'],
+    featured: false,
+    isFounder: false,
+    commitCount: 0,
+    contributions: [
+      {
+        title: 'Private vulnerability reporting & responsible disclosure',
+        category: 'security',
+        url: 'https://github.com/SrivarsanK/Glide/issues/41',
+        ref: 'Issue #41',
+        date: '2026-11-27',
+        dateLabel: '27 Nov 2026',
+        summary:
+          'Flagged that GitHub’s private vulnerability reporting form referenced by SECURITY.md was disabled and asked for a private channel instead of disclosing publicly—prompting Glide to enable GitHub Security Advisories (credited in .github/contributors.json).',
+      },
+    ],
+  },
+];
+
+export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
+  {
+    number: 80,
+    ref: 'Issue #80',
+    title: 'docs: add Astro + Glide starter guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/80',
+    summary:
+      'Write a starter guide showing glideSourceStamping() under vite.plugins in astro.config.mjs and automatic src/pages route discovery.',
+  },
+  {
+    number: 82,
+    ref: 'Issue #82',
+    title: 'docs: add real-world before-and-after examples and community showcase guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/82',
+    summary:
+      'Document concrete before-and-after source diffs across Tailwind rewrites, cn()/cva() buttons, and Vue, Svelte, and Astro templates.',
+  },
+  {
+    number: 83,
+    ref: 'Issue #83',
+    title: 'feat(skills): extend verify-setup.mjs for Next.js, modern Vite/Astro configs, Node version, and .gitignore',
+    category: 'agents',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/83',
+    summary:
+      'Extend the zero-dependency skills/glide/scripts/verify-setup.mjs checker for Next.js, modern Vite/Astro config formats, Node version, and .gitignore.',
+  },
+  {
+    number: 92,
+    ref: 'Issue #92',
+    title: 'feat(core): discover Nuxt file-based routes in listRoutes()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/92',
+    summary:
+      'Extend packages/core/src/routes.ts so Nuxt projects already recognized by detectProjectMeta() discover file-based routes automatically.',
+  },
+  {
+    number: 93,
+    ref: 'Issue #93',
+    title: 'feat(core): support CSS angle units and oklab() in parseColor()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/93',
+    summary:
+      'Add CSS angle unit and oklab() support to parseColor() in packages/core/src/tailwind-tokens.ts so edited colors match project Tailwind tokens.',
+  },
+  {
+    number: 94,
+    ref: 'Issue #94',
+    title: 'feat(core): support .cjs/.mts/.cts configs, warn on invalid glide.config files, and add unit tests',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/94',
+    summary:
+      'Expand loadConfigFromDisk() in packages/core/src/config-loader.ts to load .cjs/.mts/.cts configs, warn on invalid files, and add unit tests.',
+  },
+  {
+    number: 95,
+    ref: 'Issue #95',
+    title: 'feat(ast-writer): support columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) Tailwind class rules',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/95',
+    summary:
+      'Add surgical Tailwind class rules for columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) in packages/ast-writer/src/writer.ts.',
+  },
+  {
+    number: 96,
+    ref: 'Issue #96',
+    title: 'feat(server): parse ICO and AVIF image dimensions in readImageDimensions()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/96',
+    summary:
+      'Parse .ico and .avif header dimensions in packages/server/src/assets.ts so Assets Board cards report dimensions for already-allowed formats.',
+  },
+  {
+    number: 97,
+    ref: 'Issue #97',
+    title: 'feat(server): respect package.json packageManager field and parent workspace lockfiles in detectPackageManager()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/97',
+    summary:
+      'Update detectPackageManager() in packages/server/src/package-updates.ts to honor package.json packageManager and parent workspace lockfiles.',
+  },
+  {
+    number: 98,
+    ref: 'Issue #98',
+    title: 'feat(skills): add --search, --file, --json, and --help flags plus tests to query-components.mjs',
+    category: 'agents',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/98',
+    summary:
+      'Improve skills/glide/scripts/query-components.mjs with --search, --file, --json, and --help CLI options plus unit test coverage.',
+  },
+  {
+    number: 99,
+    ref: 'Issue #99',
+    title: 'docs: add Vue 3 + Vite + Glide starter guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/99',
+    summary:
+      'Document wiring glideSourceStamping() alongside vue() in vite.config.ts and how Glide edits Vue 3 SFC templates with @vue/compiler-sfc.',
+  },
+  {
+    number: 100,
+    ref: 'Issue #100',
+    title: 'docs: add Svelte 5 and SvelteKit + Glide starter guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/100',
+    summary:
+      'Document wiring glideSourceStamping() with svelte() or sveltekit() in vite.config.ts and automatic SvelteKit +page.svelte route discovery.',
+  },
+];
+
+const CATEGORY_DEFINITIONS: readonly Omit<
+  ContributionCategory,
+  'contributorCount' | 'openIssueCount'
+>[] = [
+  {
+    id: 'core',
+    label: 'Core & Architecture',
+    shortLabel: 'Core',
+    description:
+      'Splice-only AST writer, framework template adapters, Hybrid Studio canvas, local transaction server, and CLI.',
+    tile: 'splice',
+  },
+  {
+    id: 'docs',
+    label: 'Documentation & Guides',
+    shortLabel: 'Docs',
+    description:
+      'Framework quick-test guides, installation references, MCP workflow walkthroughs, and contributor onboarding docs.',
+    tile: 'braces',
+  },
+  {
+    id: 'agents',
+    label: 'Agents & Skills',
+    shortLabel: 'Agents',
+    description:
+      '18-tool local stdio MCP server, coding-agent integration guides, and bundled agent skill scripts.',
+    tile: 'mcp',
+  },
+  {
+    id: 'security',
+    label: 'Security & Trust',
+    shortLabel: 'Security',
+    description:
+      'Responsible vulnerability reporting, loopback split-origin isolation, path containment, and atomic write verification.',
+    tile: 'shield',
+  },
+];
+
+export const CONTRIBUTOR_CATEGORIES: readonly ContributionCategory[] =
+  CATEGORY_DEFINITIONS.map((category) => ({
+    ...category,
+    contributorCount: CONTRIBUTORS.filter((contributor) =>
+      contributor.categories.includes(category.id),
+    ).length,
+    openIssueCount: OPEN_STARTER_ISSUES.filter(
+      (issue) => issue.category === category.id,
+    ).length,
+  }));
+
+export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
+  {
+    id: 'good-first-issues',
+    label: 'Pick a good first issue',
+    href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
+    description:
+      '12 scoped starter tickets across core, AST writer, server, skills, and framework starter guides (#80, #82, #83, #92–#100).',
+    tile: 'star',
+    badge: `${OPEN_STARTER_ISSUES.length} open`,
+  },
+  {
+    id: 'contributing',
+    label: 'Read CONTRIBUTING.md',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/CONTRIBUTING.md',
+    description:
+      'Checkout setup, workspace package boundaries, verification commands, and pull request checklist.',
+    tile: 'github',
+  },
+  {
+    id: 'discussion-showcase',
+    label: 'Show what you edited (#77)',
+    href: 'https://github.com/SrivarsanK/Glide/discussions/77',
+    description:
+      'Share real before-and-after diffs, layouts, or components you shaped on the Glide canvas.',
+    tile: 'spark',
+  },
+  {
+    id: 'discussion-requests',
+    label: 'Request a framework or workflow (#78)',
+    href: 'https://github.com/SrivarsanK/Glide/discussions/78',
+    description:
+      'Propose a new adapter, route convention, or agent workflow and vote on community requests.',
+    tile: 'glide',
+  },
+  {
+    id: 'security-policy',
+    label: 'Report a vulnerability (SECURITY.md)',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/SECURITY.md',
+    description:
+      'Use GitHub private vulnerability reporting for loopback trust-boundary or path-containment findings.',
+    tile: 'shield',
+  },
+];
+
+export const CONTRIBUTION_STATS: ContributionStats = {
+  totalContributors: CONTRIBUTORS.length,
+  communityContributors: CONTRIBUTORS.filter((c) => !c.isFounder).length,
+  totalCategories: CONTRIBUTOR_CATEGORIES.length,
+  totalHighlightedContributions: CONTRIBUTORS.reduce(
+    (sum, c) => sum + c.contributions.length,
+    0,
+  ),
+  totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
+  openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
+  verifiedAt: '2026-12-13',
+};
