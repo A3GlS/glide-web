@@ -105,7 +105,7 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(1rem, 2.2vw, 2.25rem);
+  gap: clamp(0.75rem, 1.6vw, 1.75rem);
 }
 
 .brand {
@@ -148,15 +148,15 @@ pre {
 .nav-primary {
   display: flex;
   align-items: center;
-  margin-left: clamp(0.75rem, 2.5vw, 2.75rem);
+  margin-left: clamp(0.25rem, 1.2vw, 1.5rem);
   margin-right: auto;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .nav-primary__list {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.7vw, 26px);
+  gap: clamp(10px, 1.25vw, 20px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -443,14 +443,14 @@ pre {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.9vw, 28px);
+  gap: clamp(12px, 1.5vw, 22px);
   flex-shrink: 0;
 }
 
 .nav-community {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: clamp(10px, 1vw, 14px);
 }
 
 .nav-stat-link {
@@ -781,21 +781,26 @@ html.nav-drawer-open {
   color: #ffffff;
 }
 
-/* Laptop progressive disclosure: drop Discussions first so full Buy Me a Coffee stays spacious */
-@media (max-width: 86rem) {
-  .nav-wide-only {
-    display: none;
-  }
-}
-
-/* Tablet progressive disclosure: shorten Buy Me a Coffee label to Coffee so 4 links + GitHub + Coffee + dual CTAs never crowd */
-@media (max-width: 74rem) {
+/* Laptop progressive disclosure: shorten Buy Me a Coffee to Coffee first so Discord stays visible */
+@media (max-width: 82rem) {
   .nav-coffee__full {
     display: none;
   }
 
   .nav-coffee__short {
     display: inline;
+  }
+}
+
+/* Compact desktop / landscape tablet: switch Discord to crisp icon-only tile so all links keep breathing room */
+@media (max-width: 72rem) {
+  .nav-discord__label,
+  .nav-discord__ext {
+    display: none;
+  }
+
+  .nav-wide-only {
+    display: none;
   }
 }
 
