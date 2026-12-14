@@ -182,6 +182,12 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
 
 export const NAV_SOCIAL_LINKS = [
   {
+    label: 'Discord',
+    ariaLabel: 'Join Glide on Discord',
+    href: 'https://discord.gg/P46f5ugPxv',
+    tile: 'discord' as PixelTileName,
+  },
+  {
     label: 'LinkedIn',
     ariaLabel: 'Srivarsan Kannan on LinkedIn',
     href: 'https://www.linkedin.com/in/ksrivarsan/',

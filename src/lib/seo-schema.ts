@@ -172,6 +172,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       sameAs: [
         'https://github.com/SrivarsanK/Glide',
         'https://www.npmjs.com/package/@srivarsank/glide',
+        'https://discord.gg/P46f5ugPxv',
         'https://glidesrc.hashnode.dev/',
         'https://x.com/KSrivarsan',
         'https://www.linkedin.com/in/ksrivarsan/',
