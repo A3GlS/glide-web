@@ -106,13 +106,13 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 941,
+    commitCount: 944,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '941 commits',
+        ref: '944 commits',
         date: '2026-12-15',
         dateLabel: 'Jun–Dec 2026',
         summary:
@@ -338,6 +338,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'jay23606',
+    name: 'Jay',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/4602056?v=4&s=160',
+    profileUrl: 'https://github.com/jay23606',
+    sameAs: ['https://github.com/jay23606'],
+    bio: 'Enjoy long walks in circles',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Preserve line-height units when populating #prop-line-height from computed styles',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/136',
+        ref: 'PR #136',
+        date: '2026-12-15',
+        dateLabel: '15 Dec 2026',
+        summary:
+          'Added formatComputedLineHeight() in packages/overlay/src/line-height.ts and wired it into populatePropsFromComputed() in packages/overlay/src/editor-html.ts so computed pixel, rem, em, %, and unitless line-height values preserve their units through round-trip edits instead of collapsing to unitless multipliers, with unit tests in src/__tests__/overlay.test.ts (fixes #122).',
+      },
+    ],
+  },
+  {
     login: 'Om-Murugan-o7',
     name: 'Ommie_The_Coder',
     role: 'Core Contributor',
@@ -486,16 +511,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/123',
     summary:
       'Wire surgical Tailwind font-* class rewriting for fontFamily using theme.fontFamilies and theme.projectFonts in packages/ast-writer.',
-  },
-  {
-    number: 122,
-    ref: 'Issue #122',
-    title: 'fix(overlay): preserve line-height units when populating #prop-line-height from computed styles',
-    category: 'core',
-    labels: ['bug', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/122',
-    summary:
-      'Keep CSS units such as px instead of stripping them with parseFloat() when populating #prop-line-height in packages/overlay/src/editor-html.ts.',
   },
   {
     number: 120,
