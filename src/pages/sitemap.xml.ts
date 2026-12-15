@@ -25,7 +25,7 @@ const URLS: SitemapEntry[] = [
   { path: '/docs/troubleshooting', lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.8' },
   { path: '/faq', lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.8' },
-  { path: '/contributors', lastmod: '2026-12-13', changefreq: 'weekly', priority: '0.8' },
+  { path: '/contributors', lastmod: '2026-12-15', changefreq: 'weekly', priority: '0.8' },
   { path: '/contact', lastmod: '2026-12-13', changefreq: 'monthly', priority: '0.7' },
 ];
 

@@ -1,7 +1,7 @@
 // Verified contributor directory for glidesrc.com/contributors.
 // Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
 // .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
-// Last verified against GitHub API on 2026-12-13.
+// Last verified against GitHub API on 2026-12-15.
 
 export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
 
@@ -106,17 +106,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 927,
+    commitCount: 941,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '927 commits',
-        date: '2026-12-13',
+        ref: '941 commits',
+        date: '2026-12-15',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 79 Vitest suites.',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 85 Vitest suites.',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -173,18 +173,48 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
   {
     login: 'flaviomartil',
     name: 'Flávio Martil',
-    role: 'Core & Docs Contributor',
+    role: 'Core, Docs & Agents Contributor',
     avatarUrl: 'https://avatars.githubusercontent.com/u/60192455?v=4&s=160',
     profileUrl: 'https://github.com/flaviomartil',
     websiteUrl: 'https://flaviomartil.com',
     location: 'São José do Rio Preto, Brazil',
     sameAs: ['https://github.com/flaviomartil', 'https://flaviomartil.com'],
     bio: 'Senior Full Stack & AI Engineer · Agents, MCP, Claude Code, TypeScript & Rust · AMD ROCm Certified',
-    categories: ['core', 'docs'],
+    categories: ['core', 'docs', 'agents'],
     featured: false,
     isFounder: false,
-    commitCount: 5,
+    commitCount: 8,
     contributions: [
+      {
+        title: 'Support columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*)',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/105',
+        ref: 'PR #105',
+        date: '2026-12-14',
+        dateLabel: '14 Dec 2026',
+        summary:
+          'Added surgical Tailwind class rules for columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) in packages/ast-writer/src/writer.ts with side/shorthand precedence and multi-value guards (closes #95).',
+      },
+      {
+        title: 'Vue 3 + Vite + Glide starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/103',
+        ref: 'PR #103',
+        date: '2026-12-14',
+        dateLabel: '14 Dec 2026',
+        summary:
+          'Authored docs/guides/vue-starter.md (215 lines) covering glideSourceStamping() alongside vue(), @vue/compiler-sfc template editing, and SFC boundaries, linked from docs/README.md and docs/INSTALL.md (closes #99).',
+      },
+      {
+        title: 'Add --search, --file, --json, and --help flags to query-components.mjs',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/109',
+        ref: 'PR #109',
+        date: '2026-12-14',
+        dateLabel: '14 Dec 2026',
+        summary:
+          'Extended skills/glide/scripts/query-components.mjs with CLI filtering, structured JSON output, and usage help plus unit tests in src/__tests__/query-components.test.ts (closes #98).',
+      },
       {
         title: 'Parse ICO and AVIF image dimensions in readImageDimensions()',
         category: 'core',
@@ -234,6 +264,101 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '13 Dec 2026',
         summary:
           'Authored docs/guides/svelte-starter.md (259 lines) covering glideSourceStamping() with Svelte 5 and SvelteKit, automatic +page.svelte route discovery, and template boundaries, linked from docs/README.md and docs/INSTALL.md (closes #100).',
+      },
+    ],
+  },
+  {
+    login: 'Cat441',
+    name: 'Cat441',
+    role: 'Docs & Agents Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/173510439?v=4&s=160',
+    profileUrl: 'https://github.com/Cat441',
+    sameAs: ['https://github.com/Cat441'],
+    bio: 'Authored Glide’s real-world before-and-after showcase guide and extended verify-setup.mjs for Next.js, modern configs, Node version checks, and .gitignore rules.',
+    categories: ['docs', 'agents'],
+    featured: false,
+    isFounder: false,
+    commitCount: 2,
+    contributions: [
+      {
+        title: 'Extend verify-setup.mjs for Next.js, modern configs, Node version, and .gitignore',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/134',
+        ref: 'PR #134',
+        date: '2026-12-15',
+        dateLabel: '15 Dec 2026',
+        summary:
+          'Extended skills/glide/scripts/verify-setup.mjs with Node.js >= 22.22.0 semver checks, plugin-free Next.js attach mode, modern Vite/Astro config extensions, and ordered .gitignore rule evaluation, plus unit and CLI tests in src/__tests__/verify-setup.test.ts (from #112, closes #83).',
+      },
+      {
+        title: 'Real-world before-and-after showcase guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/133',
+        ref: 'PR #133',
+        date: '2026-12-15',
+        dateLabel: '15 Dec 2026',
+        summary:
+          'Authored docs/SHOWCASE.md (77 lines) with four verified before-and-after source diffs across JSX, cn(), Tailwind v4 @theme, and Vue SFCs, plus a submission checklist linked to Discussion #77 and docs/README.md (from #113, closes #82).',
+      },
+    ],
+  },
+  {
+    login: 'm-levi',
+    name: 'Mordechai Levi',
+    role: 'Core & Docs Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/6935732?v=4&s=160',
+    profileUrl: 'https://github.com/m-levi',
+    sameAs: ['https://github.com/m-levi'],
+    bio: 'Contributed CSS angle unit and oklab() parsing in parseColor() and authored the Astro + Glide starter guide.',
+    categories: ['core', 'docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 2,
+    contributions: [
+      {
+        title: 'Support CSS angle units and oklab() in parseColor()',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/135',
+        ref: 'PR #135',
+        date: '2026-12-15',
+        dateLabel: '15 Dec 2026',
+        summary:
+          'Added CSS angle units (deg, rad, grad, turn, none) with normalized hues for hsl()/oklch() and oklab() parsing via shared oklabToRgb() in packages/core/src/tailwind-tokens.ts, with strict token validation and unit tests (from #110, closes #93).',
+      },
+      {
+        title: 'Astro + Glide starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/111',
+        ref: 'PR #111',
+        date: '2026-12-13',
+        dateLabel: '13 Dec 2026',
+        summary:
+          'Authored docs/guides/astro-starter.md (202 lines) showing glideSourceStamping() under vite.plugins in astro.config.mjs, automatic src/pages route discovery, and framework island boundaries, linked from docs/README.md and docs/INSTALL.md (closes #80).',
+      },
+    ],
+  },
+  {
+    login: 'Om-Murugan-o7',
+    name: 'Ommie_The_Coder',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/222051853?v=4&s=160',
+    profileUrl: 'https://github.com/Om-Murugan-o7',
+    sameAs: ['https://github.com/Om-Murugan-o7'],
+    bio: 'Added Tailwind typography utility rewriting for fontWeight, lineHeight, and letterSpacing in Glide’s AST writer.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Write Tailwind typography edits for fontWeight, lineHeight, and letterSpacing',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/132',
+        ref: 'PR #132',
+        date: '2026-12-15',
+        dateLabel: '15 Dec 2026',
+        summary:
+          'Added Tailwind typography utility persistence for fontWeight, lineHeight, and letterSpacing in packages/ast-writer while preserving font-family utilities, text-*/leading slash modifiers, Tailwind v4 var()/hinted weights, and cn()/cva() overlap guards (from #121, fixes #118).',
       },
     ],
   },
@@ -289,31 +414,6 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
-    login: 'm-levi',
-    name: 'Mordechai Levi',
-    role: 'Documentation Contributor',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/6935732?v=4&s=160',
-    profileUrl: 'https://github.com/m-levi',
-    sameAs: ['https://github.com/m-levi'],
-    bio: 'Authored the Astro + Glide starter guide covering Vite plugin stamping, route discovery, and framework island boundaries.',
-    categories: ['docs'],
-    featured: false,
-    isFounder: false,
-    commitCount: 1,
-    contributions: [
-      {
-        title: 'Astro + Glide starter guide',
-        category: 'docs',
-        url: 'https://github.com/SrivarsanK/Glide/pull/111',
-        ref: 'PR #111',
-        date: '2026-12-13',
-        dateLabel: '13 Dec 2026',
-        summary:
-          'Authored docs/guides/astro-starter.md (202 lines) showing glideSourceStamping() under vite.plugins in astro.config.mjs, automatic src/pages route discovery, and framework island boundaries, linked from docs/README.md and docs/INSTALL.md (closes #80).',
-      },
-    ],
-  },
-  {
     login: 'ts-76',
     name: 'T.S.',
     role: 'Security Contributor',
@@ -348,64 +448,104 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 82,
-    ref: 'Issue #82',
-    title: 'docs: add real-world before-and-after examples and community showcase guide',
+    number: 126,
+    ref: 'Issue #126',
+    title: 'docs: add plain HTML + Vite starter guide (docs/guides/html-starter.md)',
     category: 'docs',
     labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/82',
+    url: 'https://github.com/SrivarsanK/Glide/issues/126',
     summary:
-      'Document concrete before-and-after source diffs across Tailwind rewrites, cn()/cva() buttons, and Vue, Svelte, and Astro templates.',
+      'Document framework-free plain .html setups using glideSourceStamping() in vite.config.ts, stampHTMLTemplate, and the HTML template adapter.',
   },
   {
-    number: 83,
-    ref: 'Issue #83',
-    title: 'feat(skills): extend verify-setup.mjs for Next.js, modern Vite/Astro configs, Node version, and .gitignore',
+    number: 125,
+    ref: 'Issue #125',
+    title: 'feat(cli): add --dry-run and --json flags to glide install-skills',
     category: 'agents',
     labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/83',
+    url: 'https://github.com/SrivarsanK/Glide/issues/125',
     summary:
-      'Extend the zero-dependency skills/glide/scripts/verify-setup.mjs checker for Next.js, modern Vite/Astro config formats, Node version, and .gitignore.',
+      'Add --dry-run and --json flags to packages/cli/src/installer.ts so developers and CI can preview skill folders and Cursor rules without writing to disk.',
   },
   {
-    number: 93,
-    ref: 'Issue #93',
-    title: 'feat(core): support CSS angle units and oklab() in parseColor()',
+    number: 124,
+    ref: 'Issue #124',
+    title: 'feat(core): detect SvelteKit as a first-class MetaFrameworkId in detectProjectMeta()',
     category: 'core',
     labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/93',
+    url: 'https://github.com/SrivarsanK/Glide/issues/124',
     summary:
-      'Add CSS angle unit and oklab() support to parseColor() in packages/core/src/tailwind-tokens.ts so edited colors match project Tailwind tokens.',
+      'Add "sveltekit" to MetaFrameworkId in packages/core/src/types.ts and detect @sveltejs/kit directly in detectProjectMeta() instead of leaving metaFramework as "none".',
   },
   {
-    number: 95,
-    ref: 'Issue #95',
-    title: 'feat(ast-writer): support columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) Tailwind class rules',
+    number: 123,
+    ref: 'Issue #123',
+    title: 'feat(ast-writer): support fontFamily (font-*) Tailwind class rules using theme.fontFamilies',
     category: 'core',
     labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/95',
+    url: 'https://github.com/SrivarsanK/Glide/issues/123',
     summary:
-      'Add surgical Tailwind class rules for columnGap (gap-x-*), marginInline (mx-*), and marginBlock (my-*) in packages/ast-writer/src/writer.ts.',
+      'Wire surgical Tailwind font-* class rewriting for fontFamily using theme.fontFamilies and theme.projectFonts in packages/ast-writer.',
   },
   {
-    number: 98,
-    ref: 'Issue #98',
-    title: 'feat(skills): add --search, --file, --json, and --help flags plus tests to query-components.mjs',
-    category: 'agents',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/98',
+    number: 122,
+    ref: 'Issue #122',
+    title: 'fix(overlay): preserve line-height units when populating #prop-line-height from computed styles',
+    category: 'core',
+    labels: ['bug', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/122',
     summary:
-      'Improve skills/glide/scripts/query-components.mjs with --search, --file, --json, and --help CLI options plus unit test coverage.',
+      'Keep CSS units such as px instead of stripping them with parseFloat() when populating #prop-line-height in packages/overlay/src/editor-html.ts.',
   },
   {
-    number: 99,
-    ref: 'Issue #99',
-    title: 'docs: add Vue 3 + Vite + Glide starter guide',
+    number: 120,
+    ref: 'Issue #120',
+    title: 'docs: add React + Vite + Tailwind v4 starter guide',
     category: 'docs',
     labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/99',
+    url: 'https://github.com/SrivarsanK/Glide/issues/120',
     summary:
-      'Document wiring glideSourceStamping() alongside vue() in vite.config.ts and how Glide edits Vue 3 SFC templates with @vue/compiler-sfc.',
+      'Write docs/guides/react-vite-tailwind-v4.md covering glideSourceStamping() alongside react(), @theme token editing, and cn()/cva() scopes.',
+  },
+  {
+    number: 119,
+    ref: 'Issue #119',
+    title: 'feat(cli): add glide mcp status command to inspect agent configs and live server state',
+    category: 'agents',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/119',
+    summary:
+      'Add read-only glide mcp status [--project <dir>] [--json] diagnostics in packages/cli/src/mcp.ts showing configured agents and live server state.',
+  },
+  {
+    number: 117,
+    ref: 'Issue #117',
+    title: 'docs: add Glide Discord community links to issue templates, CONTRIBUTING.md, docs/README.md, and docs/COMMUNITY.md',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/117',
+    summary:
+      'Add the official Glide Discord link across issue chooser templates, CONTRIBUTING.md, docs/README.md, and docs/COMMUNITY.md.',
+  },
+  {
+    number: 116,
+    ref: 'Issue #116',
+    title: 'feat(scripts): add zero-dependency Discord release announcement script (notify-discord-release.mjs)',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/116',
+    summary:
+      'Create scripts/notify-discord-release.mjs to format a CHANGELOG.md entry and post release embeds to Discord #releases with unit tests.',
+  },
+  {
+    number: 115,
+    ref: 'Issue #115',
+    title: 'feat(scripts): add Discord 429 rate-limit handling, optional channels, and --dry-run to update-discord-stats.mjs',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/115',
+    summary:
+      'Add HTTP 429 Retry-After backoff, optional channel IDs, and --dry-run mode to scripts/update-discord-stats.mjs.',
   },
 ];
 
@@ -511,5 +651,5 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   ),
   totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
   openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
-  verifiedAt: '2026-12-13',
+  verifiedAt: '2026-12-15',
 };
