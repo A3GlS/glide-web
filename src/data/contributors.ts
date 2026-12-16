@@ -1,7 +1,7 @@
 // Verified contributor directory for glidesrc.com/contributors.
 // Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
 // .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
-// Last verified against GitHub API on 2026-12-15.
+// Last verified against GitHub API on 2026-12-16.
 
 export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
 
@@ -66,6 +66,7 @@ export interface ContributionCtaLink {
   id:
     | 'good-first-issues'
     | 'contributing'
+    | 'discord'
     | 'discussion-showcase'
     | 'discussion-requests'
     | 'security-policy';
@@ -73,7 +74,7 @@ export interface ContributionCtaLink {
   href: string;
   description: string;
   /** Matches PixelTileName in src/components/PixelTile.astro. */
-  tile: 'star' | 'github' | 'spark' | 'glide' | 'shield';
+  tile: 'star' | 'github' | 'discord' | 'spark' | 'glide' | 'shield';
   badge?: string;
 }
 
@@ -106,17 +107,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 944,
+    commitCount: 953,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '944 commits',
-        date: '2026-12-15',
+        ref: '953 commits',
+        date: '2026-12-16',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 85 Vitest suites.',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 88 Vitest suites (1,068 tests).',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -268,6 +269,51 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'atom2558',
+    name: 'atom2558',
+    role: 'Documentation Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/172835377?v=4&s=160',
+    profileUrl: 'https://github.com/atom2558',
+    sameAs: ['https://github.com/atom2558'],
+    bio: 'Authored Glide’s plain HTML + Vite starter guide, community help channels guide, and README showcase links.',
+    categories: ['docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 3,
+    contributions: [
+      {
+        title: 'Plain HTML + Vite starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/159',
+        ref: 'PR #159',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Authored docs/guides/html-starter.md covering framework-free Vite setup with glideSourceStamping(), first WATCH AST diff, and static HTML boundaries (closes #126).',
+      },
+      {
+        title: 'Community help channels guide & Discord links',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/158',
+        ref: 'PR #158',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added docs/COMMUNITY.md and wired Glide Discord and support channels across .github/ISSUE_TEMPLATE/config.yml, CONTRIBUTING.md, and docs/README.md (closes #117).',
+      },
+      {
+        title: 'Link Community Showcase and starter guides in README',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/156',
+        ref: 'PR #156',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Linked docs/SHOWCASE.md, framework starter guides, and Discussion #77 directly from the repository README.md.',
+      },
+    ],
+  },
+  {
     login: 'Cat441',
     name: 'Cat441',
     role: 'Docs & Agents Contributor',
@@ -334,6 +380,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '13 Dec 2026',
         summary:
           'Authored docs/guides/astro-starter.md (202 lines) showing glideSourceStamping() under vite.plugins in astro.config.mjs, automatic src/pages route discovery, and framework island boundaries, linked from docs/README.md and docs/INSTALL.md (closes #80).',
+      },
+    ],
+  },
+  {
+    login: 'Yuren0312',
+    name: 'Yuren0312',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/168316868?v=4&s=160',
+    profileUrl: 'https://github.com/Yuren0312',
+    sameAs: ['https://github.com/Yuren0312'],
+    bio: 'Added first-class SvelteKit meta-framework detection to Glide core.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Detect SvelteKit as a first-class meta-framework',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/155',
+        ref: 'PR #155',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added "sveltekit" to MetaFrameworkId in packages/core/src/types.ts, detected @sveltejs/kit in detectProjectMeta(), and updated route discovery with unit tests in src/__tests__/meta.test.ts (closes #124).',
       },
     ],
   },
@@ -473,14 +544,44 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 126,
-    ref: 'Issue #126',
-    title: 'docs: add plain HTML + Vite starter guide (docs/guides/html-starter.md)',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/126',
+    number: 152,
+    ref: 'Issue #152',
+    title: 'feat(cli): add -p / --port flag to set the editor port in resolveCliPorts()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/152',
     summary:
-      'Document framework-free plain .html setups using glideSourceStamping() in vite.config.ts, stampHTMLTemplate, and the HTML template adapter.',
+      'Support -p <port>, --port <port>, and --port=<port> in packages/cli/src/start.ts for a consistent cross-platform editor port flag.',
+  },
+  {
+    number: 151,
+    ref: 'Issue #151',
+    title: 'feat(core): add JSON and MDX language support to code-highlight.ts',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/151',
+    summary:
+      'Add .json/.jsonc and .mdx syntax highlighting in packages/core/src/code-highlight.ts for Glide’s read-only Code panel.',
+  },
+  {
+    number: 150,
+    ref: 'Issue #150',
+    title: 'feat(core): discover SvelteKit named-layout routes (+page@*.svelte) and Astro .html pages in listRoutes()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/150',
+    summary:
+      'Extend listRoutes() in packages/core/src/routes.ts to discover SvelteKit named-layout routes and Astro static .html pages.',
+  },
+  {
+    number: 149,
+    ref: 'Issue #149',
+    title: 'feat(core): support hwb() and color(srgb ...) in parseColor()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/149',
+    summary:
+      'Extend parseColor() in packages/core/src/tailwind-tokens.ts so CSS Color 4 hwb(...) and color(srgb ...) match project theme tokens.',
   },
   {
     number: 125,
@@ -491,16 +592,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/125',
     summary:
       'Add --dry-run and --json flags to packages/cli/src/installer.ts so developers and CI can preview skill folders and Cursor rules without writing to disk.',
-  },
-  {
-    number: 124,
-    ref: 'Issue #124',
-    title: 'feat(core): detect SvelteKit as a first-class MetaFrameworkId in detectProjectMeta()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/124',
-    summary:
-      'Add "sveltekit" to MetaFrameworkId in packages/core/src/types.ts and detect @sveltejs/kit directly in detectProjectMeta() instead of leaving metaFramework as "none".',
   },
   {
     number: 123,
@@ -531,16 +622,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/119',
     summary:
       'Add read-only glide mcp status [--project <dir>] [--json] diagnostics in packages/cli/src/mcp.ts showing configured agents and live server state.',
-  },
-  {
-    number: 117,
-    ref: 'Issue #117',
-    title: 'docs: add Glide Discord community links to issue templates, CONTRIBUTING.md, docs/README.md, and docs/COMMUNITY.md',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/117',
-    summary:
-      'Add the official Glide Discord link across issue chooser templates, CONTRIBUTING.md, docs/README.md, and docs/COMMUNITY.md.',
   },
   {
     number: 116,
@@ -631,6 +712,15 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     tile: 'github',
   },
   {
+    id: 'discord',
+    label: 'Join Glide Discord',
+    href: 'https://discord.gg/P46f5ugPxv',
+    description:
+      'Ask setup questions, coordinate on good first issues, and share before-and-after canvas edits with maintainers.',
+    tile: 'discord',
+    badge: 'Community',
+  },
+  {
     id: 'discussion-showcase',
     label: 'Show what you edited (#77)',
     href: 'https://github.com/SrivarsanK/Glide/discussions/77',
@@ -666,5 +756,5 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   ),
   totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
   openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
-  verifiedAt: '2026-12-15',
+  verifiedAt: '2026-12-16',
 };
