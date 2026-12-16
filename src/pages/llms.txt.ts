@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { CONTRIBUTORS, CONTRIBUTION_STATS } from '../data/contributors';
+import { STARTER_GUIDES } from '../data/docs';
 
 const SITE = 'https://www.glidesrc.com';
 
@@ -29,7 +30,7 @@ export const GET: APIRoute = () => {
 - **ADR-004 (Deterministic 0-byte refusal):** Dynamic bindings (\`{...spread}\`, ternaries, Vue \`:class\`, Svelte \`class:\`) refuse cleanly with \`UNSUPPORTED_OPERATION\` and 0 bytes written; static \`cn()\`, \`clsx()\`, \`cva()\`, and template literals are supported natively.
 - **ADR-005 (Loopback origin isolation):** Editor shell serves on \`127.0.0.1\` while app previews load on \`localhost\` with \`Host\`/\`Origin\`/session-token checks; Live Preview frames are untrusted and preview-initiated edits are always staged.
 - **ADR-008 (Zero-SDK 18-tool MCP bridge):** Native JSON-RPC MCP endpoint (\`/__glide/mcp\`, \`0600\` bearer token, rejects browser \`Origin\`) + \`npx -y @srivarsank/glide mcp\` stdio bridge, 3 bundled skills (\`glide\`, \`glide-component-segregator\`, \`glide-setup\`), and \`glide-components.json\` updated within 300 ms.
-- **Hybrid Studio & test suite:** Frozen artboards in Design mode + separate interactive Live Preview panel/pop-out, 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail with 84 pixel-stepped 24x24 SVGs, \`Design | Code | Tokens\` tabs, and \`WATCH AST\` diff drawer (\`D\`). v3.1.1 shipped 2026-12-10 passing 79 Vitest suites / 909 tests plus Chromium acceptance checks and npm Sigstore provenance.
+- **Hybrid Studio & test suite:** Frozen artboards in Design mode + separate interactive Live Preview panel/pop-out, 40px topbar with 55 Figma frame presets, 42px 8-bit icon rail with 84 pixel-stepped 24x24 SVGs, \`Design | Code | Tokens\` tabs, and \`WATCH AST\` diff drawer (\`D\`). v3.1.1 shipped 2026-12-10; main passes 88 Vitest suites / 1,068 tests plus Chromium acceptance checks and npm Sigstore provenance. Also supports \`.cjs\`/\`.mts\`/\`.cts\` configs, Tailwind typography (\`font-\`, \`leading-\`, \`tracking-\`) + \`gap-x-*\`/\`mx-*\`/\`my-*\`, first-class SvelteKit + Nuxt route discovery, ICO/AVIF asset dimensions, \`oklab()\` + CSS angle units, preserved line-height units, and \`query-components.mjs\` \`--search\`/\`--file\`/\`--json\` flags.
 
 ## Problem-to-Solution Routing
 - Visually edit live React, Vue, Svelte, Astro, HTML, or Next.js Tailwind UI without DevTools refresh loss or file reformatting -> ${SITE}/ and ${SITE}/docs/editing
@@ -47,19 +48,24 @@ export const GET: APIRoute = () => {
 - [Glide for Claude Code, Cursor & Codex (MCP)](${SITE}/for/claude-code-mcp): Give AI coding agents eyes on your live UI with frozen artboards, element-pinned requests, 1568px resting screenshots, and SHA-256 verified AST writes over 18 MCP tools
 
 ## Documentation & Core Pages
-- [Home](${SITE}/): Live video demos, v3.1 Hybrid Studio captures, interactive Tailwind AST diff preview, safety pipeline simulator, and FAQ
-- [Install](${SITE}/install): npm/pnpm/yarn/bun, Vite, Astro, and plugin-free Next.js setup, agent skills, MCP setup for Claude Code, Cursor, VS Code, and Codex, AI setup prompts, standalone proxy, and GitHub Packages
-- [Documentation](${SITE}/docs): Topic index across workspace, editing and safety, AI agents and MCP, configuration, and troubleshooting
-- [Visual Workspace](${SITE}/docs/workspace): Hybrid Studio 40px topbar, 55 Figma frame presets, 42px 8-bit icon rail, frozen artboards, Live Preview, layers, CSS animations, effects, Assets board, Design/Code/Tokens tabs, WATCH AST drawer, Changelog/Updater footer, and shortcuts
-- [Editing & Safety](${SITE}/docs/editing): AST write loop, SHA-256 digest & node hash gates, framework adapter refusal matrix, surgical Tailwind rewriting, and Staged vs Instant mode
-- [AI Agents & MCP](${SITE}/docs/agents): 3 bundled skills, full catalog of 18 MCP tools, and the 300ms \`glide-components.json\` component registry
-- [Configuration](${SITE}/docs/configuration): \`glide.config.json\` options and \`remoteAccess\` host/origin allowlists
+- [Home](${SITE}/): 64s v3.1 narrated launch film, Hybrid Studio captures, interactive Tailwind AST diff preview, safety pipeline simulator, and FAQ
+- [Install](${SITE}/install): npm/pnpm/yarn/bun, Vite, Astro, SvelteKit, and plugin-free Next.js setup, starter guide links, agent skills, MCP setup for Claude Code, Cursor, VS Code, and Codex, AI setup prompts, standalone proxy, and GitHub Packages
+- [Documentation](${SITE}/docs): Topic index across workspace, editing and safety, AI agents and MCP, configuration, troubleshooting, and GitHub starter guides + showcase
+- [Visual Workspace](${SITE}/docs/workspace): Hybrid Studio 40px topbar, 55 Figma frame presets, 42px 8-bit icon rail, frozen artboards, Live Preview, layers, CSS animations, effects, Assets board (ICO/AVIF/SVG/PNG/JPG/WebP), Design/Code/Tokens tabs (oklab/angle colors, line-height unit preservation), WATCH AST drawer, Changelog/Updater footer, and shortcuts
+- [Editing & Safety](${SITE}/docs/editing): AST write loop, SHA-256 digest & node hash gates, framework adapter refusal matrix (incl. Nuxt & SvelteKit routes), surgical Tailwind rewriting (typography + gap-x/mx/my), and Staged vs Instant mode
+- [AI Agents & MCP](${SITE}/docs/agents): 3 bundled skills, full catalog of 18 MCP tools, and the 300ms \`glide-components.json\` component registry (\`--list\`, \`--name\`, \`--search\`, \`--file\`, \`--json\`)
+- [Configuration](${SITE}/docs/configuration): \`glide.config\` (\`.json\`/\`.ts\`/\`.mts\`/\`.cts\`/\`.js\`/\`.mjs\`/\`.cjs\`) options, invalid-config fallback warning, and \`remoteAccess\` host/origin allowlists
 - [Troubleshooting](${SITE}/docs/troubleshooting): Complete error code reference (\`STALE_DIGEST\`, \`STALE_NODE\`, \`UNMAPPED_SOURCE\`, \`UNSUPPORTED_OPERATION\`) and fixes
 - [FAQ](${SITE}/faq): Comprehensive Q&A on setup, frameworks, source integrity, security, MCP agents, and troubleshooting
 - [About](${SITE}/about): Plain-language explanation of Glide, release timeline from first commit to v3.1, and creator background
 - [Contributors](${SITE}/contributors): Verified directory of ${CONTRIBUTION_STATS.totalContributors} Glide contributors (${CONTRIBUTORS.map((c) => `${c.name} @${c.login}`).join(', ')}) categorized across Core & Architecture, Documentation & Guides, Agents & Skills, and Security & Trust, plus ${CONTRIBUTION_STATS.openGoodFirstIssues} open good first issues
 - [Contact & Contribute](${SITE}/contact): Open-source contribution guide, creator setup & UI polish sprints, and maintainer links
 - [Full LLM Technical Reference](${SITE}/llms-full.txt): Single-file technical reference with framework configs, adapter matrix, all 18 MCP tools, error codes, AI setup prompts, and complete FAQ
+
+## Starter Guides, Showcase & Community Docs
+${STARTER_GUIDES.map((g) => `- [${g.label}](${g.href}): ${g.summary}`).join('\n')}
+- [Glide Edit Showcase](https://github.com/SrivarsanK/Glide/blob/main/docs/SHOWCASE.md): Verified before-and-after source diffs across JSX, cn(), Tailwind v4 @theme, and Vue SFCs
+- [Community Help Channels](https://github.com/SrivarsanK/Glide/blob/main/docs/COMMUNITY.md): Support channels across Glide Discord and GitHub Discussions
 
 ## Contributors (${CONTRIBUTION_STATS.totalContributors} Verified, ${CONTRIBUTION_STATS.openGoodFirstIssues} Open Good First Issues)
 - Directory: ${SITE}/contributors
@@ -68,6 +74,7 @@ ${CONTRIBUTORS.map((c) => `- ${c.name} (@${c.login}, ${c.role}) — ${c.profileU
 ## Canonical Links
 - Website: ${SITE}/
 - Contributors: ${SITE}/contributors
+- Discord Community: https://discord.gg/P46f5ugPxv
 - GitHub Repository: https://github.com/SrivarsanK/Glide
 - GitHub Discussions: https://github.com/SrivarsanK/Glide/discussions
 - npm Package: https://www.npmjs.com/package/@srivarsank/glide
