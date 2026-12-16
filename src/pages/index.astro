@@ -37,13 +37,13 @@ const HOME_GRAPH = [
   {
     '@type': 'VideoObject',
     '@id': `${SITE}/#intro-video`,
-    name: 'Glide: Mockup to Live Source in 10 Seconds',
+    name: 'Glide v3.1 Launch Film: Edit Live Pages, Ship Real Source',
     description:
-      'Watch Glide edit a live Vite page visually and write atomic Tailwind and AST diffs directly into source code.',
-    thumbnailUrl: `${SITE}/media/glide-intro-poster.jpg`,
-    contentUrl: `${SITE}/media/glide-intro.mp4`,
-    uploadDate: '2026-11-28T15:08:00Z',
-    duration: 'PT10S',
+      '64-second narrated launch film showing Glide v3.1 Hybrid Studio editing live pages visually, writing splice-only AST diffs to source, and pairing with coding agents over 18 MCP tools.',
+    thumbnailUrl: `${SITE}/media/glide-launch-v311-poster.jpg`,
+    contentUrl: `${SITE}/media/glide-launch-v311.mp4`,
+    uploadDate: '2026-12-16T00:00:00Z',
+    duration: 'PT1M4S',
     publisher: { '@id': `${SITE}/#org` },
   },
   {
@@ -199,7 +199,7 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 aria-selected="true"
                 tabindex="0"
               >
-                Intro film
+                Launch film
               </button>
               <button
                 class="stage-btn"
@@ -227,9 +227,9 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
           <div data-hero-panel="intro" data-video-stage>
             <div class="video-viewport">
               <video
-                src="/media/glide-intro.mp4"
-                poster="/media/glide-intro-poster.jpg"
-                aria-label="Glide 10-second intro film showing live visual editing writing straight into source code"
+                src="/media/glide-launch-v311.mp4"
+                poster="/media/glide-launch-v311-poster.jpg"
+                aria-label="Glide v3.1 64-second narrated launch film showing frozen artboards, live AST diffs, and 18 MCP tools"
                 width="1280"
                 height="720"
                 autoplay
@@ -240,8 +240,16 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
               ></video>
             </div>
             <div class="stage-toolbar">
-              <span class="diff-pane__note">Mockup to live source in 10&nbsp;s</span>
+              <span class="diff-pane__note">v3.1 launch film · 1:04</span>
               <div class="stage-controls">
+                <button class="stage-btn stage-btn--sound" type="button" data-video-mute aria-pressed="false" aria-label="Unmute launch film" title="Turn sound on">
+                  <svg class="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-off" /></svg>
+                  <svg class="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-on" /></svg>
+                  <span data-mute-label>Sound</span>
+                </button>
+                <button class="stage-btn stage-btn--icon" type="button" data-video-restart aria-label="Restart video" title="Restart">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-restart" /></svg>
+                </button>
                 <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
                   <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-pause" /></svg>
                   <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-play" /></svg>

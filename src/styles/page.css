@@ -2193,6 +2193,36 @@ html.nav-drawer-open {
   display: none;
 }
 
+.stage-btn--sound {
+  min-height: 40px;
+  padding: 0 12px;
+  gap: 6px;
+  border-color: var(--color-rule);
+  background: var(--color-paper-2);
+  font-size: var(--text-xs);
+}
+
+.stage-btn--sound:hover {
+  border-color: var(--color-accent);
+  background: var(--color-paper-3);
+}
+
+.stage-btn--sound .icon-vol-off {
+  display: block;
+}
+
+.stage-btn--sound .icon-vol-on {
+  display: none;
+}
+
+.stage-btn--sound[aria-pressed="true"] .icon-vol-on {
+  display: block;
+}
+
+.stage-btn--sound[aria-pressed="true"] .icon-vol-off {
+  display: none;
+}
+
 .video-viewport {
   position: relative;
   width: 100%;

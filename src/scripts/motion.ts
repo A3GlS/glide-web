@@ -553,10 +553,14 @@ function initVideoPlayers() {
   document.querySelectorAll<HTMLElement>('[data-video-stage]').forEach((stage) => {
     const video = stage.querySelector<HTMLVideoElement>('video');
     const toggleBtn = stage.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    const muteBtn = stage.querySelector<HTMLButtonElement>('[data-video-mute]');
+    const muteLabel = muteBtn?.querySelector<HTMLElement>('[data-mute-label]');
+    const restartBtn = stage.querySelector<HTMLButtonElement>('[data-video-restart]');
     if (!video) return;
 
     let userPaused = reduced;
     let inView = false;
+    let hasUnmutedOnce = false;
 
     const syncButtons = () => {
       if (toggleBtn) {
@@ -564,6 +568,13 @@ function initVideoPlayers() {
         toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
         toggleBtn.setAttribute('title', playing ? 'Pause' : 'Play');
+      }
+      if (muteBtn) {
+        const unmuted = !video.muted;
+        muteBtn.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video');
+        muteBtn.setAttribute('title', unmuted ? 'Mute' : 'Turn sound on');
+        if (muteLabel) muteLabel.textContent = unmuted ? 'Sound on' : 'Sound';
       }
     };
 
@@ -591,8 +602,29 @@ function initVideoPlayers() {
       syncButtons();
     });
 
+    muteBtn?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        if (!hasUnmutedOnce && video.currentTime > 4) {
+          video.currentTime = 0;
+        }
+        hasUnmutedOnce = true;
+        userPaused = false;
+        video.play().catch(() => {});
+      }
+      syncButtons();
+    });
+
+    restartBtn?.addEventListener('click', () => {
+      video.currentTime = 0;
+      userPaused = false;
+      video.play().catch(() => {});
+      syncButtons();
+    });
+
     video.addEventListener('play', syncButtons);
     video.addEventListener('pause', syncButtons);
+    video.addEventListener('volumechange', syncButtons);
 
     // Off-screen pause for GPU/battery savings (Gate 18)
     const io = new IntersectionObserver(
