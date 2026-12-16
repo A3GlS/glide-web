@@ -224,8 +224,8 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
             </div>
           </div>
 
-          <div data-hero-panel="intro" data-video-stage>
-            <div class="video-viewport">
+          <div data-hero-panel="intro" data-video-stage data-video-duration="64" data-playing="true">
+            <div class="video-viewport video-viewport--interactive" data-video-surface>
               <video
                 src="/media/glide-launch-v311.mp4"
                 poster="/media/glide-launch-v311-poster.jpg"
@@ -238,22 +238,59 @@ const HERO_DEFAULT_JSX = `<section className="mx-auto max-w-3xl">
                 playsinline
                 preload="metadata"
               ></video>
+              <span class="video-surface-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24"><use href="#glide-play" /></svg>
+              </span>
             </div>
-            <div class="stage-toolbar">
-              <span class="diff-pane__note">v3.1 launch film · 1:04</span>
-              <div class="stage-controls">
-                <button class="stage-btn stage-btn--sound" type="button" data-video-mute aria-pressed="false" aria-label="Unmute launch film" title="Turn sound on">
-                  <svg class="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-off" /></svg>
-                  <svg class="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-on" /></svg>
-                  <span data-mute-label>Sound</span>
-                </button>
-                <button class="stage-btn stage-btn--icon" type="button" data-video-restart aria-label="Restart video" title="Restart">
-                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-restart" /></svg>
-                </button>
-                <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
-                  <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-pause" /></svg>
-                  <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-play" /></svg>
-                </button>
+            <div class="hero-player-bar">
+              <div class="hero-player-seek">
+                <input
+                  class="video-seek"
+                  type="range"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="0"
+                  data-video-seek
+                  aria-label="Seek launch film"
+                  aria-valuetext="0:00 of 1:04"
+                />
+              </div>
+              <div class="hero-player-controls">
+                <div class="hero-player-group">
+                  <button class="stage-btn stage-btn--icon" type="button" data-video-toggle aria-pressed="true" aria-label="Pause video" title="Pause">
+                    <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-pause" /></svg>
+                    <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-play" /></svg>
+                  </button>
+                  <button class="stage-btn stage-btn--icon" type="button" data-video-restart aria-label="Restart video" title="Restart">
+                    <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-restart" /></svg>
+                  </button>
+                  <button class="stage-btn stage-btn--sound" type="button" data-video-mute aria-pressed="false" aria-label="Unmute launch film" title="Turn sound on">
+                    <svg class="icon-vol-off" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-off" /></svg>
+                    <svg class="icon-vol-on" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-volume-on" /></svg>
+                    <span data-mute-label>Sound</span>
+                  </button>
+                  <input
+                    class="video-volume"
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value="0"
+                    data-video-volume
+                    aria-label="Volume"
+                  />
+                  <span class="video-time" data-video-time>0:00 / 1:04</span>
+                </div>
+                <div class="hero-player-group hero-player-group--end">
+                  <button class="stage-btn stage-btn--speed" type="button" data-video-speed aria-pressed="false" aria-label="Playback speed 1x" title="Playback speed">
+                    1×
+                  </button>
+                  <button class="stage-btn stage-btn--icon stage-btn--fs" type="button" data-video-fullscreen aria-pressed="false" aria-label="Enter fullscreen" title="Fullscreen">
+                    <svg class="icon-fs-enter" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-fullscreen-enter" /></svg>
+                    <svg class="icon-fs-exit" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#glide-fullscreen-exit" /></svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>

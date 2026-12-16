@@ -547,8 +547,23 @@ function initFaqPageMotion() {
 /* --------------------------------------------------------------------------
  * 4. Video Stage Controls (WCAG 2.2.2 + Gate 18: pause/play icon, viewport sync)
  * -------------------------------------------------------------------------- */
+function formatVideoClock(sec: number): string {
+  const clamped = Math.max(0, Math.floor(sec));
+  const mins = Math.floor(clamped / 60);
+  const rem = clamped % 60;
+  return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
+}
+
+type FullscreenEl = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+type FullscreenDoc = Document & {
+  webkitFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => Promise<void> | void;
+};
+type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
 function initVideoPlayers() {
   const reduced = prefersReduced();
+  const speeds = [1, 1.25, 1.5, 2];
 
   document.querySelectorAll<HTMLElement>('[data-video-stage]').forEach((stage) => {
     const video = stage.querySelector<HTMLVideoElement>('video');
@@ -556,26 +571,152 @@ function initVideoPlayers() {
     const muteBtn = stage.querySelector<HTMLButtonElement>('[data-video-mute]');
     const muteLabel = muteBtn?.querySelector<HTMLElement>('[data-mute-label]');
     const restartBtn = stage.querySelector<HTMLButtonElement>('[data-video-restart]');
+    const seekInput = stage.querySelector<HTMLInputElement>('[data-video-seek]');
+    const timeEl = stage.querySelector<HTMLElement>('[data-video-time]');
+    const volumeInput = stage.querySelector<HTMLInputElement>('[data-video-volume]');
+    const speedBtn = stage.querySelector<HTMLButtonElement>('[data-video-speed]');
+    const fullscreenBtn = stage.querySelector<HTMLButtonElement>('[data-video-fullscreen]');
+    const surfaceEl = stage.querySelector<HTMLElement>('[data-video-surface]');
     if (!video) return;
 
     let userPaused = reduced;
     let inView = false;
     let hasUnmutedOnce = false;
+    let lastVolume = 1;
+    let isScrubbing = false;
+    let rafId = 0;
+    let lastTimeText = '';
+    let lastValueText = '';
+    let lastSeekPct = '';
+    let lastBufPct = '';
+    const hasProgressUI = Boolean(seekInput || timeEl);
+
+    const getDuration = () =>
+      Number.isFinite(video.duration) && video.duration > 0
+        ? video.duration
+        : Number(stage.dataset.videoDuration || '0');
+
+    const getBufferedRatio = (duration: number, current: number) => {
+      if (duration <= 0 || video.buffered.length === 0) return 0;
+      let bufEnd = 0;
+      for (let i = 0; i < video.buffered.length; i++) {
+        const start = video.buffered.start(i);
+        const end = video.buffered.end(i);
+        if (current >= start - 0.5 && current <= end + 0.5) {
+          bufEnd = Math.max(bufEnd, end);
+        }
+      }
+      if (bufEnd === 0) {
+        bufEnd = video.buffered.end(video.buffered.length - 1);
+      }
+      return Math.max(0, Math.min(1, bufEnd / duration));
+    };
+
+    const syncProgress = (force = false) => {
+      if (!hasProgressUI) return;
+      const duration = getDuration();
+      const current =
+        isScrubbing && seekInput && !force
+          ? (Number(seekInput.value) / 1000) * duration
+          : video.currentTime || 0;
+      const ratio = duration > 0 ? Math.max(0, Math.min(1, current / duration)) : 0;
+      const seekPct = `${(ratio * 100).toFixed(2)}%`;
+      const bufPct = `${(Math.max(ratio, getBufferedRatio(duration, current)) * 100).toFixed(2)}%`;
+
+      if (seekInput) {
+        if (!isScrubbing || force) {
+          const sliderVal = String(Math.round(ratio * 1000));
+          if (seekInput.value !== sliderVal) seekInput.value = sliderVal;
+        }
+        if (seekPct !== lastSeekPct) {
+          lastSeekPct = seekPct;
+          seekInput.style.setProperty('--seek-pct', seekPct);
+        }
+        if (bufPct !== lastBufPct) {
+          lastBufPct = bufPct;
+          seekInput.style.setProperty('--buf-pct', bufPct);
+        }
+        const valueText =
+          duration > 0
+            ? `${formatVideoClock(current)} of ${formatVideoClock(duration)}`
+            : formatVideoClock(current);
+        if (valueText !== lastValueText) {
+          lastValueText = valueText;
+          seekInput.setAttribute('aria-valuetext', valueText);
+        }
+      }
+
+      if (timeEl) {
+        const timeText =
+          duration > 0
+            ? `${formatVideoClock(current)} / ${formatVideoClock(duration)}`
+            : formatVideoClock(current);
+        if (timeText !== lastTimeText) {
+          lastTimeText = timeText;
+          timeEl.textContent = timeText;
+        }
+      }
+    };
 
     const syncButtons = () => {
+      const playing = !video.paused && !video.ended;
+      stage.dataset.playing = playing ? 'true' : 'false';
+
       if (toggleBtn) {
-        const playing = !video.paused && !video.ended;
         toggleBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
         toggleBtn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
         toggleBtn.setAttribute('title', playing ? 'Pause' : 'Play');
       }
+      const unmuted = !video.muted && video.volume > 0;
       if (muteBtn) {
-        const unmuted = !video.muted;
         muteBtn.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
         muteBtn.setAttribute('aria-label', unmuted ? 'Mute video' : 'Unmute video');
         muteBtn.setAttribute('title', unmuted ? 'Mute' : 'Turn sound on');
         if (muteLabel) muteLabel.textContent = unmuted ? 'Sound on' : 'Sound';
       }
+      if (volumeInput) {
+        const effectiveVol = video.muted ? 0 : video.volume;
+        const nextVol = String(Number(effectiveVol.toFixed(2)));
+        if (volumeInput.value !== nextVol) volumeInput.value = nextVol;
+        volumeInput.style.setProperty('--vol-pct', `${Math.round(effectiveVol * 100)}%`);
+      }
+      if (speedBtn) {
+        const rate = Number(video.playbackRate || 1);
+        const label = `${rate}×`;
+        if (speedBtn.textContent?.trim() !== label) speedBtn.textContent = label;
+        speedBtn.setAttribute('aria-pressed', rate !== 1 ? 'true' : 'false');
+        speedBtn.setAttribute('aria-label', `Playback speed ${rate}x`);
+      }
+      if (fullscreenBtn) {
+        const fsDoc = document as FullscreenDoc;
+        const fsActive = fsDoc.fullscreenElement === stage || fsDoc.webkitFullscreenElement === stage;
+        fullscreenBtn.setAttribute('aria-pressed', fsActive ? 'true' : 'false');
+        fullscreenBtn.setAttribute('aria-label', fsActive ? 'Exit fullscreen' : 'Enter fullscreen');
+        fullscreenBtn.setAttribute('title', fsActive ? 'Exit fullscreen' : 'Fullscreen');
+      }
+    };
+
+    const tickProgress = () => {
+      syncProgress(false);
+      if (hasProgressUI && !video.paused && !video.ended) {
+        rafId = window.requestAnimationFrame(tickProgress);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startProgressRaf = () => {
+      if (hasProgressUI && !rafId) {
+        rafId = window.requestAnimationFrame(tickProgress);
+      }
+    };
+
+    const stopProgressRaf = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      syncProgress(true);
     };
 
     const syncPlayState = () => {
@@ -587,12 +728,7 @@ function initVideoPlayers() {
       syncButtons();
     };
 
-    if (reduced) {
-      video.removeAttribute('autoplay');
-      video.pause();
-    }
-
-    toggleBtn?.addEventListener('click', () => {
+    const togglePlay = () => {
       userPaused = !video.paused;
       if (userPaused) {
         video.pause();
@@ -600,31 +736,164 @@ function initVideoPlayers() {
         video.play().catch(() => {});
       }
       syncButtons();
-    });
+    };
 
-    muteBtn?.addEventListener('click', () => {
-      video.muted = !video.muted;
-      if (!video.muted) {
+    const toggleMute = () => {
+      if (video.muted || video.volume === 0) {
+        video.volume = lastVolume > 0 ? lastVolume : 1;
+        video.muted = false;
         if (!hasUnmutedOnce && video.currentTime > 4) {
           video.currentTime = 0;
         }
         hasUnmutedOnce = true;
         userPaused = false;
         video.play().catch(() => {});
+      } else {
+        if (video.volume > 0) lastVolume = video.volume;
+        video.muted = true;
       }
       syncButtons();
+    };
+
+    const toggleFullscreen = () => {
+      const fsDoc = document as FullscreenDoc;
+      const fsActive = Boolean(fsDoc.fullscreenElement || fsDoc.webkitFullscreenElement);
+      if (fsActive) {
+        if (fsDoc.exitFullscreen) fsDoc.exitFullscreen().catch(() => {});
+        else fsDoc.webkitExitFullscreen?.();
+        return;
+      }
+      const fsStage = stage as FullscreenEl;
+      if (fsStage.requestFullscreen) {
+        fsStage.requestFullscreen().catch(() => {});
+      } else if (fsStage.webkitRequestFullscreen) {
+        fsStage.webkitRequestFullscreen();
+      } else {
+        const fsVideo = video as FullscreenVideo;
+        fsVideo.webkitEnterFullscreen?.();
+      }
+    };
+
+    if (reduced) {
+      video.removeAttribute('autoplay');
+      video.pause();
+    }
+
+    toggleBtn?.addEventListener('click', togglePlay);
+    surfaceEl?.addEventListener('click', togglePlay);
+    surfaceEl?.addEventListener('dblclick', () => {
+      if (fullscreenBtn) toggleFullscreen();
     });
+    muteBtn?.addEventListener('click', toggleMute);
 
     restartBtn?.addEventListener('click', () => {
       video.currentTime = 0;
       userPaused = false;
       video.play().catch(() => {});
       syncButtons();
+      syncProgress(true);
     });
 
-    video.addEventListener('play', syncButtons);
-    video.addEventListener('pause', syncButtons);
+    if (seekInput) {
+      const endScrub = () => {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        syncProgress(true);
+      };
+      seekInput.addEventListener('pointerdown', () => {
+        isScrubbing = true;
+      });
+      seekInput.addEventListener('input', () => {
+        const duration = getDuration();
+        const ratio = Math.max(0, Math.min(1, Number(seekInput.value) / 1000));
+        if (duration > 0) {
+          video.currentTime = ratio * duration;
+        }
+        syncProgress(false);
+      });
+      seekInput.addEventListener('change', endScrub);
+      window.addEventListener('pointerup', endScrub);
+      window.addEventListener('pointercancel', endScrub);
+    }
+
+    volumeInput?.addEventListener('input', () => {
+      const val = Math.max(0, Math.min(1, Number(volumeInput.value)));
+      video.volume = val;
+      if (val === 0) {
+        video.muted = true;
+      } else {
+        lastVolume = val;
+        video.muted = false;
+        hasUnmutedOnce = true;
+      }
+      syncButtons();
+    });
+
+    speedBtn?.addEventListener('click', () => {
+      const idx = speeds.findIndex((s) => Math.abs(s - video.playbackRate) < 0.01);
+      video.playbackRate = speeds[(idx + 1) % speeds.length];
+      syncButtons();
+    });
+
+    if (fullscreenBtn) {
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', syncButtons);
+      document.addEventListener('webkitfullscreenchange', syncButtons);
+    }
+
+    if (seekInput) {
+      stage.addEventListener('keydown', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        const target = event.target as HTMLElement | null;
+        const isInput =
+          target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable;
+        const key = event.key.toLowerCase();
+        if (key === 'm') {
+          event.preventDefault();
+          toggleMute();
+        } else if (key === 'f' && fullscreenBtn) {
+          event.preventDefault();
+          toggleFullscreen();
+        } else if (key === 'k') {
+          event.preventDefault();
+          togglePlay();
+        } else if (!isInput && (event.key === 'ArrowLeft' || key === 'j')) {
+          event.preventDefault();
+          const duration = getDuration();
+          const nextTime = Math.max(0, (video.currentTime || 0) - 5);
+          video.currentTime = duration > 0 ? Math.min(duration, nextTime) : nextTime;
+          syncProgress(true);
+        } else if (!isInput && (event.key === 'ArrowRight' || key === 'l')) {
+          event.preventDefault();
+          const duration = getDuration();
+          const nextTime = (video.currentTime || 0) + 5;
+          video.currentTime = duration > 0 ? Math.min(duration, nextTime) : nextTime;
+          syncProgress(true);
+        }
+      });
+    }
+
+    video.addEventListener('play', () => {
+      syncButtons();
+      startProgressRaf();
+    });
+    video.addEventListener('pause', () => {
+      syncButtons();
+      stopProgressRaf();
+    });
+    video.addEventListener('ended', () => {
+      syncButtons();
+      stopProgressRaf();
+    });
     video.addEventListener('volumechange', syncButtons);
+    video.addEventListener('ratechange', syncButtons);
+    if (hasProgressUI) {
+      video.addEventListener('timeupdate', () => syncProgress(false));
+      video.addEventListener('seeked', () => syncProgress(true));
+      video.addEventListener('loadedmetadata', () => syncProgress(true));
+      video.addEventListener('durationchange', () => syncProgress(true));
+      video.addEventListener('progress', () => syncProgress(false));
+    }
 
     // Off-screen pause for GPU/battery savings (Gate 18)
     const io = new IntersectionObserver(
@@ -637,6 +906,10 @@ function initVideoPlayers() {
     io.observe(stage);
 
     syncButtons();
+    syncProgress(true);
+    if (hasProgressUI && !video.paused && !video.ended) {
+      startProgressRaf();
+    }
   });
 
   // Hero stage mode switcher: Intro Film <-> Live Edit <-> Static Editor Capture
@@ -703,13 +976,6 @@ function initVideoPlayers() {
       };
     });
 
-    const formatClock = (sec: number) => {
-      const clamped = Math.max(0, Math.floor(sec));
-      const mins = Math.floor(clamped / 60);
-      const rem = clamped % 60;
-      return `${mins}:${rem < 10 ? '0' : ''}${rem}`;
-    };
-
     let currentActiveIdx = 0;
     let renderedIdx = -1;
 
@@ -757,7 +1023,7 @@ function initVideoPlayers() {
     const syncTimeline = (forceDiffAnim = false) => {
       const duration = Number.isFinite(chapterVideo.duration) && chapterVideo.duration > 0 ? chapterVideo.duration : 24.5;
       const t = chapterVideo.currentTime || 0;
-      const clock = `${formatClock(t)} / ${formatClock(duration)}`;
+      const clock = `${formatVideoClock(t)} / ${formatVideoClock(duration)}`;
       if (clockEl && clockEl.textContent !== clock) {
         clockEl.textContent = clock;
       }
