@@ -77,10 +77,17 @@ export interface StarterGuideLink {
   label: string;
   href: string;
   summary: string;
-  tile: 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'mcp';
+  tile: 'react' | 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'mcp';
 }
 
 export const STARTER_GUIDES: StarterGuideLink[] = [
+  {
+    id: 'react',
+    label: 'React + Vite + Tailwind v4 starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/react-vite-starter.md',
+    summary: 'Wire glideSourceStamping() beside react(), make static and cn() JSX edits, edit @theme tokens, and check JSX boundaries.',
+    tile: 'react',
+  },
   {
     id: 'nextjs',
     label: 'Next.js + Tailwind v4 quick-test guide',
@@ -225,13 +232,13 @@ export const ADAPTER_SPECS = [
     framework: 'Svelte (.svelte)',
     engine: 'svelte/compiler (re-parsed after every edit)',
     supported:
-      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move, with first-class SvelteKit detection and automatic src/routes/**/+page.svelte discovery.',
+      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move, with first-class SvelteKit detection and automatic src/routes/**/+page.svelte and +page@*.svelte route discovery.',
     refused: 'Dynamic class="a {b}", {...spread}, styling component tags (<Card>), moves across {#each}/{#await}, group, duplicate, paste, pasteboard.',
   },
   {
     framework: 'Astro (.astro)',
     engine: 'Exact-position opening tag scanner',
-    supported: 'Static class, static style, pure literal text, static attributes, retag, plus insert, delete, and move. Frontmatter, <script>, and <style> stay intact.',
+    supported: 'Static class, static style, pure literal text, static attributes, retag, plus insert, delete, and move, with automatic src/pages discovery for .astro, .md, .mdx, and .html pages. Frontmatter, <script>, and <style> stay intact.',
     refused: 'class:list, class={...}, style={{...}}, set:html, {...spread}, Astro expressions, styling components, group, duplicate, paste, pasteboard.',
   },
   {

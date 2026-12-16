@@ -218,9 +218,9 @@ export const HUB_PROOFS: ProofCallout[] = [
   {
     code: 'VERIFIED CI',
     label: 'Apache-2.0 & local-only',
-    metric: '1,068 tests · 0 prod bytes',
+    metric: '1,137 tests · 0 prod bytes',
     detail:
-      'Main passes 88 suites (1,068 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
+      'Main passes 89 suites (1,137 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
     tone: 'neutral',
   },
 ];

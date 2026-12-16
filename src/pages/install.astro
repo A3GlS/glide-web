@@ -133,7 +133,8 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE, STARTE
         <p class="docs-prose">
           Pick your stack and click anywhere in the code block to copy the exact Vite, Astro, or
           Next.js standalone setup. SvelteKit projects use <code>sveltekit()</code> from{' '}
-          <code>@sveltejs/kit/vite</code> with automatic <code>+page.svelte</code> route discovery;
+          <code>@sveltejs/kit/vite</code> with automatic <code>+page.svelte</code> and{' '}
+          <code>+page@*.svelte</code> route discovery;
           Next.js dev servers work without a Vite plugin using React owner stacks and dev source maps;
           Vue, Svelte, Astro, and production builds require <code>glideSourceStamping()</code>.
         </p>
@@ -429,6 +430,15 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE, STARTE
           >
             <span class="cmd-copy-row__code">npx @srivarsank/glide 4321</span>
             <span class="cmd-copy-row__tag" data-copy-state>Target custom port</span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npx @srivarsank/glide -p 7778 5173"
+            data-copy-label="npx @srivarsank/glide -p 7778 5173"
+          >
+            <span class="cmd-copy-row__code">npx @srivarsank/glide -p 7778 5173</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Custom editor + target port</span>
           </button>
         </div>
 
