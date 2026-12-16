@@ -55,10 +55,12 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
           <div class="docs-card">
             <h3>Design, Code &amp; Tokens Inspector</h3>
             <p>
-              Switch the right sidebar across three tabs: <strong>Design</strong> for visual styles, authored props,
-              layout, interactions, and effects; read-only <strong>Code</strong> (<code>Ctrl+Alt+C</code>) scrolled to the
-              exact selected span with Copy and Open in editor; and <strong>Tokens</strong> for Tailwind v3/v4{' '}
-              <code>@theme</code> colors, fonts, palette swatches, and shadcn CSS variables. Commit and open a PR from Branch mode.
+              Switch the right sidebar across three tabs: <strong>Design</strong> for visual styles (preserving
+              computed <code>line-height</code> units across edits), authored props, layout, interactions, and effects;
+              read-only <strong>Code</strong> (<code>Ctrl+Alt+C</code>) scrolled to the exact selected span with Copy
+              and Open in editor; and <strong>Tokens</strong> for Tailwind v3/v4 <code>@theme</code> colors (including
+              CSS angle units and <code>oklab()</code> matching), fonts, palette swatches, and shadcn CSS variables.
+              Commit and open a PR from Branch mode.
             </p>
           </div>
           <div class="docs-card">
@@ -93,8 +95,9 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
             <h3>Assets Board (Ctrl Alt A)</h3>
             <p>
               Open from the 42px 8-bit icon rail to browse <code>public/</code>, <code>static/</code>, and{' '}
-              <code>src/assets/</code> with image dimensions, live <code>Used in</code> counts, sandboxed previews,
-              multi-file upload, click-to-insert/replace <code>&lt;img&gt;</code>, and drag-and-drop onto any artboard.
+              <code>src/assets/</code> with zero-dependency image dimensions (PNG, JPG, WebP, SVG, ICO, and AVIF),
+              live <code>Used in</code> counts, sandboxed previews, multi-file upload, click-to-insert/replace{' '}
+              <code>&lt;img&gt;</code>, and drag-and-drop onto any artboard.
             </p>
           </div>
           <div class="docs-card">

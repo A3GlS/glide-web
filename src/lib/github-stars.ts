@@ -1,5 +1,5 @@
 const REPO = 'SrivarsanK/Glide';
-const FALLBACK_STARS = 227;
+const FALLBACK_STARS = 247;
 const MEMORY_TTL_MS = 60_000;
 
 export interface StarLookupResult {

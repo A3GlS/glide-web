@@ -16,8 +16,9 @@ import { GLIDE_CONFIG_EXAMPLE, REMOTE_ACCESS_EXAMPLE } from '../../data/docs';
         <h2 class="docs-section__title" id="h-configuration">Configuration</h2>
         <p class="docs-prose">
           Glide works with zero configuration. For custom ports, viewport sizes, snap thresholds, or
-          remote host allowlists, add <code>glide.config.json</code> (or <code>.ts</code>/<code>.js</code>/<code>.mjs</code>)
-          in the project root.
+          remote host allowlists, add <code>glide.config.json</code> (or{' '}
+          <code>.ts</code>/<code>.mts</code>/<code>.cts</code>/<code>.js</code>/<code>.mjs</code>/<code>.cjs</code>)
+          in the project root. Invalid config files warn cleanly and fall back to defaults.
         </p>
 
         <div class="docs-two-col">

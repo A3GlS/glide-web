@@ -91,7 +91,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'sveltekit',
         q: 'Does it work with SvelteKit?',
-        a: 'Yes. SvelteKit runs on Vite, so add glideSourceStamping() to vite.config the same way as any Svelte project.',
+        a: 'Yes. SvelteKit is detected as a first-class meta-framework on Vite: add glideSourceStamping() beside sveltekit() from @sveltejs/kit/vite in vite.config, and Glide automatically discovers src/routes/**/+page.svelte routes.',
       },
       {
         id: 'webpack',
@@ -340,7 +340,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'maintained',
         q: 'Is Glide actively maintained?',
-        a: 'Yes. v3.1.1 shipped on 10 December 2026, five months after the first commit, passing 79 Vitest suites (909 tests) plus Chromium acceptance checks, and every release is published to npm with Sigstore provenance.',
+        a: 'Yes. v3.1.1 shipped on 10 December 2026; main now passes 88 Vitest suites (1,068 tests) plus Chromium acceptance checks across 11 contributors, and every release publishes to npm with Sigstore provenance.',
       },
       {
         id: 'commercial-use',
@@ -350,8 +350,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'contribute',
         q: 'How do I report a bug or contribute?',
-        a: 'Open an issue or a pull request on GitHub; CONTRIBUTING.md explains the setup. Framework adapters, AST edge cases, canvas UX, docs and tests are all welcome. You can also reach out from the Contact page.',
-        link: { href: '/contact', label: 'Contact & contribute' },
+        a: 'Open an issue or pull request on GitHub, join the Glide Discord community (https://discord.gg/P46f5ugPxv), or pick one of the open good first issues on /contributors; CONTRIBUTING.md explains the setup. You can also reach out from the Contact page.',
+        link: { href: '/contributors', label: 'Contributors & good first issues' },
       },
       {
         id: 'changelog',

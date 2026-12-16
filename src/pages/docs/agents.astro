@@ -74,7 +74,9 @@ import { REGISTRY_EXAMPLE, BUNDLED_SKILLS, MCP_TOOL_CATALOG } from '../../data/d
         <p class="docs-prose">
           Run Glide's stdio MCP server so coding agents read your live canvas selection, capture
           resting-state screenshots, resolve element-pinned requests, and apply edits through the
-          exact same transaction server (preserving style format and canvas undo history).
+          exact same transaction server (preserving style format and canvas undo history). Try the{' '}
+          <a href="https://github.com/SrivarsanK/Glide/blob/main/docs/guides/mcp-workflows.md" target="_blank" rel="noopener noreferrer">MCP workflow recipes guide</a>{' '}
+          for Claude Code, Cursor, Codex CLI, and Windsurf walkthroughs.
         </p>
 
         <div class="docs-cmd-stack">
@@ -160,6 +162,33 @@ import { REGISTRY_EXAMPLE, BUNDLED_SKILLS, MCP_TOOL_CATALOG } from '../../data/d
             data-copy-label="query-components --name Card"
           >
             <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --name Card</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/query-components.mjs --search card"
+            data-copy-label="query-components --search card"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --search card</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/query-components.mjs --file src/Card.tsx"
+            data-copy-label="query-components --file src/Card.tsx"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --file src/Card.tsx</span>
+            <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
+          </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="node .agents/skills/glide/scripts/query-components.mjs --list --json"
+            data-copy-label="query-components --list --json"
+          >
+            <span class="cmd-copy-row__code">node .agents/skills/glide/scripts/query-components.mjs --list --json</span>
             <span class="cmd-copy-row__tag" data-copy-state><CopyIcon /></span>
           </button>
         </div>

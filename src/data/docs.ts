@@ -72,6 +72,59 @@ export const DOCS_NAV: DocsNavGroup[] = [
   },
 ];
 
+export interface StarterGuideLink {
+  id: string;
+  label: string;
+  href: string;
+  summary: string;
+  tile: 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'mcp';
+}
+
+export const STARTER_GUIDES: StarterGuideLink[] = [
+  {
+    id: 'nextjs',
+    label: 'Next.js + Tailwind v4 quick-test guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/nextjs-tailwind-v4.md',
+    summary: 'Plugin-free App Router attach mode, @theme token edits, source-map checks, and UNMAPPED_SOURCE boundaries.',
+    tile: 'nextjs',
+  },
+  {
+    id: 'vue',
+    label: 'Vue 3 + Vite starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/vue-starter.md',
+    summary: 'Use glideSourceStamping() beside vue() in vite.config.ts, run a first SFC diff, and inspect template limits.',
+    tile: 'vue',
+  },
+  {
+    id: 'svelte',
+    label: 'Svelte 5 & SvelteKit starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/svelte-starter.md',
+    summary: 'Svelte 5 and SvelteKit sveltekit() setup, automatic +page.svelte route discovery, and template boundaries.',
+    tile: 'svelte',
+  },
+  {
+    id: 'astro',
+    label: 'Astro starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/astro-starter.md',
+    summary: 'Configure glideSourceStamping() under vite.plugins in astro.config.mjs with src/pages discovery.',
+    tile: 'astro',
+  },
+  {
+    id: 'html',
+    label: 'Plain HTML + Vite starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/html-starter.md',
+    summary: 'Framework-free Vite setup with static HTML editing, WATCH AST diffs, and template adapter guardrails.',
+    tile: 'html',
+  },
+  {
+    id: 'mcp',
+    label: 'MCP agent workflows guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/mcp-workflows.md',
+    summary: 'Connect Claude Code, Cursor, Codex CLI, and Windsurf over stdio MCP and verify shared canvas undo.',
+    tile: 'mcp',
+  },
+];
+
 export const PACKAGE_MANAGERS = [
   { id: 'npm', label: 'npm', cmd: 'npm install -D @srivarsank/glide' },
   { id: 'pnpm', label: 'pnpm', cmd: 'pnpm add -D @srivarsank/glide' },
@@ -165,13 +218,14 @@ export const ADAPTER_SPECS = [
     framework: 'Vue SFC (.vue)',
     engine: '@vue/compiler-sfc',
     supported:
-      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move. Leaves <script> and <style> untouched.',
+      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move, plus automatic Nuxt file-based pages/ route discovery. Leaves <script> and <style> untouched.',
     refused: ':class, :style, v-bind, v-text/v-html, template preprocessors (Pug), moves across v-for/v-slot, group, duplicate, paste, pasteboard.',
   },
   {
     framework: 'Svelte (.svelte)',
     engine: 'svelte/compiler (re-parsed after every edit)',
-    supported: 'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move.',
+    supported:
+      'Static class, static style, single literal text segment, static attributes, retag, plus insert, delete, and move, with first-class SvelteKit detection and automatic src/routes/**/+page.svelte discovery.',
     refused: 'Dynamic class="a {b}", {...spread}, styling component tags (<Card>), moves across {#each}/{#await}, group, duplicate, paste, pasteboard.',
   },
   {
@@ -191,9 +245,11 @@ export const ADAPTER_SPECS = [
 export const TAILWIND_PREFIXES = [
   { prop: 'Background', prefix: 'bg-', oldToken: 'bg-white', nextToken: 'bg-slate-900' },
   { prop: 'Text color', prefix: 'text-', oldToken: 'text-gray-800', nextToken: 'text-sky-400' },
+  { prop: 'Typography (Weight, Leading, Tracking)', prefix: 'font-, leading-, tracking-', oldToken: 'font-light leading-6', nextToken: 'font-bold leading-[1.4] tracking-tight' },
   { prop: 'Width / Height', prefix: 'w-, h-', oldToken: 'w-full', nextToken: 'w-[360px]' },
   { prop: 'Padding', prefix: 'p-, px-, py-', oldToken: 'p-4', nextToken: 'p-6' },
-  { prop: 'Margin', prefix: 'm-, mx-, my-', oldToken: 'mb-2', nextToken: 'mb-4' },
+  { prop: 'Margin', prefix: 'm-, mx-, my-', oldToken: 'mb-2', nextToken: 'mx-auto mb-4' },
+  { prop: 'Gap', prefix: 'gap-, gap-x-, gap-y-', oldToken: 'gap-2', nextToken: 'gap-x-4 gap-y-2' },
   { prop: 'Radius', prefix: 'rounded-', oldToken: 'rounded-md', nextToken: 'rounded-xl' },
   { prop: 'Inside / Outside Stroke', prefix: 'border-, outline-', oldToken: 'border-gray-200', nextToken: 'outline-2 outline-sky-400' },
   { prop: 'Shadow, Blur & Rotate', prefix: 'shadow-, blur-, backdrop-blur-, rotate-', oldToken: 'shadow-sm', nextToken: 'shadow-2xl backdrop-blur-md' },
@@ -259,11 +315,11 @@ export const BUNDLED_SKILLS = [
   },
   {
     name: 'glide-component-segregator',
-    purpose: 'Look up components by name and exact file:line:col in glide-components.json via query-components.mjs.',
+    purpose: 'Look up components by name, file, or substring in glide-components.json via query-components.mjs (--list, --name, --search, --file, --json).',
   },
   {
     name: 'glide-setup',
-    purpose: 'Install @srivarsank/glide for Vite, Astro, or Next.js, verify setup with verify-setup.mjs, and troubleshoot disconnects.',
+    purpose: 'Install @srivarsank/glide for Vite, Astro, or Next.js, verify Node >= 22.22.0, configs, Next.js attach mode, and .gitignore with verify-setup.mjs, and troubleshoot disconnects.',
   },
 ];
 

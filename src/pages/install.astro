@@ -3,7 +3,7 @@ import DocsLayout from '../layouts/DocsLayout.astro';
 import CopyIcon from '../components/CopyIcon.astro';
 import PixelTile, { type PixelTileName } from '../components/PixelTile.astro';
 import { FRAMEWORK_SETUPS, GLIDE_INSTALL_PROMPT, GLIDE_SKILLS_PROMPT, AGENT_COMMANDS } from '../data/frameworks';
-import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE } from '../data/docs';
+import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE, STARTER_GUIDES } from '../data/docs';
 ---
 
 <DocsLayout
@@ -132,9 +132,10 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE } from 
         <h2 class="docs-section__title" id="h-frameworks">Framework &amp; Next.js setup</h2>
         <p class="docs-prose">
           Pick your stack and click anywhere in the code block to copy the exact Vite, Astro, or
-          Next.js standalone setup. Next.js dev servers work without a Vite plugin using React owner
-          stacks and dev source maps; Vue, Svelte, Astro, and production builds require
-          <code>glideSourceStamping()</code>.
+          Next.js standalone setup. SvelteKit projects use <code>sveltekit()</code> from{' '}
+          <code>@sveltejs/kit/vite</code> with automatic <code>+page.svelte</code> route discovery;
+          Next.js dev servers work without a Vite plugin using React owner stacks and dev source maps;
+          Vue, Svelte, Astro, and production builds require <code>glideSourceStamping()</code>.
         </p>
 
         <div data-switch="docs-frameworks">
@@ -222,6 +223,28 @@ import { PACKAGE_MANAGERS, GITHUB_PACKAGES_NPMRC, PLUGIN_OPTIONS_EXAMPLE } from 
             </tbody>
           </table>
         </div>
+
+        <h3 class="docs-section__sub">Step-by-step starter guides &amp; showcase</h3>
+        <ul class="docs-list">
+          {STARTER_GUIDES.map((guide) => (
+            <li>
+              <a href={guide.href} target="_blank" rel="noopener noreferrer">
+                <strong>{guide.label}</strong>
+              </a>{' '}
+              — {guide.summary}
+            </li>
+          ))}
+          <li>
+            <a
+              href="https://github.com/SrivarsanK/Glide/blob/main/docs/SHOWCASE.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <strong>Glide Edit Showcase (docs/SHOWCASE.md)</strong>
+            </a>{' '}
+            — Real before-and-after source diffs across JSX, <code>cn()</code>, Tailwind v4 <code>@theme</code>, and Vue SFCs.
+          </li>
+        </ul>
       </section>
 
       <!-- 3. Agent skills & MCP -->

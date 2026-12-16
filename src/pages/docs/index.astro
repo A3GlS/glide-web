@@ -1,7 +1,7 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import PixelTile, { type PixelTileName } from '../../components/PixelTile.astro';
-import { DOCS_NAV } from '../../data/docs';
+import { DOCS_NAV, STARTER_GUIDES } from '../../data/docs';
 
 // Old single-page anchors (/docs#mcp-server) now live on group pages; forward them.
 const legacy = Object.fromEntries(
@@ -65,6 +65,52 @@ const QUICK = [
           </ul>
         </li>
       ))}
+    </ul>
+  </section>
+
+  <section class="docs-section" id="starter-guides" aria-labelledby="h-starter-guides">
+    <h2 class="docs-section__title" id="h-starter-guides">Starter guides &amp; community docs</h2>
+    <p class="docs-prose">
+      Walkthroughs on GitHub covering first edits, <code>WATCH AST</code> diffs, real before-and-after PR examples, and where to ask for help.
+    </p>
+    <ul class="docs-topics">
+      {STARTER_GUIDES.map((guide) => (
+        <li class="docs-topic">
+          <a class="docs-topic__head" href={guide.href} target="_blank" rel="noopener noreferrer">
+            <PixelTile name={guide.tile as PixelTileName} size={22} />
+            <span class="docs-topic__title">{guide.label} ↗</span>
+          </a>
+          <p class="docs-topic__blurb">{guide.summary}</p>
+        </li>
+      ))}
+      <li class="docs-topic">
+        <a
+          class="docs-topic__head"
+          href="https://github.com/SrivarsanK/Glide/blob/main/docs/SHOWCASE.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <PixelTile name="spark" size={22} />
+          <span class="docs-topic__title">Glide Edit Showcase ↗</span>
+        </a>
+        <p class="docs-topic__blurb">
+          Four verified before-and-after diffs across JSX, cn(), Tailwind v4 @theme, and Vue SFCs.
+        </p>
+      </li>
+      <li class="docs-topic">
+        <a
+          class="docs-topic__head"
+          href="https://github.com/SrivarsanK/Glide/blob/main/docs/COMMUNITY.md"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <PixelTile name="discord" size={22} />
+          <span class="docs-topic__title">Community Guide ↗</span>
+        </a>
+        <p class="docs-topic__blurb">
+          Where to ask setup questions, share canvas edits, or coordinate PRs across Discord and GitHub Discussions.
+        </p>
+      </li>
     </ul>
   </section>
 </DocsLayout>
