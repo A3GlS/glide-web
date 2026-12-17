@@ -264,6 +264,7 @@ export const TAILWIND_PREFIXES = [
   { prop: 'Padding', prefix: 'p-, px-, py-', oldToken: 'p-4', nextToken: 'p-6' },
   { prop: 'Margin', prefix: 'm-, mx-, my-', oldToken: 'mb-2', nextToken: 'mx-auto mb-4' },
   { prop: 'Gap', prefix: 'gap-, gap-x-, gap-y-', oldToken: 'gap-2', nextToken: 'gap-x-4 gap-y-2' },
+  { prop: 'Layout (Flex Wrap, Overflow, Z-index)', prefix: 'flex-, overflow-, z-', oldToken: 'flex-nowrap z-10', nextToken: 'flex-wrap overflow-hidden z-30' },
   { prop: 'Radius', prefix: 'rounded-', oldToken: 'rounded-md', nextToken: 'rounded-xl' },
   { prop: 'Inside / Outside Stroke', prefix: 'border-, outline-', oldToken: 'border-gray-200', nextToken: 'outline-2 outline-sky-400' },
   { prop: 'Shadow, Blur & Rotate', prefix: 'shadow-, blur-, backdrop-blur-, rotate-', oldToken: 'shadow-sm', nextToken: 'shadow-2xl backdrop-blur-md' },
@@ -333,7 +334,7 @@ export const BUNDLED_SKILLS = [
   },
   {
     name: 'glide-setup',
-    purpose: 'Install @srivarsank/glide for Vite, Astro, or Next.js, verify Node >= 22.22.0, configs, Next.js attach mode, and .gitignore with verify-setup.mjs, and troubleshoot disconnects.',
+    purpose: 'Install @srivarsank/glide for Vite, Astro, or Next.js, verify Node >= 22.22.0, configs, Next.js attach mode, and .gitignore with verify-setup.mjs (--cwd, --json, --help), and troubleshoot disconnects.',
   },
 ];
 
