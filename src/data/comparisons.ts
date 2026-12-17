@@ -218,9 +218,9 @@ export const HUB_PROOFS: ProofCallout[] = [
   {
     code: 'VERIFIED CI',
     label: 'Apache-2.0 & local-only',
-    metric: '1,238 tests · 0 prod bytes',
+    metric: '1,249 tests · 0 prod bytes',
     detail:
-      'Main passes 93 suites (1,238 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
+      'Main passes 94 suites (1,249 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
     tone: 'neutral',
   },
 ];
@@ -265,7 +265,7 @@ export const VS_ONLOOK: ComparisonPageData = {
     'Written by Srivarsan Kannan (creator of Glide). Comparisons focus strictly on verifiable architectural and workflow differences, with zero guessed pricing or unverified claims. Glide v3.1 adapts Apache-2.0 artboard snapping math from Onlook v1 (credited in THIRD_PARTY_NOTICES.md).',
   answerFirst:
     'Glide is a zero-account Apache-2.0 devDependency that runs inside your existing Vite 6–8 server at /__glide/ or attaches to Next.js without a plugin. Compared to Onlook’s standalone studio and built-in AI chat workflow, Glide focuses on five frameworks, splice-only AST diffs with SHA-256 STALE_DIGEST guards, and an 18-tool local MCP bridge for Claude Code, Cursor, and Codex.',
-  glideLabel: 'Glide (@srivarsank/glide v3.1)',
+  glideLabel: 'Glide (@srivarsank/glide v3.1.2)',
   otherLabel: 'Onlook (studio workflow)',
   tableCaption: 'Architectural comparison between Glide and Onlook across runtime, frameworks, AST safety, and AI integration',
   rows: [
@@ -813,7 +813,7 @@ export const FOR_CLAUDE_CODE_MCP: ComparisonPageData = {
   h1: 'Visual canvas + 18-tool MCP bridge for coding agents.',
   updated: UPDATED_DATE,
   methodology:
-    'Every tool name, CLI flag, security boundary, and architecture guarantee below is verified directly against @srivarsank/glide v3.1 (ADR-003, ADR-005, ADR-008) and the 1,068-test suite (88 suites) on main.',
+    'Every tool name, CLI flag, security boundary, and architecture guarantee below is verified directly against @srivarsank/glide v3.1.2 (ADR-003, ADR-005, ADR-008) and the 1,249-test suite (94 suites) on main.',
   answerFirst:
     'Glide gives Claude Code, Cursor, Codex, and Antigravity live visual context over your Vite or Next.js app via a local zero-SDK 18-tool stdio MCP server. Click a frozen artboard element or pin a request with C, and your agent reads exact file:line:col locations, computed styles, and 1568px screenshots before writing SHA-256 verified AST diffs.',
   glideLabel: 'With Glide + 18-tool MCP',
@@ -915,7 +915,8 @@ export const FOR_CLAUDE_CODE_MCP: ComparisonPageData = {
       bullets: [
         'One command writes .mcp.json (Claude Code), .cursor/mcp.json (Cursor), and .vscode/mcp.json (VS Code) without overwriting existing MCP servers.',
         'For OpenAI Codex CLI, run: codex mcp add glide -- npx -y @srivarsank/glide mcp.',
-        'Even when Glide is not running, the stdio bridge answers initialize and tools/list so your agent session starts with zero errors.',
+        'Published in the Official MCP Registry (io.github.SrivarsanK/glide) and listed on Glama; even when Glide is stopped, the stdio bridge answers initialize and tools/list cleanly.',
+        'On main (upcoming release): read-only glide mcp status [--project <dir>] [--json] inspects agent configs (including JSONC .vscode/mcp.json) and pings the live server without writing files or exposing bearer tokens.',
       ],
       codeBlock: {
         filename: 'Live MCP turn · get_selection -> update_styles -> capture_screenshot',

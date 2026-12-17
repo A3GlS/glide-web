@@ -163,15 +163,15 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
   {
     id: 'releases',
     label: 'Releases',
-    subtitle: 'See what shipped in v3.1.1',
+    subtitle: 'See what shipped in v3.1.2',
     href: 'https://github.com/SrivarsanK/Glide/releases',
     external: true,
     tile: 'spark',
     preview: {
-      badge: 'LATEST · v3.1.1',
-      title: 'Hybrid Studio & Vite plugin registry',
+      badge: 'LATEST · v3.1.2',
+      title: 'Official MCP Registry, Glama & CLI tools',
       description:
-        'Released with Sigstore provenance on npm and GitHub Packages for Node >= 22.22, Vite 6–8, and Next.js dev servers.',
+        'Released with Sigstore provenance on npm, GitHub Packages, Official MCP Registry, and Glama for Node >= 22.22, Vite 6–8, and Next.js.',
       image: '/assets/nav/nav-releases.webp',
       imageWidth: 800,
       imageHeight: 600,
