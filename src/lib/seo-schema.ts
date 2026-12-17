@@ -215,7 +215,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Visual Code Editor',
       operatingSystem: 'Windows, macOS, Linux',
-      softwareVersion: '3.1.1',
+      softwareVersion: '3.1.2',
       softwareRequirements: 'Node.js >= 22.22.0; Vite 6, 7, or 8, or Next.js dev server',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       isAccessibleForFree: true,
@@ -231,6 +231,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       sameAs: [
         'https://github.com/SrivarsanK/Glide',
         'https://www.npmjs.com/package/@srivarsank/glide',
+        'https://glama.ai/mcp/servers/SrivarsanK/Glide',
       ],
       image: `${origin}/assets/social-preview.png`,
       screenshot: `${origin}/assets/editor.png`,
@@ -535,7 +536,7 @@ export function buildSeoGraph(options: BuildSeoGraphOptions): JsonLdNode | null 
         headline: options.title,
         description: options.description,
         datePublished: options.datePublished || '2026-12-08',
-        dateModified: options.dateModified || '2026-12-10',
+        dateModified: options.dateModified || '2026-12-17',
         dependencies: options.dependencies,
       });
       if (breadcrumbId) articleNode.breadcrumb = { '@id': breadcrumbId };

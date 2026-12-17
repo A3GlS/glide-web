@@ -10,14 +10,14 @@ interface SitemapEntry {
 }
 
 const URLS: SitemapEntry[] = [
-  { path: '/', lastmod: '2026-12-16', changefreq: 'weekly', priority: '1.0' },
+  { path: '/', lastmod: '2026-12-17', changefreq: 'weekly', priority: '1.0' },
   { path: '/install', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
   { path: '/docs', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
   { path: '/vs', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
   { path: '/vs/onlook', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
-  { path: '/vs/figma', lastmod: '2026-12-16', changefreq: 'weekly', priority: '0.9' },
-  { path: '/vs/ai-builders', lastmod: '2026-12-16', changefreq: 'weekly', priority: '0.9' },
-  { path: '/for/claude-code-mcp', lastmod: '2026-12-16', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs/figma', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
+  { path: '/vs/ai-builders', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
+  { path: '/for/claude-code-mcp', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.9' },
   { path: '/docs/workspace', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.8' },
   { path: '/docs/editing', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.8' },
   { path: '/docs/agents', lastmod: '2026-12-17', changefreq: 'weekly', priority: '0.8' },
