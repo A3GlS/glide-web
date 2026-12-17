@@ -107,17 +107,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 955,
+    commitCount: 959,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '955 commits',
+        ref: '959 commits',
         date: '2026-12-17',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 89 Vitest suites (1,170 tests).',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, Vite-native terminal UI, and 93 Vitest suites (1,238 tests).',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -386,16 +386,26 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
   {
     login: 'atom2558',
     name: 'atom2558',
-    role: 'Core & Docs Contributor',
+    role: 'Core, Docs & Agents Contributor',
     avatarUrl: 'https://avatars.githubusercontent.com/u/172835377?v=4&s=160',
     profileUrl: 'https://github.com/atom2558',
     sameAs: ['https://github.com/atom2558'],
-    bio: 'Added CSS Color 4 hwb() and color(srgb ...) parsing in parseColor(), plus Glide’s plain HTML + Vite starter guide, community help channels guide, and README showcase links.',
-    categories: ['core', 'docs'],
+    bio: 'Added --json/--cwd/--help flags and CJS config detection to verify-setup.mjs, CSS Color 4 hwb() and color(srgb ...) parsing in parseColor(), plus Glide’s plain HTML + Vite starter guide, community help channels guide, and README showcase links.',
+    categories: ['core', 'docs', 'agents'],
     featured: false,
     isFounder: false,
-    commitCount: 4,
+    commitCount: 5,
     contributions: [
+      {
+        title: 'Add --json, --cwd, and --help flags to verify-setup.mjs',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/182',
+        ref: 'PR #182',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Extended skills/glide/scripts/verify-setup.mjs with single-object --json output, --cwd <dir>, --help usage, and .cjs/.js/.cts config candidates, with cross-platform subprocess tests in src/__tests__/verify-setup.test.ts (closes #175).',
+      },
       {
         title: 'Support hwb() and color(srgb ...) in parseColor()',
         category: 'core',
@@ -515,12 +525,22 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     avatarUrl: 'https://avatars.githubusercontent.com/u/338123823?v=4&s=160',
     profileUrl: 'https://github.com/kumarayush08740-rgb',
     sameAs: ['https://github.com/kumarayush08740-rgb'],
-    bio: 'Added CSS Color 4 color(display-p3 ...) and color(srgb-linear ...) parsing to parseColor() in Glide core.',
+    bio: 'Added flexWrap, overflow, and zIndex Tailwind AST class rules and CSS Color 4 color(display-p3 ...) and color(srgb-linear ...) parsing in Glide core.',
     categories: ['core'],
     featured: false,
     isFounder: false,
-    commitCount: 1,
+    commitCount: 2,
     contributions: [
+      {
+        title: 'Support flexWrap, overflow, and zIndex Tailwind class rules',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/185',
+        ref: 'PR #185',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Added surgical Tailwind class matching, emission, and runtime-built prefix refusal for flexWrap (flex-*), overflow (overflow-*), and zIndex (z-*) in packages/ast-writer/src/tailwind-class-plan.ts with unit tests in src/__tests__/tailwind-theme.test.ts (closes #173).',
+      },
       {
         title: 'Parse color(display-p3) and color(srgb-linear) in parseColor()',
         category: 'core',
@@ -730,26 +750,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
       'Support --agent=<name> and --project=<dir> inline forms, reject missing or flag-like values, and trim whitespace in parseMcpArgs() in packages/cli/src/mcp.ts.',
   },
   {
-    number: 175,
-    ref: 'Issue #175',
-    title: 'feat(skills): add --json, --cwd, and --help flags to verify-setup.mjs',
-    category: 'agents',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/175',
-    summary:
-      'Extend skills/glide/scripts/verify-setup.mjs with structured --json output, --cwd <dir>, --help, and .cjs/.js/.cts config candidates.',
-  },
-  {
-    number: 173,
-    ref: 'Issue #173',
-    title: 'feat(ast-writer): support flexWrap, overflow, and zIndex Tailwind class rules',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/173',
-    summary:
-      'Add surgical Tailwind class matching and emission for flexWrap, overflow, and zIndex in packages/ast-writer/src/tailwind-class-plan.ts.',
-  },
-  {
     number: 172,
     ref: 'Issue #172',
     title: 'feat(core): add YAML (.yml/.yaml) syntax highlighting for the Code panel',
@@ -825,7 +825,7 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     id: 'good-first-issues',
     label: 'Pick a good first issue',
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
-    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across CLI, core, AST writer, and agent skills (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
+    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across CLI, core, and MCP diagnostics (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
     tile: 'star',
     badge: `${OPEN_STARTER_ISSUES.length} open`,
   },
