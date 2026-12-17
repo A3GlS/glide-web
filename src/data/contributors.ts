@@ -1,7 +1,7 @@
 // Verified contributor directory for glidesrc.com/contributors.
 // Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
 // .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
-// Last verified against GitHub API on 2026-12-16.
+// Last verified against GitHub API on 2026-12-17.
 
 export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
 
@@ -107,17 +107,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 954,
+    commitCount: 955,
     contributions: [
       {
         title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '954 commits',
-        date: '2026-12-16',
+        ref: '955 commits',
+        date: '2026-12-17',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 89 Vitest suites (1,137 tests).',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, and 89 Vitest suites (1,170 tests).',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -168,6 +168,121 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '21 Nov 2026',
         summary:
           'Authored the repository README, CONTRIBUTING.md, docs/INSTALL.md, GLOSSARY.md, AGENTS.md, and the 17-callout Hybrid Studio editor guide.',
+      },
+    ],
+  },
+  {
+    login: 'luckey8031',
+    name: 'Lucky Sharma',
+    role: 'Core, Docs & Agents Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/362657962?v=4&s=160',
+    profileUrl: 'https://github.com/luckey8031',
+    sameAs: ['https://github.com/luckey8031'],
+    bio: 'Shipped Tailwind fontFamily (font-*) AST rewriting, install-skills CLI flags and validation, JSON/MDX highlighting, SvelteKit/Astro routes, React & Tailwind v3 starter guides, and Discord/contributor scripts.',
+    categories: ['core', 'docs', 'agents'],
+    featured: false,
+    isFounder: false,
+    commitCount: 10,
+    contributions: [
+      {
+        title: 'Validate --agent values and support --agent=<name> in install-skills',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/180',
+        ref: 'PR #180',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Hardened install-skills CLI parsing in packages/cli/src/installer.ts and packages/cli/src/start.ts to accept --agent=<name>, reject missing or flag-like values cleanly without a stack trace, and added tests in src/__tests__/cli.test.ts and src/__tests__/installer.test.ts (closes #174).',
+      },
+      {
+        title: 'Write Tailwind fontFamily (font-*) utility edits in the AST writer',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/167',
+        ref: 'PR #167',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Added surgical Tailwind font-* class rewriting for fontFamily in packages/ast-writer/src/tailwind-class-plan.ts and packages/core/src/tailwind-tokens.ts using theme.fontFamilies and theme.projectFonts while preserving font-weight utilities and Tailwind v3 variable stacks (closes #123).',
+      },
+      {
+        title: 'Tailwind CSS v3 (tailwind.config) + Glide starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/181',
+        ref: 'PR #181',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Authored docs/guides/tailwind-v3-starter.md covering tailwind.config.* custom theme tokens, WATCH AST diffs, and Tailwind v3 vs. v4 editing boundaries, linked from docs/README.md and docs/INSTALL.md (closes #177).',
+      },
+      {
+        title: 'Add --dry-run, --json, and --help flags to update-contributors.mjs',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/179',
+        ref: 'PR #179',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added local --dry-run previews, structured --json output, and --help usage to scripts/update-contributors.mjs with unit tests in src/__tests__/update-contributors.test.ts (closes #176).',
+      },
+      {
+        title: 'Add JSON/JSONC and MDX syntax highlighting for the Code panel',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/163',
+        ref: 'PR #163',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added lossless .json, .jsonc, and .mdx tokenization (with CommonMark code spans, fences, and JS import/export lines) to packages/core/src/code-highlight.ts and tests in src/__tests__/code-panel.test.ts (closes #151).',
+      },
+      {
+        title: 'Discover SvelteKit named-layout (+page@*.svelte) and Astro .html routes',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/164',
+        ref: 'PR #164',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Extended listRoutes() in packages/core/src/routes.ts so SvelteKit +page@*.svelte layout resets and Astro static .html pages appear automatically in the Pages switcher (closes #150).',
+      },
+      {
+        title: 'Add --dry-run and --json flags to glide install-skills',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/165',
+        ref: 'PR #165',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added --dry-run preview output and machine-readable --json output to packages/cli/src/installer.ts and CLI help, with unit tests in src/__tests__/installer.test.ts (closes #125).',
+      },
+      {
+        title: 'React + Vite + Tailwind v4 starter guide',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/Glide/pull/166',
+        ref: 'PR #166',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Authored docs/guides/react-vite-starter.md covering glideSourceStamping() beside react(), static and cn() JSX edits, Tokens tab edits, and write-back boundaries, linked from docs/README.md and docs/INSTALL.md (closes #120).',
+      },
+      {
+        title: 'Zero-dependency Discord release announcement script (notify-discord-release.mjs)',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/168',
+        ref: 'PR #168',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Added scripts/notify-discord-release.mjs to format CHANGELOG.md entries into Discord #releases webhook embeds with --dry-run support and unit tests in src/__tests__/notify-discord-release.test.ts (closes #116).',
+      },
+      {
+        title: 'Discord 429 rate-limit handling, optional channels, and --dry-run in update-discord-stats.mjs',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/169',
+        ref: 'PR #169',
+        date: '2026-12-16',
+        dateLabel: '16 Dec 2026',
+        summary:
+          'Hardened scripts/update-discord-stats.mjs with HTTP 429 Retry-After backoff, optional stat channel IDs, and --dry-run preview mode, backed by unit tests in src/__tests__/update-discord-stats.test.ts (closes #115).',
       },
     ],
   },
@@ -265,81 +380,6 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '13 Dec 2026',
         summary:
           'Authored docs/guides/svelte-starter.md (259 lines) covering glideSourceStamping() with Svelte 5 and SvelteKit, automatic +page.svelte route discovery, and template boundaries, linked from docs/README.md and docs/INSTALL.md (closes #100).',
-      },
-    ],
-  },
-  {
-    login: 'luckey8031',
-    name: 'Lucky Sharma',
-    role: 'Core, Docs & Agents Contributor',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/362657962?v=4&s=160',
-    profileUrl: 'https://github.com/luckey8031',
-    sameAs: ['https://github.com/luckey8031'],
-    bio: 'Shipped JSON/MDX Code panel highlighting, SvelteKit and Astro route discovery, install-skills --dry-run/--json, Discord automation scripts, and the React + Vite + Tailwind v4 starter guide.',
-    categories: ['core', 'docs', 'agents'],
-    featured: false,
-    isFounder: false,
-    commitCount: 6,
-    contributions: [
-      {
-        title: 'Add JSON/JSONC and MDX syntax highlighting for the Code panel',
-        category: 'core',
-        url: 'https://github.com/SrivarsanK/Glide/pull/163',
-        ref: 'PR #163',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Added lossless .json, .jsonc, and .mdx tokenization (with CommonMark code spans, fences, and JS import/export lines) to packages/core/src/code-highlight.ts and tests in src/__tests__/code-panel.test.ts (closes #151).',
-      },
-      {
-        title: 'Discover SvelteKit named-layout (+page@*.svelte) and Astro .html routes',
-        category: 'core',
-        url: 'https://github.com/SrivarsanK/Glide/pull/164',
-        ref: 'PR #164',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Extended listRoutes() in packages/core/src/routes.ts so SvelteKit +page@*.svelte layout resets and Astro static .html pages appear automatically in the Pages switcher (closes #150).',
-      },
-      {
-        title: 'Add --dry-run and --json flags to glide install-skills',
-        category: 'agents',
-        url: 'https://github.com/SrivarsanK/Glide/pull/165',
-        ref: 'PR #165',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Added --dry-run preview output and machine-readable --json output to packages/cli/src/installer.ts and CLI help, with unit tests in src/__tests__/installer.test.ts (closes #125).',
-      },
-      {
-        title: 'React + Vite + Tailwind v4 starter guide',
-        category: 'docs',
-        url: 'https://github.com/SrivarsanK/Glide/pull/166',
-        ref: 'PR #166',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Authored docs/guides/react-vite-starter.md covering glideSourceStamping() beside react(), static and cn() JSX edits, Tokens tab edits, and write-back boundaries, linked from docs/README.md and docs/INSTALL.md (closes #120).',
-      },
-      {
-        title: 'Zero-dependency Discord release announcement script (notify-discord-release.mjs)',
-        category: 'core',
-        url: 'https://github.com/SrivarsanK/Glide/pull/168',
-        ref: 'PR #168',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Added scripts/notify-discord-release.mjs to format CHANGELOG.md entries into Discord #releases webhook embeds with --dry-run support and unit tests in src/__tests__/notify-discord-release.test.ts (closes #116).',
-      },
-      {
-        title: 'Discord 429 rate-limit handling, optional channels, and --dry-run in update-discord-stats.mjs',
-        category: 'core',
-        url: 'https://github.com/SrivarsanK/Glide/pull/169',
-        ref: 'PR #169',
-        date: '2026-12-16',
-        dateLabel: '16 Dec 2026',
-        summary:
-          'Hardened scripts/update-discord-stats.mjs with HTTP 429 Retry-After backoff, optional stat channel IDs, and --dry-run preview mode, backed by unit tests in src/__tests__/update-discord-stats.test.ts (closes #115).',
       },
     ],
   },
@@ -465,6 +505,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '13 Dec 2026',
         summary:
           'Authored docs/guides/astro-starter.md (202 lines) showing glideSourceStamping() under vite.plugins in astro.config.mjs, automatic src/pages route discovery, and framework island boundaries, linked from docs/README.md and docs/INSTALL.md (closes #80).',
+      },
+    ],
+  },
+  {
+    login: 'kumarayush08740-rgb',
+    name: 'Ayush kumar',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/338123823?v=4&s=160',
+    profileUrl: 'https://github.com/kumarayush08740-rgb',
+    sameAs: ['https://github.com/kumarayush08740-rgb'],
+    bio: 'Added CSS Color 4 color(display-p3 ...) and color(srgb-linear ...) parsing to parseColor() in Glide core.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Parse color(display-p3) and color(srgb-linear) in parseColor()',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/184',
+        ref: 'PR #184',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Extended parseColor() in packages/core/src/tailwind-tokens.ts to convert CSS Color 4 color(display-p3 ...) and color(srgb-linear ...) theme tokens to sRGB with out-of-gamut channel checks and unit tests in src/__tests__/tailwind-theme.test.ts (closes #171).',
       },
     ],
   },
@@ -655,24 +720,14 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 177,
-    ref: 'Issue #177',
-    title: 'docs: add Tailwind CSS v3 (tailwind.config) + Glide starter guide',
-    category: 'docs',
-    labels: ['documentation', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/177',
-    summary:
-      'Write docs/guides/tailwind-v3-starter.md covering tailwind.config.* custom theme tokens, WATCH AST diffs, and Tailwind v3 vs. v4 boundaries.',
-  },
-  {
-    number: 176,
-    ref: 'Issue #176',
-    title: 'feat(scripts): add --dry-run and --json flags to scripts/update-contributors.mjs',
+    number: 188,
+    ref: 'Issue #188',
+    title: 'fix(cli): support --agent=<name>, --project=<dir>, and whitespace trimming in parseMcpArgs()',
     category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/176',
+    labels: ['bug', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/188',
     summary:
-      'Add --dry-run, --json, and --help CLI flags to scripts/update-contributors.mjs so contributor updates can be previewed locally without editing README.md.',
+      'Support --agent=<name> and --project=<dir> inline forms, reject missing or flag-like values, and trim whitespace in parseMcpArgs() in packages/cli/src/mcp.ts.',
   },
   {
     number: 175,
@@ -683,16 +738,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/175',
     summary:
       'Extend skills/glide/scripts/verify-setup.mjs with structured --json output, --cwd <dir>, --help, and .cjs/.js/.cts config candidates.',
-  },
-  {
-    number: 174,
-    ref: 'Issue #174',
-    title: 'fix(cli): validate --agent value and support --agent=<name> in install-skills',
-    category: 'core',
-    labels: ['bug', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/174',
-    summary:
-      'Validate missing or flag-like --agent values and accept --agent=<name> in packages/cli/src/installer.ts, and slice argv in isStandaloneSkillCommand().',
   },
   {
     number: 173,
@@ -713,26 +758,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/172',
     summary:
       'Add lossless YAML (.yml/.yaml) tokenization to packages/core/src/code-highlight.ts while keeping createCodeHighlighter() self-contained.',
-  },
-  {
-    number: 171,
-    ref: 'Issue #171',
-    title: 'feat(core): parse color(display-p3) and color(srgb-linear) in parseColor()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/171',
-    summary:
-      'Extend parseColor() in packages/core/src/tailwind-tokens.ts so CSS Color 4 display-p3 and srgb-linear tokens match Tailwind theme colors.',
-  },
-  {
-    number: 123,
-    ref: 'Issue #123',
-    title: 'feat(ast-writer): support fontFamily (font-*) Tailwind class rules using theme.fontFamilies',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/123',
-    summary:
-      'Wire surgical Tailwind font-* class rewriting for fontFamily using theme.fontFamilies and theme.projectFonts in packages/ast-writer.',
   },
   {
     number: 119,
@@ -800,7 +825,7 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     id: 'good-first-issues',
     label: 'Pick a good first issue',
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
-    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across core, AST writer, skills, and framework starter guides (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
+    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across CLI, core, AST writer, and agent skills (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
     tile: 'star',
     badge: `${OPEN_STARTER_ISSUES.length} open`,
   },
@@ -857,5 +882,5 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   ),
   totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
   openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
-  verifiedAt: '2026-12-16',
+  verifiedAt: '2026-12-17',
 };
