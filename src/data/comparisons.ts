@@ -73,7 +73,7 @@ export interface ComparisonPageData {
   relatedLinks: { href: string; label: string; note: string }[];
 }
 
-export const UPDATED_DATE = '2026-12-16';
+export const UPDATED_DATE = '2026-12-17';
 
 export const HUB_ANSWER_FIRST =
   'Glide is a free, Apache-2.0 local visual editor that runs inside your Vite 6–8 dev server at /__glide/ or attaches to Next.js without a plugin. It writes splice-only AST diffs with SHA-256 STALE_DIGEST guards straight into React, Vue, Svelte, Astro, or HTML and exposes 18 local MCP tools for coding agents.';
@@ -218,9 +218,9 @@ export const HUB_PROOFS: ProofCallout[] = [
   {
     code: 'VERIFIED CI',
     label: 'Apache-2.0 & local-only',
-    metric: '1,137 tests · 0 prod bytes',
+    metric: '1,170 tests · 0 prod bytes',
     detail:
-      'Main passes 89 suites (1,137 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
+      'Main passes 89 suites (1,170 Vitest tests) plus Chromium acceptance checks, ships with npm Sigstore provenance, and strips completely from production builds.',
     tone: 'neutral',
   },
 ];

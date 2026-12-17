@@ -77,7 +77,7 @@ export interface StarterGuideLink {
   label: string;
   href: string;
   summary: string;
-  tile: 'react' | 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'mcp';
+  tile: 'react' | 'nextjs' | 'vue' | 'svelte' | 'astro' | 'html' | 'tailwind' | 'mcp';
 }
 
 export const STARTER_GUIDES: StarterGuideLink[] = [
@@ -122,6 +122,13 @@ export const STARTER_GUIDES: StarterGuideLink[] = [
     href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/html-starter.md',
     summary: 'Framework-free Vite setup with static HTML editing, WATCH AST diffs, and template adapter guardrails.',
     tile: 'html',
+  },
+  {
+    id: 'tailwind-v3',
+    label: 'Tailwind CSS v3 starter guide',
+    href: 'https://github.com/SrivarsanK/Glide/blob/main/docs/guides/tailwind-v3-starter.md',
+    summary: 'Configure tailwind.config.* custom theme tokens, run first Tailwind v3 WATCH AST diffs, and check v3 vs. v4 boundaries.',
+    tile: 'tailwind',
   },
   {
     id: 'mcp',
@@ -252,7 +259,7 @@ export const ADAPTER_SPECS = [
 export const TAILWIND_PREFIXES = [
   { prop: 'Background', prefix: 'bg-', oldToken: 'bg-white', nextToken: 'bg-slate-900' },
   { prop: 'Text color', prefix: 'text-', oldToken: 'text-gray-800', nextToken: 'text-sky-400' },
-  { prop: 'Typography (Weight, Leading, Tracking)', prefix: 'font-, leading-, tracking-', oldToken: 'font-light leading-6', nextToken: 'font-bold leading-[1.4] tracking-tight' },
+  { prop: 'Typography (Family, Weight, Leading, Tracking)', prefix: 'font-, leading-, tracking-', oldToken: 'font-sans font-light leading-6', nextToken: 'font-mono font-bold leading-[1.4] tracking-tight' },
   { prop: 'Width / Height', prefix: 'w-, h-', oldToken: 'w-full', nextToken: 'w-[360px]' },
   { prop: 'Padding', prefix: 'p-, px-, py-', oldToken: 'p-4', nextToken: 'p-6' },
   { prop: 'Margin', prefix: 'm-, mx-, my-', oldToken: 'mb-2', nextToken: 'mx-auto mb-4' },
