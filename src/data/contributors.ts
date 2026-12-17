@@ -107,17 +107,17 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 959,
+    commitCount: 972,
     contributions: [
       {
-        title: 'Creator & lead architecture of Glide (v1.0–v3.1.1)',
+        title: 'Creator & lead architecture of Glide (v1.0–v3.1.2)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '959 commits',
+        ref: '972 commits',
         date: '2026-12-17',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters—shipping Hybrid Studio v3.1.1 with frozen artboards, Live Preview, WATCH AST diffing, Vite-native terminal UI, and 93 Vitest suites (1,238 tests).',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters, shipping Hybrid Studio v3.1.2 with frozen artboards, Live Preview, WATCH AST diffing, Vite-native terminal UI, Official MCP Registry & Glama listings, and YAML highlighting; main passes 94 Vitest suites (1,249 tests).',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -449,6 +449,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'anhnt256',
+    name: 'Nguyễn Tuấn Anh',
+    role: 'Core & Agents Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/19179293?v=4&s=160',
+    profileUrl: 'https://github.com/anhnt256',
+    sameAs: ['https://github.com/anhnt256'],
+    bio: 'Implemented the read-only glide mcp status diagnostic command for inspecting agent MCP configs and probing live Glide servers.',
+    categories: ['core', 'agents'],
+    featured: false,
+    isFounder: false,
+    commitCount: 3,
+    contributions: [
+      {
+        title: 'Add read-only glide mcp status diagnostic command',
+        category: 'agents',
+        url: 'https://github.com/SrivarsanK/Glide/pull/199',
+        ref: 'PR #199',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Implemented read-only glide mcp status [--project <dir>] [--json] in packages/cli/src/mcp.ts (from #147, closes #119) to inspect .mcp.json, .cursor/mcp.json, and JSONC .vscode/mcp.json configs and probe live GlideServer state without writing files or exposing bearer tokens, with tests in src/__tests__/cli.test.ts.',
+      },
+    ],
+  },
+  {
     login: 'Cat441',
     name: 'Cat441',
     role: 'Docs & Agents Contributor',
@@ -550,6 +575,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '17 Dec 2026',
         summary:
           'Extended parseColor() in packages/core/src/tailwind-tokens.ts to convert CSS Color 4 color(display-p3 ...) and color(srgb-linear ...) theme tokens to sRGB with out-of-gamut channel checks and unit tests in src/__tests__/tailwind-theme.test.ts (closes #171).',
+      },
+    ],
+  },
+  {
+    login: 'vashisht-k',
+    name: 'Vashisht Kalbhile',
+    role: 'Core & Docs Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/92300431?v=4&s=160',
+    profileUrl: 'https://github.com/vashisht-k',
+    sameAs: ['https://github.com/vashisht-k'],
+    bio: 'Extended scripts/check-doc-versions.mjs with --json output, -h/--help usage, and strict unknown-flag validation.',
+    categories: ['core', 'docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Add --json, --help, and unknown-flag validation to check-doc-versions.mjs',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/208',
+        ref: 'PR #208',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Added single-object --json output, -h/--help usage, and strict rejection of unknown flags or positional arguments via node:util parseArgs in scripts/check-doc-versions.mjs, with unit and subprocess tests in src/__tests__/doc-versions.test.ts (closes #205).',
       },
     ],
   },
@@ -740,6 +790,116 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
+    number: 207,
+    ref: 'Issue #207',
+    title: 'feat(core): add TOML (.toml) syntax highlighting for the Code panel',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/207',
+    summary:
+      'Add lossless TOML (.toml) tokenization to packages/core/src/code-highlight.ts while keeping createCodeHighlighter() self-contained.',
+  },
+  {
+    number: 206,
+    ref: 'Issue #206',
+    title: 'feat(core): parse CSS Color 4 lab() and lch() colors in parseColor()',
+    category: 'core',
+    labels: ['enhancement', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/206',
+    summary:
+      'Extend parseColor() in packages/core/src/tailwind-tokens.ts to parse CSS Color 4 lab() and lch() tokens into sRGB with strict syntax checks.',
+  },
+  {
+    number: 204,
+    ref: 'Issue #204',
+    title: 'docs: add remote access, Docker, WSL2, and LAN setup guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/204',
+    summary:
+      'Write a focused guide for remoteAccess host/origin allowlists, Docker containers, WSL2 port forwarding, and LAN dev setups.',
+  },
+  {
+    number: 203,
+    ref: 'Issue #203',
+    title: 'docs: add CSS animations and Live Preview authoring guide',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/203',
+    summary:
+      'Document authoring enter, in-view, and loop CSS keyframe presets, prefers-reduced-motion guards, and Live Preview replay.',
+  },
+  {
+    number: 202,
+    ref: 'Issue #202',
+    title: 'docs(skills): sync bundled AI skills and architecture reference with Glide 3.1.2',
+    category: 'agents',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/202',
+    summary:
+      'Refresh bundled skills and reference docs in skills/ so CLI flags, MCP diagnostics, and Tailwind rules match Glide v3.1.2.',
+  },
+  {
+    number: 201,
+    ref: 'Issue #201',
+    title: 'docs: audit and refresh v3.1.2 docs (README, CONTRIBUTING, INSTALL, test index, and doc template)',
+    category: 'docs',
+    labels: ['documentation', 'good first issue'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/201',
+    summary:
+      'Audit and bump v3.1.2 references across README.md, CONTRIBUTING.md, docs/INSTALL.md, src/__tests__/README.md, and doc templates.',
+  },
+  {
+    number: 198,
+    ref: 'Issue #198',
+    title: 'feat(mcp): add computed-DOM verification oracle (WCAG/APCA contrast, overflow, and overlap guard) for AI agents',
+    category: 'agents',
+    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'mcp'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/198',
+    summary:
+      'Deep-tech (design note required): add a computed-DOM verification oracle checking WCAG/APCA contrast, overflow, and element overlap for MCP agents.',
+  },
+  {
+    number: 197,
+    ref: 'Issue #197',
+    title: 'perf(core): replace O(N^2) snapping in bridge-snap.ts with a zero-alloc 2D spatial index and sweep-line gap solver',
+    category: 'core',
+    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'geometry'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/197',
+    summary:
+      'Deep-tech (design note required): replace O(N^2) snapping in packages/core/src/bridge-snap.ts with a zero-alloc 2D spatial index and sweep-line solver.',
+  },
+  {
+    number: 196,
+    ref: 'Issue #196',
+    title: 'feat(ast-writer): add cross-module cva/tv() resolution and interprocedural className forwarding analysis',
+    category: 'core',
+    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'static-analysis'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/196',
+    summary:
+      'Deep-tech (design note required): resolve cross-module cva/tv() definitions and interprocedural className forwarding in packages/ast-writer.',
+  },
+  {
+    number: 195,
+    ref: 'Issue #195',
+    title: 'feat(ast-writer): replace Tailwind prefix heuristics with a CSS property-subsumption DAG and v3/v4 cascade solver',
+    category: 'core',
+    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'css-engine'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/195',
+    summary:
+      'Deep-tech (design note required): replace prefix heuristics with a formal CSS property-subsumption DAG and Tailwind v3/v4 cascade solver.',
+  },
+  {
+    number: 194,
+    ref: 'Issue #194',
+    title: 'refactor(ast-writer): build a pure Babel CST splice engine to remove recast and unblock Babel 8',
+    category: 'core',
+    labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'compiler'],
+    url: 'https://github.com/SrivarsanK/Glide/issues/194',
+    summary:
+      'Deep-tech (design note required): replace recast with a pure Babel CST splice engine in packages/ast-writer to unblock Babel 8.',
+  },
+  {
     number: 188,
     ref: 'Issue #188',
     title: 'fix(cli): support --agent=<name>, --project=<dir>, and whitespace trimming in parseMcpArgs()',
@@ -748,26 +908,6 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     url: 'https://github.com/SrivarsanK/Glide/issues/188',
     summary:
       'Support --agent=<name> and --project=<dir> inline forms, reject missing or flag-like values, and trim whitespace in parseMcpArgs() in packages/cli/src/mcp.ts.',
-  },
-  {
-    number: 172,
-    ref: 'Issue #172',
-    title: 'feat(core): add YAML (.yml/.yaml) syntax highlighting for the Code panel',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/172',
-    summary:
-      'Add lossless YAML (.yml/.yaml) tokenization to packages/core/src/code-highlight.ts while keeping createCodeHighlighter() self-contained.',
-  },
-  {
-    number: 119,
-    ref: 'Issue #119',
-    title: 'feat(cli): add glide mcp status command to inspect agent configs and live server state',
-    category: 'agents',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/119',
-    summary:
-      'Add read-only glide mcp status [--project <dir>] [--json] diagnostics in packages/cli/src/mcp.ts showing configured agents and live server state.',
   },
 ];
 
@@ -825,7 +965,7 @@ export const CONTRIBUTION_CTA_LINKS: readonly ContributionCtaLink[] = [
     id: 'good-first-issues',
     label: 'Pick a good first issue',
     href: 'https://github.com/SrivarsanK/Glide/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22',
-    description: `${OPEN_STARTER_ISSUES.length} scoped starter tickets across CLI, core, and MCP diagnostics (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
+    description: `${OPEN_STARTER_ISSUES.length} open good first issues across CLI, core, docs, bundled skills, MCP, and deep-tech tracks (${OPEN_STARTER_ISSUES.map((issue) => `#${issue.number}`).join(', ')}).`,
     tile: 'star',
     badge: `${OPEN_STARTER_ISSUES.length} open`,
   },
