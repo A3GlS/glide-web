@@ -1,7 +1,7 @@
 // Verified contributor directory for glidesrc.com/contributors.
 // Grounded directly in SrivarsanK/Glide GitHub API profiles, merged PRs/issues,
 // .github/contributors.json, scripts/update-contributors.mjs, and README.md (#contributors).
-// Last verified against GitHub API on 2026-12-17.
+// Last verified against GitHub API on 2026-12-18.
 
 export type ContributionCategoryId = 'core' | 'docs' | 'agents' | 'security';
 
@@ -107,17 +107,27 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     categories: ['core', 'docs', 'agents', 'security'],
     featured: true,
     isFounder: true,
-    commitCount: 972,
+    commitCount: 984,
     contributions: [
       {
-        title: 'Creator & lead architecture of Glide (v1.0–v3.1.2)',
+        title: 'Creator & lead architecture of Glide (v1.0–v3.2.1)',
         category: 'core',
         url: 'https://github.com/SrivarsanK/Glide/commits/main?author=SrivarsanK',
-        ref: '972 commits',
-        date: '2026-12-17',
+        ref: '984 commits',
+        date: '2026-12-18',
         dateLabel: 'Jun–Dec 2026',
         summary:
-          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters, shipping Hybrid Studio v3.1.2 with frozen artboards, Live Preview, WATCH AST diffing, Vite-native terminal UI, Official MCP Registry & Glama listings, and YAML highlighting; main passes 94 Vitest suites (1,249 tests).',
+          'Designed and built Glide across packages/core, ast-writer, overlay, server, vite-plugin, babel-plugin, cli, and framework adapters, shipping v3.2.1 with cross-file cva() editing, strict PropOrigin Must-Flow analysis, focus-safe live refreshes, Hybrid Studio frozen artboards, Live Preview, WATCH AST diffing, Official MCP Registry & Glama listings, and 95 Vitest suites (1,295 tests).',
+      },
+      {
+        title: 'Cross-file cva() editing, PropOrigin Must-Flow & compiler hardening',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/215',
+        ref: 'PR #215',
+        date: '2026-12-18',
+        dateLabel: '18 Dec 2026',
+        summary:
+          'Shipped Batch G1 across PR #213, PR #214, and PR #215: file-extension JSX dialect inference for .ts/.mts/.cts generics, intraprocedural PropOrigin Must-Flow and callSiteField spread guards, path-gated cross-file cva() editing with opt-in shared base scope, and atomic multi-file transactions.',
       },
       {
         title: 'Splice-only AST writer & class-expression scopes',
@@ -585,12 +595,22 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     avatarUrl: 'https://avatars.githubusercontent.com/u/92300431?v=4&s=160',
     profileUrl: 'https://github.com/vashisht-k',
     sameAs: ['https://github.com/vashisht-k'],
-    bio: 'Extended scripts/check-doc-versions.mjs with --json output, -h/--help usage, and strict unknown-flag validation.',
+    bio: 'Added CSS Color 4 lab() and lch() parsing in parseColor() and extended scripts/check-doc-versions.mjs with --json output, -h/--help usage, and strict unknown-flag validation.',
     categories: ['core', 'docs'],
     featured: false,
     isFounder: false,
-    commitCount: 1,
+    commitCount: 2,
     contributions: [
+      {
+        title: 'Parse CSS Color 4 lab() and lch() colors in parseColor()',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/209',
+        ref: 'PR #209',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Extended parseColor() in packages/core/src/tailwind-tokens.ts to parse CSS Color 4 lab() and lch() tokens into sRGB with strict syntax checks and unit tests in src/__tests__/tailwind-theme.test.ts (closes #206).',
+      },
       {
         title: 'Add --json, --help, and unknown-flag validation to check-doc-versions.mjs',
         category: 'core',
@@ -600,6 +620,32 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
         dateLabel: '17 Dec 2026',
         summary:
           'Added single-object --json output, -h/--help usage, and strict rejection of unknown flags or positional arguments via node:util parseArgs in scripts/check-doc-versions.mjs, with unit and subprocess tests in src/__tests__/doc-versions.test.ts (closes #205).',
+      },
+    ],
+  },
+  {
+    login: 'HeyImBG',
+    name: 'Berat Gül',
+    role: 'Core Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/52474798?v=4&s=160',
+    profileUrl: 'https://github.com/HeyImBG',
+    location: 'İstanbul',
+    sameAs: ['https://github.com/HeyImBG'],
+    bio: 'Cyber Security Student 1/2 · Added TOML (.toml) syntax highlighting for Glide’s Code panel.',
+    categories: ['core'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Add TOML (.toml) syntax highlighting for the Code panel',
+        category: 'core',
+        url: 'https://github.com/SrivarsanK/Glide/pull/210',
+        ref: 'PR #210',
+        date: '2026-12-17',
+        dateLabel: '17 Dec 2026',
+        summary:
+          'Added lossless TOML (.toml) tokenization for tables, dotted keys, strings, dates, numbers, booleans, and comments in packages/core/src/code-highlight.ts with unit tests in src/__tests__/code-panel.test.ts (closes #207).',
       },
     ],
   },
@@ -790,26 +836,6 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
 
 export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
   {
-    number: 207,
-    ref: 'Issue #207',
-    title: 'feat(core): add TOML (.toml) syntax highlighting for the Code panel',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/207',
-    summary:
-      'Add lossless TOML (.toml) tokenization to packages/core/src/code-highlight.ts while keeping createCodeHighlighter() self-contained.',
-  },
-  {
-    number: 206,
-    ref: 'Issue #206',
-    title: 'feat(core): parse CSS Color 4 lab() and lch() colors in parseColor()',
-    category: 'core',
-    labels: ['enhancement', 'good first issue'],
-    url: 'https://github.com/SrivarsanK/Glide/issues/206',
-    summary:
-      'Extend parseColor() in packages/core/src/tailwind-tokens.ts to parse CSS Color 4 lab() and lch() tokens into sRGB with strict syntax checks.',
-  },
-  {
     number: 204,
     ref: 'Issue #204',
     title: 'docs: add remote access, Docker, WSL2, and LAN setup guide',
@@ -877,7 +903,7 @@ export const OPEN_STARTER_ISSUES: readonly OpenStarterIssue[] = [
     labels: ['enhancement', 'help wanted', 'good first issue', 'deep-tech', 'static-analysis'],
     url: 'https://github.com/SrivarsanK/Glide/issues/196',
     summary:
-      'Deep-tech (design note required): resolve cross-module cva/tv() definitions and interprocedural className forwarding in packages/ast-writer.',
+      'Deep-tech (design note required): cross-file cva() and intraprocedural PropOrigin shipped in v3.2.0; remaining scope covers tv() support and interprocedural className forwarding across components.',
   },
   {
     number: 195,
@@ -1022,5 +1048,5 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   ),
   totalCommits: CONTRIBUTORS.reduce((sum, c) => sum + c.commitCount, 0),
   openGoodFirstIssues: OPEN_STARTER_ISSUES.length,
-  verifiedAt: '2026-12-17',
+  verifiedAt: '2026-12-18',
 };
