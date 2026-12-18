@@ -650,6 +650,31 @@ export const CONTRIBUTORS: readonly ContributorProfile[] = [
     ],
   },
   {
+    login: 'A3GlS',
+    name: 'AEGIS',
+    role: 'Docs & Website Contributor',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/140848878?v=4&s=160',
+    profileUrl: 'https://github.com/A3GlS',
+    sameAs: ['https://github.com/A3GlS'],
+    bio: 'Added the keyboard-accessible Windows / Linux and macOS shortcut toggle with zero layout shift on glidesrc.com/docs/workspace.',
+    categories: ['docs'],
+    featured: false,
+    isFounder: false,
+    commitCount: 1,
+    contributions: [
+      {
+        title: 'Add macOS and Windows / Linux keyboard shortcut toggle on /docs/workspace',
+        category: 'docs',
+        url: 'https://github.com/SrivarsanK/glide-web/pull/7',
+        ref: 'glide-web PR #7',
+        date: '2026-12-18',
+        dateLabel: '18 Dec 2026',
+        summary:
+          'Added an accessible Windows / Linux and macOS segmented toggle with browser platform detection, Ctrl/Alt to Cmd/Option label switching, and zero-reflow inline-grid sizing in src/pages/docs/workspace.astro and src/styles/docs.css (closes glide-web#6).',
+      },
+    ],
+  },
+  {
     login: 'kapilrc',
     name: 'Kapil',
     role: 'Core Contributor',
