@@ -435,6 +435,34 @@
   color: var(--color-mascot);
 }
 
+/* Shortcut reference platform selector */
+.docs-shortcut-platform {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block: var(--space-sm);
+}
+
+.docs-shortcut-platform button {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: 3px;
+  font: inherit;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.docs-shortcut-platform button[aria-pressed='true'] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.docs-shortcut-platform button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 /* Shortcuts fluid grid */
 .docs-shortcut-grid {
   display: grid;
@@ -488,6 +516,30 @@
   border-radius: 3px;
   padding: 2px 6px;
   white-space: nowrap;
+}
+
+/* Reserve the larger key label so platform changes do not reflow the list. */
+.docs-shortcut-list kbd[data-shortcut-mac] {
+  display: inline-grid;
+}
+
+.docs-shortcut-list kbd[data-shortcut-mac] > span,
+.docs-shortcut-list kbd[data-shortcut-mac]::before,
+.docs-shortcut-list kbd[data-shortcut-mac]::after {
+  grid-area: 1 / 1;
+}
+
+.docs-shortcut-list kbd[data-shortcut-mac]::before,
+.docs-shortcut-list kbd[data-shortcut-mac]::after {
+  visibility: hidden;
+}
+
+.docs-shortcut-list kbd[data-shortcut-mac]::before {
+  content: attr(data-shortcut-desktop);
+}
+
+.docs-shortcut-list kbd[data-shortcut-mac]::after {
+  content: attr(data-shortcut-mac);
 }
 
 /* Two-column split cards inside docs */

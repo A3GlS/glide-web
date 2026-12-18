@@ -1,6 +1,8 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { SHORTCUT_GROUPS } from '../../data/docs';
+
+const macShortcut = (keys: string) => keys.replace(/\bCtrl\b/g, '⌘').replace(/\bAlt\b/g, '⌥');
 ---
 
 <DocsLayout
@@ -118,9 +120,14 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
       <section class="docs-section" id="shortcuts" aria-labelledby="h-shortcuts">
         <h2 class="docs-section__title" id="h-shortcuts">Keyboard shortcuts</h2>
         <p class="docs-prose">
-          On macOS, substitute <code>⌘</code> for <code>Ctrl</code>. When an element is selected,{' '}
+          When an element is selected,{' '}
           <code>[</code> and <code>]</code> arrange z-order; with nothing selected, they toggle panels.
         </p>
+
+        <div class="docs-shortcut-platform" role="group" aria-label="Operating system">
+          <button type="button" data-shortcut-platform="desktop" aria-pressed="true">Windows / Linux</button>
+          <button type="button" data-shortcut-platform="mac" aria-pressed="false">macOS</button>
+        </div>
 
         <div class="docs-shortcut-grid">
           {SHORTCUT_GROUPS.map((group) => (
@@ -129,7 +136,7 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
               <ul class="docs-shortcut-list">
                 {group.rows.map(([keys, desc]) => (
                   <li>
-                    <kbd>{keys}</kbd>
+                    <kbd data-shortcut-desktop={keys} data-shortcut-mac={macShortcut(keys)}><span>{keys}</span></kbd>
                     <span>{desc}</span>
                   </li>
                 ))}
@@ -139,3 +146,28 @@ import { SHORTCUT_GROUPS } from '../../data/docs';
         </div>
       </section>
 </DocsLayout>
+
+<script>
+  const shortcuts = document.querySelector('#shortcuts');
+  if (shortcuts) {
+    const buttons = shortcuts.querySelectorAll<HTMLButtonElement>('[data-shortcut-platform]');
+    const keys = shortcuts.querySelectorAll<HTMLElement>('kbd[data-shortcut-mac]');
+
+    function setPlatform(mac: boolean) {
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String((button.dataset.shortcutPlatform === 'mac') === mac));
+      }
+      for (const key of keys) {
+        const label = key.firstElementChild;
+        if (label) label.textContent = (mac ? key.dataset.shortcutMac : key.dataset.shortcutDesktop) ?? '';
+      }
+    }
+
+    const browser = navigator as Navigator & { userAgentData?: { platform?: string } };
+    const platform = browser.userAgentData?.platform || browser.platform || browser.userAgent;
+    setPlatform(/Mac|iPhone|iPad/i.test(platform));
+    for (const button of buttons) {
+      button.addEventListener('click', () => setPlatform(button.dataset.shortcutPlatform === 'mac'));
+    }
+  }
+</script>
