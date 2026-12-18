@@ -102,15 +102,24 @@ import { REGISTRY_EXAMPLE, BUNDLED_SKILLS, MCP_TOOL_CATALOG } from '../../data/d
             <span class="cmd-copy-row__code">codex mcp add glide -- npx -y @srivarsank/glide mcp</span>
             <span class="cmd-copy-row__tag" data-copy-state>Copy (Codex CLI)</span>
           </button>
+          <button
+            class="cmd-copy-row"
+            type="button"
+            data-copy="npx -y @srivarsank/glide mcp status"
+            data-copy-label="npx -y @srivarsank/glide mcp status"
+          >
+            <span class="cmd-copy-row__code">npx -y @srivarsank/glide mcp status</span>
+            <span class="cmd-copy-row__tag" data-copy-state>Inspect MCP status</span>
+          </button>
         </div>
 
         <p class="docs-prose">
           Glide is published in the Official MCP Registry as <code>io.github.SrivarsanK/glide</code> and listed on{' '}
           <a href="https://glama.ai/mcp/servers/SrivarsanK/Glide" target="_blank" rel="noopener noreferrer">Glama</a>.
-          On <code>main</code> (upcoming release), read-only <code>glide mcp status</code> (with optional{' '}
-          <code>--project &lt;dir&gt;</code> or <code>--json</code>) inspects <code>.mcp.json</code>,{' '}
-          <code>.cursor/mcp.json</code>, and JSONC <code>.vscode/mcp.json</code> configs and probes whether the local
-          Glide server answers an MCP <code>ping</code> without writing files or exposing bearer tokens.
+          Read-only <code>glide mcp status</code> (with optional <code>--project &lt;dir&gt;</code> or{' '}
+          <code>--json</code>) inspects <code>.mcp.json</code>, <code>.cursor/mcp.json</code>, and JSONC{' '}
+          <code>.vscode/mcp.json</code> configs and probes whether the local Glide server answers an MCP{' '}
+          <code>ping</code> without writing files or exposing bearer tokens.
         </p>
 
         <div class="docs-table-wrap">

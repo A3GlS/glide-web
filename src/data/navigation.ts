@@ -163,15 +163,15 @@ export const RESOURCES_NAV_ITEMS: ReadonlyArray<ResourceNavItem> = [
   {
     id: 'releases',
     label: 'Releases',
-    subtitle: 'See what shipped in v3.1.2',
+    subtitle: 'See what shipped in v3.2.1',
     href: 'https://github.com/SrivarsanK/Glide/releases',
     external: true,
     tile: 'spark',
     preview: {
-      badge: 'LATEST · v3.1.2',
-      title: 'Official MCP Registry, Glama & CLI tools',
+      badge: 'LATEST · v3.2.1',
+      title: 'Cross-file cva(), PropOrigin & mcp status',
       description:
-        'Released with Sigstore provenance on npm, GitHub Packages, Official MCP Registry, and Glama for Node >= 22.22, Vite 6–8, and Next.js.',
+        'Cross-file cva() & opt-in shared base scopes, strict PropOrigin Must-Flow analysis, glide mcp status, TOML & lab()/lch() support, plus Official MCP Registry.',
       image: '/assets/nav/nav-releases.webp',
       imageWidth: 800,
       imageHeight: 600,

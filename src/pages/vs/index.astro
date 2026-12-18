@@ -20,7 +20,7 @@ import '../../styles/compare.css';
 
 const SITE = 'https://www.glidesrc.com';
 const PAGE_URL = `${SITE}/vs`;
-const MODIFIED_DATE = '2026-12-17';
+const MODIFIED_DATE = '2026-12-18';
 const TITLE = 'Glide vs Onlook, Figma & AI Builders | Code Visual Editor';
 const DESCRIPTION =
   'Compare Glide’s local Apache-2.0 AST visual editor and 18-tool MCP bridge against Onlook, Figma handoff, v0, Lovable, and Bolt—plus when each fits best.';
@@ -187,7 +187,7 @@ const HUB_GRAPH = [
             <thead>
               <tr>
                 <th scope="col">Workflow axis</th>
-                <th scope="col" class="is-glide">Glide v3.1.2</th>
+                <th scope="col" class="is-glide">Glide v3.2.1</th>
                 <th scope="col">Onlook</th>
                 <th scope="col">Figma handoff</th>
                 <th scope="col">v0 / Lovable / Bolt</th>
@@ -197,7 +197,7 @@ const HUB_GRAPH = [
               {HUB_MATRIX_ROWS.map((row) => (
                 <tr>
                   <th scope="row">{row.axis}</th>
-                  <td class="is-glide" data-label="Glide v3.1.2">
+                  <td class="is-glide" data-label="Glide v3.2.1">
                     {splitInlineCode(row.glide).map((seg) => (seg.code ? <code>{seg.text}</code> : seg.text))}
                   </td>
                   <td data-label="Onlook">

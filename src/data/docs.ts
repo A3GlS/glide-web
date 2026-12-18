@@ -224,9 +224,9 @@ export const ADAPTER_SPECS = [
     framework: 'React / JSX / TSX (Vite & Next.js)',
     engine: 'recast + @babel/parser',
     supported:
-      'Static className, cn/clsx/cva/template literals, inline style, literal text, literal attributes, retag, CSS animations, effects, SVG shapes/pen, clipboard paste, plus insert, delete, duplicate, move, group, ungroup, arrange, extract, pasteboard.',
+      'Static className, cn/clsx/local or cross-file cva/template literals (plus opt-in shared cva base scope), inline style, literal text, literal attributes, retag, CSS animations, effects, SVG shapes/pen, clipboard paste, plus insert, delete, duplicate, move, group, ungroup, arrange, extract, pasteboard.',
     refused:
-      'className from {...spread}, conditional or shared cva classes that override the edit, moves across lexical scopes, Next.js component call sites (UNMAPPED_SOURCE).',
+      'className from {...spread} or trailing cva spreads, conditional or runtime cva classes that override the edit, out-of-root/node_modules cva definitions, moves across lexical scopes, Next.js component call sites (UNMAPPED_SOURCE).',
   },
   {
     framework: 'Vue SFC (.vue)',

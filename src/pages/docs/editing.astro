@@ -74,7 +74,7 @@ const WRITE_FLOW_STEPS = [
 
         <ul class="docs-list">
           <li><strong>Serialized & idempotent:</strong> Transactions run one at a time. Replaying a <code>batchId</code> returns the cached result; different content with the same ID returns <code>TRANSACTION_CONFLICT</code>.</li>
-          <li><strong>Digest & node identity gates:</strong> Every operation sends <code>expectedDigest</code> (SHA-256). JSX targets also include a short content hash to reject stale nodes (<code>STALE_NODE</code>).</li>
+          <li><strong>Digest & node identity gates:</strong> Every operation sends <code>expectedDigest</code> (SHA-256) plus <code>sideEffectDigests</code> for cross-file edits. JSX targets also include a short content hash to reject stale nodes (<code>STALE_NODE</code>).</li>
           <li><strong>Path & socket confinement:</strong> Server binds to <code>127.0.0.1</code>, enforces <code>Host</code> and <code>Origin</code> checks, requires a <code>hello</code> session token handshake, and blocks writes into <code>.git</code>, <code>node_modules</code>, symlink escapes, or hard links.</li>
         </ul>
 
@@ -168,7 +168,7 @@ const WRITE_FLOW_STEPS = [
 
         <ul class="docs-list">
           <li><strong>Variant scoping:</strong> Base edits never strip responsive (<code>sm:</code>–<code>2xl:</code>) or state variants (<code>hover:</code>, <code>focus:</code>, <code>focus-visible:</code>, <code>active:</code>, <code>disabled:</code>).</li>
-          <li><strong>Class expressions (JSX):</strong> Edits unconditional classes inside <code>cn(...)</code>, <code>clsx(...)</code>, <code>cva(...)</code>, and template literals. For shared components, choose target scope: component definition, single usage, or a specific <code>cva</code> variant.</li>
+          <li><strong>Class expressions (JSX):</strong> Edits unconditional classes inside <code>cn(...)</code>, <code>clsx(...)</code>, local or cross-file imported <code>cva(...)</code> variants, and template literals. For shared components, choose target scope: component definition, single usage, a specific <code>cva</code> variant, or an explicit opt-in shared <code>cva</code> base (while <code>node_modules</code> and out-of-root definitions stay read-only). Strict <code>PropOrigin</code> Must-Flow analysis refuses edits whenever a trailing spread or runtime override could clobber <code>className</code>.</li>
         </ul>
       </section>
 

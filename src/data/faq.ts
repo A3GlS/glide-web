@@ -106,7 +106,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'tailwind-v4-shadcn-cva',
         q: 'Does Glide work with Tailwind v4 @theme, shadcn/ui CSS variables, cn(), and cva()?',
-        a: 'Yes. In JSX, Glide edits classes natively inside cn(...), clsx(...), cva(...) variants, and static template literals, letting you choose single usage, component definition, or a specific cva variant. The right inspector Tokens tab edits Tailwind v3/v4 @theme tokens, font families, and shadcn CSS variables directly on disk.',
+        a: 'Yes. In JSX, Glide edits classes natively inside cn(...), clsx(...), local or cross-file cva(...) variants, and static template literals, letting you choose single usage, component definition, a specific cva variant, or an explicit opt-in shared cva base (while keeping node_modules definitions read-only). The right inspector Tokens tab edits Tailwind v3/v4 @theme tokens, font families, and shadcn CSS variables directly on disk.',
         link: { href: '/docs/editing#tailwind', label: 'Read Tailwind rewriting rules' },
       },
       {
@@ -340,7 +340,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 'maintained',
         q: 'Is Glide actively maintained?',
-        a: 'Yes. v3.1.2 shipped on 17 December 2026; main now passes 94 Vitest suites (1,249 tests) plus Chromium acceptance checks across 16 contributors, and every release publishes to npm with Sigstore provenance and the Official MCP Registry.',
+        a: 'Yes. v3.2.1 shipped on 18 December 2026; main passes 95 Vitest suites (1,295 tests) plus Chromium acceptance checks across 17 contributors, and every release publishes to npm with Sigstore provenance and the Official MCP Registry.',
       },
       {
         id: 'commercial-use',
