@@ -215,7 +215,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Visual Code Editor',
       operatingSystem: 'Windows, macOS, Linux',
-      softwareVersion: '3.1.2',
+      softwareVersion: '3.2.1',
       softwareRequirements: 'Node.js >= 22.22.0; Vite 6, 7, or 8, or Next.js dev server',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       isAccessibleForFree: true,
@@ -238,7 +238,7 @@ export function getBaseEntities(siteOrigin?: string): JsonLdNode[] {
       description:
         'Open-source (Apache 2.0) local code-native Hybrid Studio visual editor for Vite 6–8 (React JSX/TSX, Vue, Svelte, Astro, HTML) and Next.js dev servers. Features frozen artboards, Live Preview, splice-only AST diffs with SHA-256 STALE_DIGEST checks, and a zero-SDK 18-tool MCP server.',
       featureList: [
-        'Splice-only AST writes preserving formatting, comments, quotes, and Tailwind variants',
+        'Splice-only AST writes preserving formatting, comments, quotes, Tailwind variants, and cross-file cva() scopes',
         'Vite 6–8 plugin (React JSX/TSX, Vue, Svelte, Astro, HTML) and plugin-free Next.js owner-stack proxy',
         'SHA-256 STALE_DIGEST, STALE_NODE, and zero-byte UNSUPPORTED_OPERATION safety gates',
         'Frozen artboards in Design mode paired with a separate interactive Live Preview panel and pop-out',
@@ -536,7 +536,7 @@ export function buildSeoGraph(options: BuildSeoGraphOptions): JsonLdNode | null 
         headline: options.title,
         description: options.description,
         datePublished: options.datePublished || '2026-12-08',
-        dateModified: options.dateModified || '2026-12-17',
+        dateModified: options.dateModified || '2026-12-18',
         dependencies: options.dependencies,
       });
       if (breadcrumbId) articleNode.breadcrumb = { '@id': breadcrumbId };
